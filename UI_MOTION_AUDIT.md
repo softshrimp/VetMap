@@ -38,7 +38,7 @@ Native navigation, system alerts, sheets, context menus, and List edit/swipe mec
 - Added real XCUI interaction tests to the existing Cloud-tested screenshot target: onboarding page/action continuity, AX5 plus Reduce Motion, and service browse/search-clear recovery. They capture screenshots for visual inspection. Accessibility launch overrides are DEBUG-only and do not persist device settings.
 - A second fresh review found a read-only SwiftUI environment key used as a writable override and an immutable UserDefaults launch-argument fixture. Both were corrected before Cloud: the app motion getter composes the real system preference with a custom internal test override; the onboarding fixture resets the persistent key in DEBUG App initialization, so Start can change it. A macOS SwiftUI API probe including the actual shared helpers passes typecheck. This tests the app policy, not the OS-wide Reduce Motion setting; real device settings still need acceptance. All 39 regression checks passed again after these corrections.
 - Work is isolated on branch `codex/ui-motion`. Fresh review `motion_review_v3` returned **ship** for the 29-file source candidate after the final corrections, with no findings and independent explicit-path parse/patch checks. This is source readiness only, not Cloud or device acceptance.
-- Latest live Xcode Cloud remains old Run 54 / source `6ea269107870319f24fe799386da98a034e591f7`; no current motion build has been triggered yet.
+- Latest successful Xcode Cloud remains old Run 54 / source `6ea269107870319f24fe799386da98a034e591f7`. Candidate Run 55 was created but canceled before starting; see dispatch evidence below.
 - Physical device `是條小狗` is currently connected. Installed VetMap is the App Store version **1.1 (49)**, not the new motion candidate. iPhone Mirroring was opened and a reconnect attempted but still reports paused. This is device/version evidence only, not new-build UI validation.
 
 ## Change ownership
@@ -52,9 +52,11 @@ The existing uncommitted `ProductListView` list/grid/detail modes are retained a
 - Source candidate `4b2c35a` was committed and pushed to `codex/ui-motion`; draft PR #1 preserves unrelated workspace changes. GitHub validation run `34165492332` passed.
 - Two manual Xcode Cloud start requests returned server-side HTTP 500. Live workflow history still ended at Run 54; no duplicate candidate build was observed. The existing branch-push trigger will be temporarily extended to this candidate branch and restored after dispatch verification.
 - ASC 1.2 draft `7e24be71-9d52-40ba-9611-dfbc0d12bc61` was created with manual release. No old build is attached and no review submission has been sent.
+- Candidate documentation commit `37fe550afe961ea4719c4b38fb8a326f65ac36af` triggered Run 55 (`51956b07-523e-414a-858e-882b30d7ca85`). Apple returned terminal `CANCELED`, `startedDate: null`, `cancelReason: null`, zero actions and zero builds. This is not a build/test pass. The temporary candidate-branch rule was removed and the original main-only trigger read back successfully.
+- Chrome's VetMap ASC page redirects to login with `authResult=FAILED`; user login is requested to inspect the Cloud cancellation reason. API access remains functional for metadata. Both 1.2 locales now have update notes for optional one-time support, strict urgent-mode filtering and accessible UI refinements. The three IAP review screenshots and exact new binary are still required; no submission has been made.
 
-1. Complete integration, inspect the full diff and pass a new fresh read-only review.
-2. Commit only the motion-related source/test/documentation scope; preserve unrelated dirty files.
+1. Done: integrate, inspect the full diff and pass a new fresh read-only review.
+2. Done: commit only the motion-related source/test/documentation scope; preserve unrelated dirty files.
 3. Run Xcode Cloud for the exact candidate commit and inspect Test/Archive terminal results and UI screenshots. Do not run local xcodebuild/archive on this macOS Beta host.
 4. Install the exact Cloud development artifact on `是條小狗`; verify ordinary/Reduce Motion behavior, filter/search/empty recovery, conditional-field keyboard behavior, large text, and privacy-clearing boundaries. Collect actual rendered evidence.
 5. Reconcile any runtime findings and rerun the relevant gates before claiming the original objective complete.
