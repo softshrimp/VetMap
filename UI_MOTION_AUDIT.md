@@ -47,6 +47,12 @@ The existing uncommitted `ProductListView` list/grid/detail modes are retained a
 
 ## Remaining completion gates
 
+### Candidate dispatch — 2026-09-08
+
+- Source candidate `4b2c35a` was committed and pushed to `codex/ui-motion`; draft PR #1 preserves unrelated workspace changes. GitHub validation run `34165492332` passed.
+- Two manual Xcode Cloud start requests returned server-side HTTP 500. Live workflow history still ended at Run 54; no duplicate candidate build was observed. The existing branch-push trigger will be temporarily extended to this candidate branch and restored after dispatch verification.
+- ASC 1.2 draft `7e24be71-9d52-40ba-9611-dfbc0d12bc61` was created with manual release. No old build is attached and no review submission has been sent.
+
 1. Complete integration, inspect the full diff and pass a new fresh read-only review.
 2. Commit only the motion-related source/test/documentation scope; preserve unrelated dirty files.
 3. Run Xcode Cloud for the exact candidate commit and inspect Test/Archive terminal results and UI screenshots. Do not run local xcodebuild/archive on this macOS Beta host.
