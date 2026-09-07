@@ -121,9 +121,13 @@ private struct AdminRow: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(AppTheme.warning, in: Capsule())
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .appReveal()
             }
         }
         .padding(.vertical, 4)
+        .appMotion(value: badge)
     }
 }
 

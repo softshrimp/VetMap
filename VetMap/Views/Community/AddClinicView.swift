@@ -93,16 +93,20 @@ struct AddClinicView: View {
                         TextField("緯度", text: $viewModel.latitude)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .latitude)
+                            .appReveal()
 
                         TextField("經度", text: $viewModel.longitude)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .longitude)
+                            .appReveal()
                     }
 
                     locationLookupFeedback
+                        .appMotion(value: viewModel.locationLookupState)
                 } header: {
                     Label("位置", systemImage: "mappin.and.ellipse")
                 }
+                .appMotion(value: viewModel.selectedRegion == .custom)
 
                 Section {
                     TextField("服務項目", text: $viewModel.services, axis: .vertical)
@@ -189,9 +193,13 @@ struct AddClinicView: View {
                 }
             }
             .overlay {
-                if showSuccess {
-                    successOverlay
+                ZStack {
+                    if showSuccess {
+                        successOverlay
+                            .appReveal()
+                    }
                 }
+                .appMotion(value: showSuccess)
             }
             .confirmationDialog(
                 "可能已收錄",
@@ -226,6 +234,11 @@ struct AddClinicView: View {
         .onChange(of: auth.authState) { _, _ in
             authenticationDidChange()
         }
+        .onChange(of: viewModel.selectedRegion) { _, region in
+            if region != .custom && (focusedField == .latitude || focusedField == .longitude) {
+                focusedField = nil
+            }
+        }
         .onChange(of: auth.user?.uid) { _, _ in
             authenticationDidChange()
         }
@@ -247,8 +260,6 @@ struct AddClinicView: View {
             }
             .padding(32)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .scaleEffect(showSuccess ? 1 : 0.5)
-            .animation(.spring(response: 0.4, dampingFraction: 0.6), value: showSuccess)
         }
     }
 
@@ -391,11 +402,13 @@ struct AddClinicView: View {
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(AppTheme.primary)
                 .fixedSize(horizontal: false, vertical: true)
+                .appReveal()
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(AppTheme.warning)
                 .fixedSize(horizontal: false, vertical: true)
+                .appReveal()
         }
     }
 }

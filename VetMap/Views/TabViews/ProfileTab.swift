@@ -155,8 +155,12 @@ struct ProfileTab: View {
                                 Text("\(favorites.clinicIDs.count)")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .appReveal()
                             }
                         }
+                        .appMotion(value: favorites.clinicIDs.count)
                     } icon: {
                         Image(systemName: "building.2.fill")
                     }
@@ -174,8 +178,12 @@ struct ProfileTab: View {
                                     Text("\(catalogFavorites.itemIDs.count)")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(.secondary)
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
+                                        .appReveal()
                                 }
                             }
+                            .appMotion(value: catalogFavorites.itemIDs.count)
                         } icon: {
                             Image(systemName: "shippingbox.fill")
                         }

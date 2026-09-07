@@ -3,7 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var authViewModel = AuthViewModel.shared
     @State private var networkMonitor = NetworkMonitor()
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var selectedTab: SidebarTab? = AppLaunchFlags.initialTab
     @State private var phoneTab: SidebarTab = AppLaunchFlags.initialTab
@@ -41,14 +41,18 @@ struct ContentView: View {
                 iphoneLayout
             }
 
-            if !networkMonitor.isConnected {
-                Text("離線模式 — 雲端資料可能未更新")
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .background(AppTheme.warning)
+            VStack(spacing: 0) {
+                if !networkMonitor.isConnected {
+                    Text("離線模式 — 雲端資料可能未更新")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(AppTheme.warning)
+                        .appReveal()
+                }
             }
+            .appMotion(value: networkMonitor.isConnected)
         }
         .environmentObject(authViewModel)
         .fullScreenCover(isPresented: Binding(
@@ -57,6 +61,8 @@ struct ContentView: View {
         )) {
             OnboardingView()
         }
+        .environment(\.appMotionReduceOverride, AppLaunchFlags.forceReducedMotion)
+        .environment(\.dynamicTypeSize, AppLaunchFlags.forceAccessibilityText ? .accessibility5 : dynamicTypeSize)
         .onAppear {
             // 只在已過 onboarding 時評估顯示評分提示。
             if hasSeenOnboarding {
@@ -168,6 +174,24 @@ struct ContentView: View {
 /// `-screenshotScreen <id>` 直接開指定畫面，俾 simctl 逐張截圖（毋須 UITest target）。
 enum AppLaunchFlags {
     static let isScreenshotMode = ProcessInfo.processInfo.arguments.contains("-UITestSuppressPrompts")
+
+    // Cloud UI tests exercise real SwiftUI accessibility behavior without changing
+    // the device's persistent settings. These overrides do not exist in Release.
+    static var forceReducedMotion: Bool {
+        #if DEBUG
+        isScreenshotMode && ProcessInfo.processInfo.arguments.contains("-UITestReduceMotion")
+        #else
+        false
+        #endif
+    }
+
+    static var forceAccessibilityText: Bool {
+        #if DEBUG
+        isScreenshotMode && ProcessInfo.processInfo.arguments.contains("-UITestAccessibilityText")
+        #else
+        false
+        #endif
+    }
 
     static var screenshotScreen: String? {
         let args = ProcessInfo.processInfo.arguments

@@ -4,6 +4,7 @@ struct ReviewListView: View {
     let clinic: VetClinic
 
     @ObservedObject private var auth = AuthViewModel.shared
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var viewModel: ReviewViewModel
     @State private var chatTarget: ChatTarget?
     @State private var showLogin = false
@@ -45,10 +46,12 @@ struct ReviewListView: View {
                             fill: AppTheme.warning.opacity(0.12),
                             stroke: AppTheme.warning.opacity(0.22)
                         )
+                        .appReveal()
                 }
 
                 if viewModel.sortedReviews.isEmpty {
                     emptyState
+                        .appReveal()
                 } else {
                     reviewCountSummary
 
@@ -82,10 +85,16 @@ struct ReviewListView: View {
                                     )
                                 } : nil
                             )
+                            .transition(publicRowTransition)
                         }
                     }
+                    // The final blocked/removed row must not linger when the
+                    // entire results branch is replaced by the empty state.
+                    .transition(.identity)
                 }
             }
+            .appMotion(value: viewModel.storageError)
+            .appMotion(value: viewModel.sortedReviews.map(\.id))
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .padding(.bottom, 24)
@@ -133,6 +142,15 @@ struct ReviewListView: View {
         guard !userID.isEmpty else { return false }
         return userID != auth.user?.uid
             && !ModerationStore.shared.blockedUserIDs.contains(review.userId)
+    }
+
+    private var publicRowTransition: AnyTransition {
+        .asymmetric(
+            insertion: reduceMotion
+                ? .opacity
+                : .opacity.combined(with: .offset(y: 8)),
+            removal: .identity
+        )
     }
 
     private var sortPicker: some View {

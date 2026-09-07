@@ -190,8 +190,10 @@ struct InsuranceDetailView: View {
                             similarPlanRow(other)
                         }
                         .buttonStyle(.plain)
+                        .appReveal()
                     }
                 }
+                .appMotion(value: similar.map(\.id))
                 .padding(.horizontal, 16)
             }
         }

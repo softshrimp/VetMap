@@ -118,39 +118,41 @@ struct ClinicDetailView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     if viewModel.isLoading {
                         shimmerSections
-                            .transition(.opacity)
+                            .appReveal()
                     } else {
                         header
-                            .transition(.opacity)
+                            .appReveal()
                         contactActions
-                            .transition(.opacity)
+                            .appReveal()
                         storageErrorBanner
-                            .transition(.opacity)
+                            .appReveal()
+                            .appMotion(value: viewModel.storageError)
+                            .appMotion(value: didSubmitClinicReport)
                         infoSection
-                            .transition(.opacity)
+                            .appReveal()
                         reviewsSection
-                            .transition(.opacity)
+                            .appReveal()
                         quoteSection
-                            .transition(.opacity)
+                            .appReveal()
                         if !clinic.services.isEmpty {
                             servicesSection
-                                .transition(.opacity)
+                                .appReveal()
                         }
                         if clinic.hasCurrentAvailability()
                             || !visibleOpeningHours.isEmpty {
                             openingHoursSection
-                                .transition(.opacity)
+                                .appReveal()
                         }
                         if clinic.mapCoordinate != nil {
                             mapSection
-                                .transition(.opacity)
+                                .appReveal()
                         }
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .padding(.bottom, 24)
-                .animation(.easeInOut(duration: 0.3), value: viewModel.isLoading)
+                .appMotion(value: viewModel.isLoading)
             }
             .background(AppTheme.screenBackground)
             .refreshable {
@@ -374,6 +376,7 @@ struct ClinicDetailView: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .appCard(fill: AppTheme.primary.opacity(0.10), stroke: AppTheme.primary.opacity(0.20))
+                .appReveal()
         } else if let storageError = viewModel.storageError {
             Label(storageError, systemImage: "externaldrive.badge.exclamationmark")
                 .font(.footnote.weight(.medium))
@@ -381,6 +384,7 @@ struct ClinicDetailView: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
+                .appReveal()
         }
     }
 

@@ -5,6 +5,7 @@ import UIKit
 struct ClinicMapView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var viewModel = MapViewModel()
     @State private var locationService = LocationService()
     @State private var clinicForDetail: VetClinic?
@@ -52,6 +53,9 @@ struct ClinicMapView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             clinicCarousel
+                .appMotion(value: viewModel.isLoading)
+                .appMotion(value: viewModel.filteredClinics.isEmpty)
+                .appMotion(value: viewModel.isUrgentMode)
                 .padding(.bottom, 10)
         }
         .onAppear {
@@ -139,11 +143,13 @@ struct ClinicMapView: View {
                     .tint(AppTheme.primary)
                     .accessibilityHint("前往系統設定更改 VetMap 定位權限")
                 }
+                .appReveal()
             } else if locationService.locationRequestFailed {
                 Label("暫時無法取得位置，請稍後再試", systemImage: "location.slash")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .appReveal()
             }
 
             if let pendingLocationMessage {
@@ -152,6 +158,7 @@ struct ClinicMapView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(pendingLocationMessage)
+                    .appReveal()
             }
 
             ClinicSearchField(text: $viewModel.filter.query, placeholder: "搜尋診所、地址、服務")
@@ -162,6 +169,9 @@ struct ClinicMapView: View {
         .padding(.trailing, 8)
         .padding(.vertical, 8)
         .liquidGlass(cornerRadius: AppTheme.cardRadius)
+        .appMotion(value: locationService.requiresSettingsRecovery)
+        .appMotion(value: locationService.locationRequestFailed)
+        .appMotion(value: pendingLocationMessage)
     }
 
     private var resultCountText: String {
@@ -209,6 +219,7 @@ struct ClinicMapView: View {
         .accessibilityValue(viewModel.isUrgentMode ? "已啟用" : "未啟用")
         .accessibilityHint(viewModel.isUrgentMode ? "結束急需模式並回復一般診所目錄" : "只顯示有現行官方營業資料並確認此刻營業中的診所")
         .accessibilityAddTraits(viewModel.isUrgentMode ? .isSelected : [])
+        .appMotion(value: viewModel.isUrgentMode)
     }
 
     @ViewBuilder
@@ -220,10 +231,12 @@ struct ClinicMapView: View {
                 .liquidGlass(cornerRadius: AppTheme.cardRadius)
                 .padding(.horizontal, 16)
                 .frame(height: 132)
+                .appReveal()
         } else if viewModel.filteredClinics.isEmpty {
             mapEmptyState
                 .padding(.horizontal, 16)
                 .frame(height: 132)
+                .appReveal()
         } else {
             GeometryReader { proxy in
                 let cardWidth = min(max(proxy.size.width - 40, 280), 360)
@@ -276,6 +289,7 @@ struct ClinicMapView: View {
                 }
             }
             .frame(height: viewModel.isUrgentMode ? 208 : 164)
+            .appReveal()
         }
     }
 
@@ -290,13 +304,13 @@ struct ClinicMapView: View {
             return
         }
 
-        withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+        withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
             proxy.scrollTo(clinicID, anchor: .center)
         }
     }
 
     private func focusOnClinic(_ clinic: VetClinic) {
-        withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+        withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
             viewModel.focus(on: clinic)
         }
     }

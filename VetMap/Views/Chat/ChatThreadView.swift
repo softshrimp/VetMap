@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ChatThreadView: View {
+    @Environment(\.appReduceMotion) private var reduceMotion
     @ObservedObject private var auth = AuthViewModel.shared
     @ObservedObject private var chat = ChatStore.shared
 
@@ -13,6 +14,11 @@ struct ChatThreadView: View {
     @State private var showBlockConfirmation = false
     @State private var didBlock = false
     @State private var notice: String?
+    /// `ChatStore` is shared. Scope its rendered snapshot to the user that
+    /// started this thread so old-account messages cannot cross a session edge.
+    @State private var messagesOwnerUserID: String?
+    @State private var privateContentIsCleared = false
+    @State private var finishedInitialMessageLoad = false
     @Environment(\.dismiss) private var dismiss
 
     init(conversation: ChatConversation? = nil, target: ChatTarget) {
@@ -25,6 +31,12 @@ struct ChatThreadView: View {
             safetyBanner
             messagesView
             composer
+        }
+        .transaction { transaction in
+            if !mayShowPrivateMessages {
+                transaction.animation = nil
+                transaction.disablesAnimations = true
+            }
         }
         .navigationTitle(target.displayName)
         .navigationBarTitleDisplayMode(.inline)
@@ -43,22 +55,26 @@ struct ChatThreadView: View {
             }
         }
         .onAppear {
-            if let conversationID {
-                chat.observeMessages(conversationID: conversationID)
-            }
+            startMessagesForCurrentUser()
         }
         .onDisappear {
             chat.stopObservingMessages()
         }
         .onChange(of: auth.authState) { _, state in
             guard state != .signedIn else { return }
-            chat.resetSession()
-            dismiss()
+            clearPrivateContentAndDismiss()
         }
         .onChange(of: auth.user?.uid) { oldUserID, newUserID in
             guard oldUserID != nil, oldUserID != newUserID else { return }
-            chat.resetSession()
-            dismiss()
+            clearPrivateContentAndDismiss()
+        }
+        .onChange(of: chat.messages.map(\.id)) { _, _ in
+            // Keep the initial Firestore snapshot static; only later arrivals
+            // receive the entry transition.
+            guard !finishedInitialMessageLoad, mayShowPrivateMessages else { return }
+            withTransaction(Transaction(animation: nil)) {
+                finishedInitialMessageLoad = true
+            }
         }
         .confirmationDialog(
             "舉報此訊息",
@@ -106,7 +122,10 @@ struct ChatThreadView: View {
 
     @ViewBuilder
     private var messagesView: some View {
-        if conversationID == nil {
+        if !mayShowPrivateMessages {
+            Color.clear
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if conversationID == nil {
             ContentUnavailableView {
                 Label("開始對話", systemImage: "bubble.left")
             } description: {
@@ -144,6 +163,7 @@ struct ChatThreadView: View {
                     .padding(.horizontal, 14)
                     .padding(.vertical, 8)
                     .background(AppTheme.warning.opacity(0.10))
+                    .appReveal()
                 }
 
                 ScrollViewReader { proxy in
@@ -152,9 +172,16 @@ struct ChatThreadView: View {
                             ForEach(chat.messages) { message in
                                 messageRow(message)
                                     .id(message.id)
+                                    .transition(messageRowTransition)
                             }
                         }
                         .padding(14)
+                        .animation(
+                            allowsMessageEntryAnimation
+                                ? AppMotion.animation(reduceMotion: reduceMotion)
+                                : nil,
+                            value: chat.messages.map(\.id)
+                        )
                     }
                     .background(AppTheme.screenBackground)
                     .onAppear {
@@ -164,12 +191,36 @@ struct ChatThreadView: View {
                     }
                     .onChange(of: chat.messages.last?.id) { _, lastID in
                         if let lastID {
-                            withAnimation { proxy.scrollTo(lastID, anchor: .bottom) }
+                            withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
+                                proxy.scrollTo(lastID, anchor: .bottom)
+                            }
                         }
                     }
                 }
             }
+            .appMotion(value: chat.messageLoadError)
         }
+    }
+
+    private var mayShowPrivateMessages: Bool {
+        auth.authState == .signedIn
+            && auth.user?.uid != nil
+            && auth.user?.uid == messagesOwnerUserID
+            && !privateContentIsCleared
+    }
+
+    private var allowsMessageEntryAnimation: Bool {
+        mayShowPrivateMessages && finishedInitialMessageLoad && !reduceMotion
+    }
+
+    /// New messages get a short entrance. Deletions, account changes, and blocks
+    /// use identity removal so text is not retained for a visual exit effect.
+    private var messageRowTransition: AnyTransition {
+        guard allowsMessageEntryAnimation else { return .identity }
+        return .asymmetric(
+            insertion: .opacity.combined(with: .offset(y: 8)),
+            removal: .identity
+        )
     }
 
     private func messageRow(_ message: ChatMessage) -> some View {
@@ -225,6 +276,7 @@ struct ChatThreadView: View {
         VStack(spacing: 0) {
             if failedMessageBody != nil {
                 failedMessageBanner
+                    .appReveal()
             }
 
             HStack(alignment: .bottom, spacing: 10) {
@@ -251,6 +303,7 @@ struct ChatThreadView: View {
             .padding(12)
         }
         .background(.bar)
+        .appMotion(value: failedMessageBody != nil)
     }
 
     private var failedMessageBanner: some View {
@@ -287,7 +340,7 @@ struct ChatThreadView: View {
     }
 
     private func retryMessages() {
-        guard let conversationID else { return }
+        guard mayShowPrivateMessages, let conversationID else { return }
         chat.observeMessages(conversationID: conversationID, force: true)
     }
 
@@ -307,6 +360,8 @@ struct ChatThreadView: View {
         body: String,
         recoverIntoComposerOnFailure: Bool
     ) {
+        guard let sendingUserID = auth.user?.uid,
+              mayShowPrivateMessages else { return }
         Task {
             do {
                 let id = try await chat.send(
@@ -314,6 +369,7 @@ struct ChatThreadView: View {
                     conversationID: conversationID,
                     recipient: target
                 )
+                guard mayHandlePrivateResult(for: sendingUserID) else { return }
                 if conversationID == nil {
                     conversationID = id
                     chat.observeMessages(conversationID: id)
@@ -323,6 +379,7 @@ struct ChatThreadView: View {
                 }
                 Haptics.success()
             } catch {
+                guard mayHandlePrivateResult(for: sendingUserID) else { return }
                 if recoverIntoComposerOnFailure {
                     let recovery = ChatDraftFailureRecovery.recover(
                         failedBody: body,
@@ -339,37 +396,89 @@ struct ChatThreadView: View {
     }
 
     private func deleteMessage(_ message: ChatMessage) {
+        guard let actionUserID = auth.user?.uid, mayShowPrivateMessages else { return }
         Task {
             do {
                 try await chat.deleteMessage(message)
             } catch {
+                guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = error.localizedDescription
             }
         }
     }
 
     private func submitReport(reason: String) {
-        guard let message = selectedReportMessage else { return }
+        guard let message = selectedReportMessage,
+              let actionUserID = auth.user?.uid,
+              mayShowPrivateMessages else { return }
         selectedReportMessage = nil
         Task {
             do {
                 try await chat.reportMessage(message, reason: reason)
+                guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = "舉報已送出，管理員會盡快審核。"
             } catch {
+                guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = error.localizedDescription
             }
         }
     }
 
     private func blockUser() {
+        guard let actionUserID = auth.user?.uid, mayShowPrivateMessages else { return }
         Task {
             do {
                 try await chat.block(target.userID)
+                guard mayHandlePrivateResult(for: actionUserID) else { return }
+                clearPrivateContentWithoutAnimation()
                 didBlock = true
                 notice = "已封鎖 \(target.displayName)。"
             } catch {
+                guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = error.localizedDescription
             }
         }
+    }
+
+    private func startMessagesForCurrentUser() {
+        guard auth.authState == .signedIn, let currentUserID = auth.user?.uid else {
+            clearPrivateContentWithoutAnimation()
+            return
+        }
+
+        // A freshly presented thread must never reuse a prior thread's shared
+        // snapshot, even if it belongs to the same account.
+        withTransaction(Transaction(animation: nil)) {
+            messagesOwnerUserID = currentUserID
+            privateContentIsCleared = false
+            finishedInitialMessageLoad = false
+            chat.stopObservingMessages()
+        }
+        if let conversationID {
+            chat.observeMessages(conversationID: conversationID)
+        }
+    }
+
+    private func clearPrivateContentAndDismiss() {
+        clearPrivateContentWithoutAnimation()
+        dismiss()
+    }
+
+    private func clearPrivateContentWithoutAnimation() {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            privateContentIsCleared = true
+            messagesOwnerUserID = nil
+            finishedInitialMessageLoad = false
+            draft = ""
+            failedMessageBody = nil
+            selectedReportMessage = nil
+            chat.resetSession()
+        }
+    }
+
+    private func mayHandlePrivateResult(for userID: String) -> Bool {
+        mayShowPrivateMessages && auth.user?.uid == userID && messagesOwnerUserID == userID
     }
 }

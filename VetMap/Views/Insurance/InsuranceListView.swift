@@ -8,6 +8,7 @@ struct InsuranceListView: View {
             if viewModel.isLoading && viewModel.plans.isEmpty {
                 ProgressView("載入香港保險目錄…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .appReveal()
             } else if let errorMessage = viewModel.errorMessage,
                       viewModel.plans.isEmpty {
                 ContentUnavailableView {
@@ -20,12 +21,14 @@ struct InsuranceListView: View {
                     }
                     .buttonStyle(.borderedProminent)
                 }
+                .appReveal()
             } else if viewModel.plans.isEmpty {
                 ContentUnavailableView(
                     "暫未有保險資料",
                     systemImage: "shield",
                     description: Text("經審核的香港寵物保險資料將會顯示在此。")
                 )
+                .appReveal()
             } else {
                 sortPicker
 
@@ -38,8 +41,10 @@ struct InsuranceListView: View {
                                 InsuranceCardView(plan: plan, viewModel: viewModel)
                             }
                             .buttonStyle(.plain)
+                            .appReveal()
                         }
                     }
+                    .appMotion(value: viewModel.sortedPlans.map(\.id))
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
 
@@ -50,6 +55,27 @@ struct InsuranceListView: View {
             }
         }
         .organicBackground()
+        .appMotion(value: contentState)
+    }
+
+    private var contentState: CatalogContentState {
+        if viewModel.isLoading && viewModel.plans.isEmpty {
+            return .loading
+        }
+        if viewModel.errorMessage != nil && viewModel.plans.isEmpty {
+            return .error
+        }
+        if viewModel.plans.isEmpty {
+            return .empty
+        }
+        return .results(viewModel.sortedPlans.map(\.id))
+    }
+
+    private enum CatalogContentState: Equatable {
+        case loading
+        case error
+        case empty
+        case results([String])
     }
 
     private var sortPicker: some View {

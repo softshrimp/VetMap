@@ -65,23 +65,80 @@ private struct SeededRandom {
 // MARK: - 卡片點按縮放
 
 struct PressScaleModifier: ViewModifier {
-    @State private var isPressed = false
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @GestureState private var isPressed = false
 
     func body(content: Content) -> some View {
         content
-            .scaleEffect(isPressed ? 0.97 : 1.0)
-            .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isPressed)
+            .scaleEffect(isPressed && !reduceMotion ? 0.985 : 1.0)
+            .animation(AppMotion.animation(reduceMotion: reduceMotion), value: isPressed)
             .simultaneousGesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { _ in isPressed = true }
-                    .onEnded { _ in isPressed = false }
+                    .updating($isPressed) { _, state, _ in state = true }
             )
+    }
+}
+
+private struct AppMotionReduceOverrideKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// Internal Cloud-test override; the system preference always wins.
+    var appMotionReduceOverride: Bool {
+        get { self[AppMotionReduceOverrideKey.self] }
+        set { self[AppMotionReduceOverrideKey.self] = newValue }
+    }
+
+    var appReduceMotion: Bool {
+        accessibilityReduceMotion || appMotionReduceOverride
+    }
+}
+
+/// Short, consistent motion that keeps text readable and controls responsive.
+enum AppMotion {
+    static func animation(reduceMotion: Bool) -> Animation? {
+        reduceMotion ? nil : .smooth(duration: 0.24)
+    }
+
+    static func transition(reduceMotion: Bool) -> AnyTransition {
+        reduceMotion
+            ? .opacity
+            : .asymmetric(
+                insertion: .opacity.combined(with: .offset(y: 8)),
+                removal: .opacity.combined(with: .offset(y: -4))
+            )
+    }
+}
+
+private struct AppRevealModifier: ViewModifier {
+    @Environment(\.appReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content.transition(AppMotion.transition(reduceMotion: reduceMotion))
+    }
+}
+
+private struct AppMotionModifier<Value: Equatable>: ViewModifier {
+    @Environment(\.appReduceMotion) private var reduceMotion
+    let value: Value
+
+    func body(content: Content) -> some View {
+        content.animation(AppMotion.animation(reduceMotion: reduceMotion), value: value)
     }
 }
 
 // MARK: - View Extensions
 
 extension View {
+    func appReveal() -> some View {
+        modifier(AppRevealModifier())
+    }
+
+    func appMotion<Value: Equatable>(value: Value) -> some View {
+        modifier(AppMotionModifier(value: value))
+    }
+
     /// 有機微粒紋理背景
     func organicBackground(grainOpacity: Double = 0.035) -> some View {
         modifier(OrganicBackgroundModifier(grainOpacity: grainOpacity))

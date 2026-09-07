@@ -50,19 +50,28 @@ struct ConfettiView: View {
 
 struct ConfettiOverlay: ViewModifier {
     @Binding var show: Bool
+    @Environment(\.appReduceMotion) private var reduceMotion
     
     func body(content: Content) -> some View {
         content
             .overlay {
-                if show {
+                if show && !reduceMotion {
                     ConfettiView()
                         .allowsHitTesting(false)
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                                show = false
-                            }
-                        }
+                        .accessibilityHidden(true)
                 }
+            }
+            .task(id: show) {
+                guard show else { return }
+                if !reduceMotion {
+                    do {
+                        try await Task.sleep(for: .seconds(2))
+                    } catch {
+                        return
+                    }
+                }
+                guard !Task.isCancelled else { return }
+                show = false
             }
     }
 }

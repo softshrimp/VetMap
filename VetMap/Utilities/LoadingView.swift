@@ -89,34 +89,37 @@ struct ShimmerRow: View {
 }
 
 private struct ShimmerModifier: ViewModifier {
-    @State private var phase: CGFloat = -1
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
             .overlay {
-                GeometryReader { geometry in
-                    LinearGradient(
-                        stops: [
-                            .init(color: .clear, location: 0),
-                            .init(color: .white.opacity(0.35), location: 0.35),
-                            .init(color: .white.opacity(0.55), location: 0.5),
-                            .init(color: .white.opacity(0.35), location: 0.65),
-                            .init(color: .clear, location: 1)
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .scaleEffect(x: 1.6, y: 1, anchor: .center)
-                    .offset(x: phase * geometry.size.width)
-                    .mask(content)
+                if !reduceMotion {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+                        GeometryReader { geometry in
+                            let phase = timeline.date.timeIntervalSinceReferenceDate
+                                .truncatingRemainder(dividingBy: 1.5) / 1.5 * 2 - 1
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .clear, location: 0),
+                                    .init(color: .white.opacity(0.35), location: 0.35),
+                                    .init(color: .white.opacity(0.55), location: 0.5),
+                                    .init(color: .white.opacity(0.35), location: 0.65),
+                                    .init(color: .clear, location: 1)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .scaleEffect(x: 1.6, y: 1, anchor: .center)
+                            .offset(x: phase * geometry.size.width)
+                            .mask(content)
+                        }
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
             }
             .clipped()
-            .onAppear {
-                withAnimation(.linear(duration: 1.5).repeatForever(autoreverses: false)) {
-                    phase = 1
-                }
-            }
     }
 }
 

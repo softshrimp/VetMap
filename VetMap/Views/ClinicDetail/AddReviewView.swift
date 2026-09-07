@@ -152,22 +152,28 @@ struct AddReviewView: View {
                 Label("請輸入有效金額，或留空。", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(AppTheme.warning)
+                    .appReveal()
             }
         } header: {
             Label("治療與費用", systemImage: "dollarsign.circle.fill")
         } footer: {
             Text(clinicName)
         }
+        .appMotion(value: hasInvalidCost)
     }
 
     @ViewBuilder
     private var validationSection: some View {
-        if let validationMessage {
-            Section {
-                Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.red)
+        Group {
+            if let validationMessage {
+                Section {
+                    Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.red)
+                }
+                .appReveal()
             }
         }
+        .appMotion(value: validationMessage != nil)
     }
 
     // MARK: - Computed properties

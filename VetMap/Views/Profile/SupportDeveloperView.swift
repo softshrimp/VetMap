@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct SupportDeveloperView: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var viewModel = SupportDeveloperViewModel()
 
     var body: some View {
@@ -27,7 +28,7 @@ struct SupportDeveloperView: View {
                         Button {
                             Task { await viewModel.purchase(productID: option.id) }
                         } label: {
-                            HStack(spacing: 14) {
+                            supportOptionLayout {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(option.title)
                                         .font(.headline)
@@ -36,13 +37,18 @@ struct SupportDeveloperView: View {
                                         .foregroundStyle(.secondary)
                                         .multilineTextAlignment(.leading)
                                 }
-                                Spacer(minLength: 12)
+                                if !dynamicTypeSize.isAccessibilitySize {
+                                    Spacer(minLength: 12)
+                                }
                                 if viewModel.purchasingProductID == option.id {
                                     ProgressView()
                                 } else if let price = option.displayPrice {
                                     Text(price)
                                         .font(.headline)
                                         .monospacedDigit()
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 8)
+                                        .background(AppTheme.primary.opacity(0.10), in: Capsule())
                                 } else {
                                     Text("未能載入")
                                         .font(.caption)
@@ -50,10 +56,13 @@ struct SupportDeveloperView: View {
                                 }
                             }
                             .contentShape(Rectangle())
+                            .padding(.vertical, 4)
+                            .appMotion(value: viewModel.purchasingProductID == option.id)
                         }
                         .disabled(viewModel.isPurchasing || option.displayPrice == nil)
                         .accessibilityLabel("\(option.title)，\(option.displayPrice ?? "暫時未能載入")")
                         .accessibilityHint("一次性支持，並非訂閱或自動續期")
+                        .appReveal()
                     }
 
                     if viewModel.displayPrices.isEmpty {
@@ -66,14 +75,27 @@ struct SupportDeveloperView: View {
             if let errorMessage = viewModel.errorMessage {
                 Section { Label(errorMessage, systemImage: "exclamationmark.triangle")
                         .foregroundStyle(AppTheme.warning) }
+                    .appReveal()
             }
 
             if viewModel.purchaseSucceeded {
                 Section { Label("多謝你支持 VetMap！", systemImage: "heart.fill")
                         .foregroundStyle(AppTheme.primary) }
+                    .appReveal()
             }
         }
         .navigationTitle("支持開發")
+        .appMotion(value: viewModel.isLoading)
+        .appMotion(value: viewModel.errorMessage)
+        .appMotion(value: viewModel.purchaseSucceeded)
         .task { await viewModel.load() }
+    }
+
+    private var supportOptionLayout: AnyLayout {
+        if dynamicTypeSize.isAccessibilitySize {
+            AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+        } else {
+            AnyLayout(HStackLayout(spacing: 14))
+        }
     }
 }

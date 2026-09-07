@@ -7,6 +7,7 @@ struct ReviewRowView: View {
     var onReport: ((String) -> Void)?
     var onBlockAuthor: (() -> Void)?
     var onMessageAuthor: (() -> Void)?
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     private static let reportReasons = ["不實內容", "冒犯性言論", "廣告或垃圾訊息", "其他"]
 
@@ -133,7 +134,10 @@ struct ReviewRowView: View {
                     .font(.caption2)
                     .foregroundStyle(AppTheme.warning)
                     .scaleEffect(value <= review.rating ? 1.0 : 0.8)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.6).delay(Double(value) * 0.1), value: review.rating)
+                    .animation(
+                        AppMotion.animation(reduceMotion: reduceMotion),
+                        value: review.rating
+                    )
             }
         }
         .accessibilityLabel("評分 \(review.rating) 分")

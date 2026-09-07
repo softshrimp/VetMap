@@ -21,13 +21,15 @@ struct ClinicSearchField: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.secondary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("清除搜尋")
+                .appReveal()
             }
         }
         .font(.subheadline)
+        .appMotion(value: text.isEmpty)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
         .background(Color(.systemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
@@ -50,6 +52,7 @@ struct ClinicFilterControls: View {
 
                     if filter.isActive {
                         clearButton
+                            .appReveal()
                     }
                 }
                 .padding(.vertical, 1)
@@ -62,8 +65,12 @@ struct ClinicFilterControls: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityLabel(limitationMessage)
+                    .appReveal()
             }
         }
+        .appMotion(value: filter.isActive)
+        .appMotion(value: filter.availability)
+        .appMotion(value: filter.region)
     }
 
     private var availabilityMenu: some View {

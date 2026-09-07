@@ -5,6 +5,7 @@ struct QuoteListView: View {
     let clinicName: String
 
     @ObservedObject private var auth = AuthViewModel.shared
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var viewModel: QuoteViewModel
     @State private var isAddingQuote = false
     @State private var showLogin = false
@@ -41,17 +42,22 @@ struct QuoteListView: View {
                         .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
+                        .appReveal()
                 }
 
                 if viewModel.visibleQuotes.isEmpty {
                     emptyState
+                        .appReveal()
                 } else {
                     ForEach(viewModel.visibleQuotes) { quote in
                         quoteCard(quote)
+                            .transition(publicRowTransition)
                     }
                 }
             }
             .padding(16)
+            .appMotion(value: viewModel.visibleQuotes.map(\.id))
+            .appMotion(value: viewModel.storageError)
         }
         .background(AppTheme.screenBackground)
         .refreshable {
@@ -115,6 +121,15 @@ struct QuoteListView: View {
         .padding(40)
         .frame(maxWidth: .infinity)
         .appCard()
+    }
+
+    private var publicRowTransition: AnyTransition {
+        .asymmetric(
+            insertion: reduceMotion
+                ? .opacity
+                : .opacity.combined(with: .offset(y: 8)),
+            removal: .identity
+        )
     }
 
     private func quoteCard(_ quote: Quote) -> some View {

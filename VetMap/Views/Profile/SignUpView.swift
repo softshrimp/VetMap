@@ -140,36 +140,44 @@ struct SignUpView: View {
 
     @ViewBuilder
     private var validationErrorSection: some View {
-        if let error = validationError {
-            HStack(spacing: 8) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-                Text(error)
-                    .font(.callout)
-                    .foregroundStyle(.orange)
+        Group {
+            if let error = validationError {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text(error)
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(.horizontal, 16)
+                .appReveal()
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .padding(.horizontal, 16)
         }
+        .appMotion(value: validationError != nil)
     }
 
     @ViewBuilder
     private var authErrorSection: some View {
-        if let error = authViewModel.errorMessage {
-            HStack(spacing: 8) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-                Text(error)
-                    .font(.callout)
-                    .foregroundStyle(.orange)
+        Group {
+            if let error = authViewModel.errorMessage {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text(error)
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(.horizontal, 16)
+                .appReveal()
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .padding(.horizontal, 16)
         }
+        .appMotion(value: authViewModel.errorMessage != nil)
     }
 
     // MARK: - Button
@@ -187,12 +195,14 @@ struct SignUpView: View {
                 if isLoading {
                     ProgressView()
                         .tint(.white)
+                        .appReveal()
                 }
                 Text("註冊")
                     .fontWeight(.semibold)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
+            .appMotion(value: isLoading)
         }
         .foregroundStyle(.white)
         .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))

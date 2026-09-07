@@ -6,7 +6,7 @@ struct ErrorBanner: View {
     var tint: Color = AppTheme.warning
     var onDismiss: (() -> Void)?
 
-    @State private var isVisible = false
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 10) {
@@ -23,16 +23,14 @@ struct ErrorBanner: View {
 
             if let onDismiss {
                 Button {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-                        isVisible = false
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
                         onDismiss()
                     }
                 } label: {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel("關閉")
             }
@@ -46,14 +44,7 @@ struct ErrorBanner: View {
             RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
                 .stroke(tint.opacity(0.22), lineWidth: 1)
         )
-        .offset(y: isVisible ? 0 : -120)
-        .opacity(isVisible ? 1 : 0)
-        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: isVisible)
-        .onAppear {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
-                isVisible = true
-            }
-        }
+        .appReveal()
     }
 }
 

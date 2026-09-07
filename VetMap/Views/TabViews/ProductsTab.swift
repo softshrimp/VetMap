@@ -22,15 +22,19 @@ struct ProductsTab: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
 
-                switch selectedSegment {
-                case .products:
-                    productContent
-                case .insurance:
-                    InsuranceListView(viewModel: insuranceViewModel)
+                Group {
+                    switch selectedSegment {
+                    case .products:
+                        productContent
+                            .appMotion(value: productContentState)
+                    case .insurance:
+                        InsuranceListView(viewModel: insuranceViewModel)
+                            .appReveal()
+                    }
                 }
+                .appMotion(value: selectedSegment)
             }
             .organicBackground()
-            .animation(.default, value: selectedSegment)
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.large)
             .task {
@@ -45,6 +49,7 @@ struct ProductsTab: View {
         if productViewModel.isLoading && productViewModel.products.isEmpty {
             ProgressView("載入香港服務目錄…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .appReveal()
         } else if let errorMessage = productViewModel.errorMessage,
                   productViewModel.products.isEmpty {
             ContentUnavailableView {
@@ -57,15 +62,41 @@ struct ProductsTab: View {
                 }
                 .buttonStyle(.borderedProminent)
             }
+            .appReveal()
         } else if productViewModel.products.isEmpty {
             ContentUnavailableView(
                 "暫未有服務資料",
                 systemImage: "storefront",
                 description: Text("經審核的香港寵物服務將會顯示在此。")
             )
+            .appReveal()
         } else {
             ProductListView(viewModel: productViewModel)
+                .appReveal()
         }
+    }
+
+    private var productContentState: CatalogContentState {
+        if productViewModel.isLoading && productViewModel.products.isEmpty {
+            return .loading
+        }
+        if productViewModel.errorMessage != nil && productViewModel.products.isEmpty {
+            return .error
+        }
+        if productViewModel.products.isEmpty {
+            return .empty
+        }
+        return .results(
+            category: productViewModel.selectedCategory,
+            ids: productViewModel.filteredProducts.map(\.id)
+        )
+    }
+
+    private enum CatalogContentState: Equatable {
+        case loading
+        case error
+        case empty
+        case results(category: String, ids: [String])
     }
 
     private var navigationTitle: String {

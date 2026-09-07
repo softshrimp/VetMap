@@ -53,7 +53,7 @@ struct AddQuoteView: View {
                             .focused($focusedField, equals: .estimatedCost)
                     }
 
-                    Toggle("尚未治療", isOn: $isNotTreated.animation())
+                    Toggle("尚未治療", isOn: $isNotTreated)
 
                     if !isNotTreated {
                         HStack {
@@ -63,6 +63,7 @@ struct AddQuoteView: View {
                                 .keyboardType(.decimalPad)
                                 .focused($focusedField, equals: .actualCost)
                         }
+                        .appReveal()
                     }
 
                     LabeledContent("幣別") {
@@ -71,6 +72,7 @@ struct AddQuoteView: View {
                 } header: {
                     Label("費用明細", systemImage: "dollarsign.circle.fill")
                 }
+                .appMotion(value: isNotTreated)
 
                 Section {
                     ZStack(alignment: .topLeading) {
@@ -140,6 +142,11 @@ struct AddQuoteView: View {
         }
         .onChange(of: auth.authState) { _, _ in
             authenticationDidChange()
+        }
+        .onChange(of: isNotTreated) { _, notTreated in
+            if notTreated && focusedField == .actualCost {
+                focusedField = nil
+            }
         }
         .onChange(of: auth.user?.uid) { _, _ in
             authenticationDidChange()

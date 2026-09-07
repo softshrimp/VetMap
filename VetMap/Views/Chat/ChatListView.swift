@@ -1,19 +1,41 @@
 import SwiftUI
 
 struct ChatListView: View {
+    @Environment(\.appReduceMotion) private var reduceMotion
     @ObservedObject private var auth = AuthViewModel.shared
     @ObservedObject private var chat = ChatStore.shared
     @ObservedObject private var moderation = ModerationStore.shared
     @State private var showLogin = false
+    /// The only account whose conversation snapshots this view may render.
+    /// Keeping this separate from `auth.user` prevents a stale shared store from
+    /// briefly appearing while Firebase switches accounts or clears a session.
+    @State private var conversationOwnerUserID: String?
 
     private var currentUserID: String? { auth.user?.uid }
 
+    private var mayShowPrivateConversations: Bool {
+        auth.authState == .signedIn
+            && currentUserID != nil
+            && currentUserID == conversationOwnerUserID
+    }
+
     private var visibleConversations: [ChatConversation] {
-        guard let currentUserID else { return [] }
+        guard mayShowPrivateConversations, let currentUserID else { return [] }
         return chat.conversations.filter { conversation in
             guard let otherID = conversation.otherUserID(for: currentUserID) else { return false }
             return !moderation.blockedUserIDs.contains(otherID)
         }
+    }
+
+    /// Conversation rows may enter softly, but never remain onscreen for a
+    /// removal animation when a block, sign-out, or account transition clears
+    /// private data.
+    private var conversationRowTransition: AnyTransition {
+        guard !reduceMotion else { return .identity }
+        return .asymmetric(
+            insertion: .opacity.combined(with: .offset(y: 8)),
+            removal: .identity
+        )
     }
 
     var body: some View {
@@ -26,6 +48,15 @@ struct ChatListView: View {
                     signedOutView
                 case .signedIn:
                     signedInView
+                        .animation(nil, value: moderation.blockedUserIDs)
+                        .appMotion(value: chat.conversationsAreLoading)
+                        .appMotion(value: visibleConversations.isEmpty)
+                        .transaction { transaction in
+                            if !mayShowPrivateConversations {
+                                transaction.animation = nil
+                                transaction.disablesAnimations = true
+                            }
+                        }
                 }
             }
             .navigationTitle("訊息")
@@ -64,8 +95,11 @@ struct ChatListView: View {
 
     @ViewBuilder
     private var signedInView: some View {
-        if chat.conversationsAreLoading && chat.conversations.isEmpty {
+        if !mayShowPrivateConversations {
             ProgressView("載入對話…")
+        } else if chat.conversationsAreLoading && chat.conversations.isEmpty {
+            ProgressView("載入對話…")
+                .appReveal()
         } else if let error = chat.conversationLoadError,
                   visibleConversations.isEmpty {
             ContentUnavailableView {
@@ -79,12 +113,14 @@ struct ChatListView: View {
                 .buttonStyle(.borderedProminent)
                 .tint(AppTheme.primary)
             }
+            .appReveal()
         } else if visibleConversations.isEmpty {
             ContentUnavailableView {
                 Label("未有對話", systemImage: "bubble.left.and.bubble.right")
             } description: {
                 Text("你可在診所評價的操作選單選擇「傳送訊息」開始對話。")
             }
+            .appReveal()
         } else {
             List {
                 if let error = chat.conversationLoadError {
@@ -97,6 +133,7 @@ struct ChatListView: View {
                             chat.observeConversations()
                         }
                     }
+                    .appReveal()
                 }
 
                 Section {
@@ -107,11 +144,17 @@ struct ChatListView: View {
                             } label: {
                                 conversationRow(conversation, target: target)
                             }
+                            .id("\(conversationOwnerUserID ?? "")-\(conversation.id)")
+                            .transition(conversationRowTransition)
                         }
                     }
                 }
             }
             .listStyle(.insetGrouped)
+            .transition(.identity)
+            .animation(nil, value: moderation.blockedUserIDs)
+            .appMotion(value: visibleConversations.map(\.id))
+            .appMotion(value: chat.conversationLoadError)
             .refreshable {
                 chat.observeConversations()
                 await moderation.refreshPublicState()
@@ -146,7 +189,8 @@ struct ChatListView: View {
     }
 
     private func target(for conversation: ChatConversation) -> ChatTarget? {
-        guard let currentUserID,
+        guard mayShowPrivateConversations,
+              let currentUserID,
               let otherID = conversation.otherUserID(for: currentUserID) else {
             return nil
         }
@@ -157,10 +201,30 @@ struct ChatListView: View {
     }
 
     private func startIfSignedIn() {
-        if auth.authState == .signedIn {
-            chat.observeConversations()
-            Task { await moderation.refreshPublicState() }
-        } else {
+        guard auth.authState == .signedIn, let currentUserID else {
+            clearPrivateConversations()
+            return
+        }
+
+        if conversationOwnerUserID != currentUserID {
+            // Do not animate an old account's rows away. The owner guard above
+            // hides them before a new observation is allowed to render.
+            var transaction = Transaction(animation: nil)
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                conversationOwnerUserID = currentUserID
+                chat.resetSession()
+            }
+        }
+        chat.observeConversations()
+        Task { await moderation.refreshPublicState() }
+    }
+
+    private func clearPrivateConversations() {
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            conversationOwnerUserID = nil
             chat.resetSession()
         }
     }

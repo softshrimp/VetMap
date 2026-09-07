@@ -136,19 +136,23 @@ struct LoginView: View {
 
     @ViewBuilder
     private var errorSection: some View {
-        if let error = authViewModel.errorMessage {
-            HStack(spacing: 8) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-                Text(error)
-                    .font(.callout)
-                    .foregroundStyle(.orange)
+        Group {
+            if let error = authViewModel.errorMessage {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text(error)
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .padding(.horizontal, 16)
+                .appReveal()
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .padding(.horizontal, 16)
         }
+        .appMotion(value: authViewModel.errorMessage != nil)
     }
 
     // MARK: - Buttons
@@ -165,12 +169,14 @@ struct LoginView: View {
                 if isLoading {
                     ProgressView()
                         .tint(.white)
+                        .appReveal()
                 }
                 Text("登入")
                     .fontWeight(.semibold)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
+            .appMotion(value: isLoading)
         }
         .foregroundStyle(.white)
         .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -251,12 +257,16 @@ private struct PasswordResetView: View {
 
                     emailSection
 
-                    if isAccepted {
-                        successMessage
-                    } else {
-                        requestErrorMessage
-                        sendButton
+                    Group {
+                        if isAccepted {
+                            successMessage
+                                .appReveal()
+                        } else {
+                            requestErrorMessage
+                            sendButton
+                        }
                     }
+                    .appMotion(value: isAccepted)
                 }
                 .padding(20)
             }
@@ -305,8 +315,10 @@ private struct PasswordResetView: View {
                     .foregroundStyle(.red)
                     .accessibilityIdentifier("passwordReset.emailError")
                     .accessibilityFocused($accessibilityFocus, equals: .fieldError)
+                    .appReveal()
             }
         }
+        .appMotion(value: fieldError != nil)
     }
 
     private var successMessage: some View {
@@ -326,16 +338,20 @@ private struct PasswordResetView: View {
 
     @ViewBuilder
     private var requestErrorMessage: some View {
-        if let requestError {
-            Label(requestError, systemImage: "exclamationmark.triangle.fill")
-                .font(.callout)
-                .foregroundStyle(.orange)
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
-                .accessibilityIdentifier("passwordReset.requestError")
-                .accessibilityFocused($accessibilityFocus, equals: .requestError)
+        Group {
+            if let requestError {
+                Label(requestError, systemImage: "exclamationmark.triangle.fill")
+                    .font(.callout)
+                    .foregroundStyle(.orange)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                    .accessibilityIdentifier("passwordReset.requestError")
+                    .accessibilityFocused($accessibilityFocus, equals: .requestError)
+                    .appReveal()
+            }
         }
+        .appMotion(value: requestError != nil)
     }
 
     private var sendButton: some View {

@@ -26,6 +26,7 @@ private enum ClinicBrowseMode: String, CaseIterable {
 }
 
 struct ClinicListView: View {
+    @Environment(\.appReduceMotion) private var reduceMotion
     @ObservedObject private var authViewModel = AuthViewModel.shared
     @State private var viewModel = ClinicsViewModel()
     @State private var clinicForDetail: VetClinic?
@@ -60,7 +61,7 @@ struct ClinicListView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
                                 rawViewMode = viewMode.next.rawValue
                             }
                         } label: {
@@ -126,7 +127,7 @@ struct ClinicListView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
                                 rawViewMode = viewMode.next.rawValue
                             }
                         } label: {
@@ -184,7 +185,12 @@ struct ClinicListView: View {
                 storageErrorBanner
                 resultsSummary
                 clinicRows
+                    .appReveal()
             }
+            .appMotion(value: viewModel.isLoading)
+            .appMotion(value: viewModel.storageError)
+            .appMotion(value: viewModel.networkError)
+            .appMotion(value: viewModel.filteredClinics.map(\.id))
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .padding(.bottom, 24)
@@ -269,6 +275,7 @@ struct ClinicListView: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
+                .appReveal()
         }
     }
 
@@ -316,7 +323,7 @@ struct ClinicListView: View {
                     }
                 }
             }
-            .animation(.default, value: viewModel.filteredClinics)
+            .appMotion(value: viewModel.filteredClinics.map(\.id))
         }
     }
 
@@ -324,6 +331,7 @@ struct ClinicListView: View {
     private func clinicButton<Label: View>(_ clinic: VetClinic, @ViewBuilder label: () -> Label) -> some View {
         Button { clinicForDetail = clinic } label: { label() }
             .buttonStyle(.plain)
+            .appReveal()
             .overlay(alignment: .topLeading) {
                 if viewModel.isPinned(clinic.id) {
                     Image(systemName: "pin.fill")
