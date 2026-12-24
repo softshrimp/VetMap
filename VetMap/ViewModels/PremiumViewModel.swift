@@ -33,7 +33,7 @@ final class PremiumViewModel {
 
     func purchase(_ plan: PremiumPlan) async {
         guard let product = service.products.first(where: { $0.id == plan.rawValue }) else {
-            purchaseError = "找不到對應產品，請稍後再試"
+            purchaseError = String(localized: "找不到對應產品，請稍後再試")
             return
         }
 
@@ -51,7 +51,7 @@ final class PremiumViewModel {
             purchaseError = error.localizedDescription
             isPurchasing = false
         } catch {
-            purchaseError = "購買失敗：\(error.localizedDescription)"
+            purchaseError = String(localized: "購買失敗：\(error.localizedDescription)")
             isPurchasing = false
         }
     }
@@ -66,7 +66,7 @@ final class PremiumViewModel {
         if service.isPremium {
             purchaseSuccess = true
         } else {
-            purchaseError = "找不到可恢復的購買項目"
+            purchaseError = String(localized: "找不到可恢復的購買項目")
         }
 
         isPurchasing = false

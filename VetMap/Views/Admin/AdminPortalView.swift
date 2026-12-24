@@ -34,7 +34,7 @@ struct AdminPortalView: View {
                         title: "待審核診所",
                         subtitle: "批核社群新增的診所",
                         systemImage: "building.2.crop.circle.fill",
-                        tint: .blue,
+                        tint: AppTheme.accent,
                         badge: store.pendingClinics.count
                     )
                 }
@@ -322,7 +322,7 @@ struct AdminPendingClinicsView: View {
                                 systemImage: "checkmark.circle.fill"
                             )
                             .font(.caption.weight(.medium))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.primaryInk)
                         }
                         decisionButtons(
                             approveDisabled: !pending.clinic.hasReliableHongKongCoordinate
@@ -445,9 +445,9 @@ private enum ClinicApprovalNotice {
     var tint: Color {
         switch self {
         case .notApprovedNoWrite:
-            return AppTheme.warning
+            return AppTheme.warningInk
         case .approvedRefreshFailed:
-            return .green
+            return AppTheme.primaryInk
         }
     }
 
@@ -624,7 +624,7 @@ struct AdminReportsView: View {
                                 .foregroundStyle(.secondary)
                             if availabilityFeedback.isAvailabilityFeedback {
                                 Text("營業資料")
-                                    .appChip(tint: .blue, isFilled: true)
+                                    .appChip(tint: AppTheme.accent, isFilled: true)
                             }
                             Spacer()
                             statusChip(
@@ -795,22 +795,20 @@ private func decisionButtons(
         Button(action: onApprove) {
             Label(approveTitle, systemImage: approveIcon)
                 .font(.caption.weight(.semibold))
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 32)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.capsule)
-        .controlSize(.small)
         .tint(AppTheme.primary)
         .disabled(approveDisabled)
 
         Button(role: .destructive, action: onReject) {
             Label(rejectTitle, systemImage: rejectIcon)
                 .font(.caption.weight(.semibold))
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, minHeight: 32)
         }
         .buttonStyle(.bordered)
         .buttonBorderShape(.capsule)
-        .controlSize(.small)
         .disabled(rejectDisabled)
     }
     .padding(.top, 4)

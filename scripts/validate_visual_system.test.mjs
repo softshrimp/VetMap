@@ -39,7 +39,7 @@ test("retired visual elements never return", async () => {
     ...(await swiftFiles("VetMap/Utilities/")),
     ...(await swiftFiles("VetMapWidget/")),
     {path: "VetMap/ContentView.swift", source: await read("VetMap/ContentView.swift")},
-  ].filter(({path}) => !path.endsWith("PremiumView.swift"));
+  ];
   assert.ok(files.length > 30);
 
   for (const {path, source} of files) {
@@ -105,7 +105,6 @@ test("ink colours reach 4.5:1 on every surface in light and dark", async () => {
 
 test("green stays reserved for clinics that are open now", async () => {
   for (const {path, source} of await swiftFiles("VetMap/Views/")) {
-    if (path.includes("/Admin/") || path.endsWith("PremiumView.swift")) continue;
     assert.doesNotMatch(source, /(?:Color)?\.green\b/u, path);
   }
   const elements = await read("VetMap/Utilities/SignatureElements.swift");
