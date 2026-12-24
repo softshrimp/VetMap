@@ -2216,7 +2216,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "地图搜寻"
+            "value": "地图搜索"
           }
         }
       }
@@ -3050,7 +3050,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "搜寻诊所、地区、服务"
+            "value": "搜索诊所、地区、服务"
           }
         }
       }
@@ -3745,7 +3745,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "清除搜寻"
+            "value": "清除搜索"
           }
         }
       }
@@ -8028,7 +8028,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "部分地址坐标资料来源为香港特别行政区政府数字政策办公室“地址搜寻服务”。相关资料的知识产权由香港特别行政区政府及有关机构拥有。VetMap 的使用不代表政府认可本 App。"
+            "value": "部分地址坐标资料来源为香港特别行政区政府数字政策办公室“地址搜索服务”。相关资料的知识产权由香港特别行政区政府及有关机构拥有。VetMap 的使用不代表政府认可本 App。"
           }
         }
       }
@@ -8044,7 +8044,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "地址搜寻服务"
+            "value": "地址搜索服务"
           }
         }
       }

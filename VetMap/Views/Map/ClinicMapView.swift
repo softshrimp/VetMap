@@ -20,9 +20,7 @@ struct ClinicMapView: View {
     var body: some View {
         ZStack {
             Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedClinicID) {
-                // 藍色係「你喺度」，唔會同啡色診所針撈亂。
                 UserAnnotation()
-                    .tint(.blue)
 
                 ForEach(viewModel.mappableClinics) { clinic in
                     if let coordinate = clinic.mapCoordinate {
@@ -47,6 +45,8 @@ struct ClinicMapView: View {
                 }
             }
             .mapStyle(.standard(elevation: .realistic))
+            // 系統定位點跟地圖主色；藍色係「你喺度」，唔會同啡色診所針撈亂。
+            .tint(.blue)
             .onMapCameraChange(frequency: .onEnd) { context in
                 showsCompactPins = context.region.span.latitudeDelta > MapViewModel.compactPinSpan
             }
@@ -298,8 +298,8 @@ struct ClinicMapView: View {
                                 .frame(width: cardWidth)
                                 .fixedSize(horizontal: false, vertical: true)
                                 // Lazy 橫列只會回報外框高度，所以直接量揀中嗰張卡。
-                                .onGeometryChange(for: CGFloat.self) { geometry in
-                                    viewModel.selectedClinicID == clinic.id ? geometry.size.height : 0
+                                .onGeometryChange(for: CGFloat.self) { [isSelected = viewModel.selectedClinicID == clinic.id] geometry in
+                                    isSelected ? geometry.size.height : 0
                                 } action: { height in
                                     if height > 0 { carouselHeight = height + 4 }
                                 }

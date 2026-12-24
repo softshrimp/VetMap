@@ -293,26 +293,21 @@ struct ClinicDetailView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 12) {
-                ClinicAvatar(name: clinic.name, size: 52, font: .title2)
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(clinic.name)
-                        .font(.title2.weight(.bold))
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Text(clinic.address)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    ClinicAvailabilityBadge(clinic: clinic)
+            if dynamicTypeSize.isAccessibilitySize {
+                // 大字級：名稱同地址用盡成行，唔會俾頭像同心心迫窄。
+                HStack {
+                    headerAvatar
+                    Spacer()
+                    FavoriteButton(clinicID: clinic.id)
                 }
-
-                Spacer(minLength: 4)
-
-                FavoriteButton(clinicID: clinic.id)
+                headerText
+            } else {
+                HStack(alignment: .top, spacing: 12) {
+                    headerAvatar
+                    headerText
+                    Spacer(minLength: 4)
+                    FavoriteButton(clinicID: clinic.id)
+                }
             }
 
             HStack(spacing: 10) {
@@ -331,6 +326,26 @@ struct ClinicDetailView: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .appCard()
+    }
+
+    private var headerAvatar: some View {
+        ClinicAvatar(name: clinic.name, size: 52, font: .title2)
+            .accessibilityHidden(true)
+    }
+
+    private var headerText: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(clinic.name)
+                .font(.title2.weight(.bold))
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(clinic.address)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            ClinicAvailabilityBadge(clinic: clinic)
+        }
     }
 
     private var contactActions: some View {
