@@ -39,11 +39,15 @@ struct ClinicDetailView: View {
 
     static let reportReasons = ["資料不實", "重複條目", "已結業", "冒犯內容", "其他"]
 
-    private let actionColumns = [
-        GridItem(.flexible(), spacing: 10),
-        GridItem(.flexible(), spacing: 10),
-        GridItem(.flexible(), spacing: 10)
-    ]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// 大字級時每個動作佔一整行，唔會裁字。
+    private var actionColumns: [GridItem] {
+        Array(
+            repeating: GridItem(.flexible(), spacing: 10),
+            count: dynamicTypeSize.isAccessibilitySize ? 1 : 3
+        )
+    }
 
     private var visibleAverageRating: Double {
         guard !viewModel.visibleReviews.isEmpty else { return 0 }
@@ -72,7 +76,7 @@ struct ClinicDetailView: View {
         return Self.dayTitles.map { key, title in
             let intervals = availability.weeklyHours[key] ?? []
             let hours = intervals.isEmpty
-                ? "休息"
+                ? String(localized: "休息")
                 : intervals
                     .map { "\($0.opensAt)–\($0.closesAt)" }
                     .joined(separator: "、")
@@ -208,7 +212,7 @@ struct ClinicDetailView: View {
             }
             .confirmationDialog("舉報此診所", isPresented: $showClinicReport, titleVisibility: .visible) {
                 ForEach(Self.reportReasons, id: \.self) { reason in
-                    Button(reason) {
+                    Button(LocalizedStringKey(reason)) {
                         submitClinicReport(reason: reason, availabilityFeedback: false)
                     }
                     .disabled(isSubmittingClinicReport || didSubmitClinicReport)
@@ -225,7 +229,7 @@ struct ClinicDetailView: View {
                         ClinicAvailabilityFeedback.reasons(for: availability),
                         id: \.id
                     ) { reason in
-                        Button(reason.rawValue) {
+                        Button(LocalizedStringKey(reason.rawValue)) {
                             submitAvailabilityFeedback(reason, availability: availability)
                         }
                         .disabled(isSubmittingClinicReport || didSubmitClinicReport)
@@ -381,14 +385,14 @@ struct ClinicDetailView: View {
                 }
                 infoRow("地址", clinic.address, systemImage: "mappin.and.ellipse")
                 if clinic.mapCoordinate == nil {
-                    infoRow("地圖位置", "尚待確認", systemImage: "mappin.slash")
+                    infoRow("地圖位置", String(localized: "尚待確認"), systemImage: "mappin.slash")
                 }
                 if let website = clinic.website {
                     infoRow("網站", website.host() ?? website.absoluteString, systemImage: "safari")
                 }
                 infoRow(
                     "資料狀態",
-                    "已通過刊登審核",
+                    String(localized: "已通過刊登審核"),
                     systemImage: "checkmark.circle"
                 )
             }
@@ -575,7 +579,7 @@ struct ClinicDetailView: View {
                     ForEach(curatedOpeningHours, id: \.day) { day, hours in
                         let isToday = day == curatedDayTitle(for: weekdayKey(at: Date()))
                         HStack {
-                            Text(day)
+                            Text(LocalizedStringKey(day))
                                 .foregroundStyle(isToday ? .primary : .secondary)
                             Spacer()
                             Text(hours)
@@ -606,9 +610,7 @@ struct ClinicDetailView: View {
                     .foregroundStyle(AppTheme.primaryInk)
 
                     Text(
-                        "由 \(availability.sourceName) 核實；"
-                            + "\(formattedAvailabilityDate(availability.verifiedAt)) 更新；"
-                            + "資料到期後會停止顯示「營業中」。"
+                        "由 \(availability.sourceName) 核實；\(formattedAvailabilityDate(availability.verifiedAt)) 更新；資料到期後會停止顯示「營業中」。"
                     )
                     .font(.caption)
                     .foregroundStyle(.tertiary)
@@ -633,7 +635,7 @@ struct ClinicDetailView: View {
                 } else {
                     ForEach(visibleOpeningHours, id: \.day) { day, hours in
                         HStack {
-                            Text(day)
+                            Text(LocalizedStringKey(day))
                                 .foregroundStyle(.secondary)
                             Spacer()
                             Text(hours)
@@ -648,9 +650,9 @@ struct ClinicDetailView: View {
 
     private func formattedAvailabilityDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "zh_HK")
         formatter.timeZone = TimeZone(identifier: "Asia/Hong_Kong")
-        formatter.dateFormat = "yyyy年M月d日"
+        formatter.dateStyle = .long
+        formatter.timeStyle = .none
         return formatter.string(from: date)
     }
 
@@ -931,7 +933,7 @@ struct ClinicDetailView: View {
         .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
     }
 
-    private func emptyCommunityState(_ message: String) -> some View {
+    private func emptyCommunityState(_ message: LocalizedStringKey) -> some View {
         HStack(spacing: 10) {
             PetFace(mood: .sleeping, size: 38)
 
@@ -958,7 +960,7 @@ struct ClinicDetailView: View {
     }
 
     private func detailCard<Content: View>(
-        title: String,
+        title: LocalizedStringKey,
         systemImage: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
@@ -974,11 +976,11 @@ struct ClinicDetailView: View {
         .appCard()
     }
 
-    private func infoRow(_ title: String, _ value: String, systemImage: String) -> some View {
+    private func infoRow(_ title: LocalizedStringKey, _ value: String, systemImage: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: systemImage)
                 .foregroundStyle(AppTheme.primaryInk)
-                .frame(width: 22)
+                .frame(minWidth: 22)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -993,7 +995,7 @@ struct ClinicDetailView: View {
         }
     }
 
-    private func actionLabel(_ title: String, systemImage: String) -> some View {
+    private func actionLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
         Label(title, systemImage: systemImage)
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)

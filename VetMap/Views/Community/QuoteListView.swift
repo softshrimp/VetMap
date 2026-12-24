@@ -148,7 +148,7 @@ struct QuoteListView: View {
                                 .confirm(.report(quote, reason: reason))
                             )
                         } label: {
-                            Text("舉報：\(reason)")
+                            Text("舉報：\(NSLocalizedString(reason, comment: ""))")
                         }
                     }
                     Button(role: .destructive) {
@@ -174,7 +174,6 @@ struct QuoteListView: View {
                 Text(quote.createdAt, style: .relative)
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
-                    .environment(\.locale, Locale(identifier: "zh_Hant"))
             }
         }
         .padding(14)

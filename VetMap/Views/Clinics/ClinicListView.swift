@@ -18,9 +18,9 @@ private enum ClinicBrowseMode: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .list:   "列表"
-        case .grid:   "格覽"
-        case .detail: "詳細"
+        case .list:   String(localized: "列表")
+        case .grid:   String(localized: "格覽")
+        case .detail: String(localized: "詳細")
         }
     }
 }
@@ -224,8 +224,8 @@ struct ClinicListView: View {
 
     private var resultCountText: String {
         viewModel.filter.isActive
-            ? "\(viewModel.filteredClinics.count) / \(viewModel.clinics.count) 間診所"
-            : "\(viewModel.filteredClinics.count) 間診所"
+            ? String(localized: "\(viewModel.filteredClinics.count) / \(viewModel.clinics.count) 間診所")
+            : String(localized: "\(viewModel.filteredClinics.count) 間診所")
     }
 
     @ViewBuilder

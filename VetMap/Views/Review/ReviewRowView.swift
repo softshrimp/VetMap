@@ -106,7 +106,7 @@ struct ReviewRowView: View {
                                 Button {
                                     onReport(reason)
                                 } label: {
-                                    Text("舉報：\(reason)")
+                                    Text("舉報：\(NSLocalizedString(reason, comment: ""))")
                                 }
                             }
                         }
@@ -150,18 +150,6 @@ struct ReviewRowView: View {
     }
 
     private func relativeDateString(from date: Date) -> String {
-        let components = Calendar.current.dateComponents(
-            [.year, .month, .weekOfYear, .day, .hour, .minute],
-            from: date,
-            to: Date()
-        )
-
-        if let years = components.year, years > 0 { return "\(years)年前" }
-        if let months = components.month, months > 0 { return "\(months)個月前" }
-        if let weeks = components.weekOfYear, weeks > 0 { return "\(weeks)週前" }
-        if let days = components.day, days > 0 { return "\(days)天前" }
-        if let hours = components.hour, hours > 0 { return "\(hours)小時前" }
-        if let minutes = components.minute, minutes > 0 { return "\(minutes)分鐘前" }
-        return "剛剛"
+        min(date, Date()).formatted(.relative(presentation: .named))
     }
 }

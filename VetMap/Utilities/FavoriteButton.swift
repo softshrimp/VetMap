@@ -126,7 +126,7 @@ final class ClinicFavoritesStore: ObservableObject {
             errorMessage = nil
         } catch {
             guard isCurrentSession(userID: userID, generation: generation) else { return }
-            errorMessage = "無法同步收藏：\(error.localizedDescription)"
+            errorMessage = String(localized: "無法同步收藏：\(error.localizedDescription)")
             CrashReporting.recordError(error, domain: "ClinicFavoritesStore.refresh")
         }
     }
@@ -160,7 +160,9 @@ final class ClinicFavoritesStore: ObservableObject {
         )
         guard nextIDs != previousIDs else {
             if isFavorite && !previousIDs.contains(clinicID) {
-                errorMessage = "最多可收藏 \(ClinicFavorites.maximumCount) 間診所。"
+                errorMessage = String(
+                    localized: "最多可收藏 \(ClinicFavorites.maximumCount) 間診所。"
+                )
             }
             return
         }
@@ -189,7 +191,7 @@ final class ClinicFavoritesStore: ObservableObject {
                 in: clinicIDs
             )
             persist()
-            errorMessage = "無法更新收藏：\(error.localizedDescription)"
+            errorMessage = String(localized: "無法更新收藏：\(error.localizedDescription)")
             CrashReporting.recordError(error, domain: "ClinicFavoritesStore.setFavorite")
         }
     }

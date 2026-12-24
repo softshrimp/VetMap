@@ -15,7 +15,7 @@ struct ProductsTab: View {
             VStack(spacing: 0) {
                 Picker("分類", selection: $selectedSegment) {
                     ForEach(Segment.allCases, id: \.self) { segment in
-                        Text(segment.rawValue).tag(segment)
+                        Text(LocalizedStringKey(segment.rawValue)).tag(segment)
                     }
                 }
                 .pickerStyle(.segmented)

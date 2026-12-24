@@ -59,6 +59,8 @@ struct ClinicMapView: View {
                 .appMotion(value: viewModel.isUrgentMode)
                 .padding(.bottom, 10)
         }
+        // 浮層再大就會遮晒個地圖；「診所」分頁提供同一份名單嘅完整字級。
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onAppear {
             viewModel.loadClinics()
             // Reading the current status does not show a system prompt.
@@ -185,20 +187,20 @@ struct ClinicMapView: View {
 
     private var resultCountText: String {
         if viewModel.isUrgentMode {
-            return "急需模式：現正營業 \(viewModel.filteredClinics.count) / \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記"
+            return String(localized: "急需模式：現正營業 \(viewModel.filteredClinics.count) / \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記")
         }
 
         if viewModel.filter.isActive {
-            return "目錄 \(viewModel.filteredClinics.count) / \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記"
+            return String(localized: "目錄 \(viewModel.filteredClinics.count) / \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記")
         }
 
-        return "目錄 \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記"
+        return String(localized: "目錄 \(viewModel.directoryClinics.count) 間・地圖 \(viewModel.mappableClinics.count) 個標記")
     }
 
     private var pendingLocationMessage: String? {
         let count = viewModel.pendingLocationCount
         guard count > 0 else { return nil }
-        return "\(count) 間診所位置待確認，仍可在下方目錄查看詳情"
+        return String(localized: "\(count) 間診所位置待確認，仍可在下方目錄查看詳情")
     }
 
     private var urgentCareControl: some View {
@@ -435,22 +437,22 @@ struct ClinicMapView: View {
 
     private var locationSettingsRecoveryMessage: String {
         if locationService.authorizationStatus == .restricted {
-            return "此裝置限制了定位服務，請在「設定」檢查定位服務或裝置限制。"
+            return String(localized: "此裝置限制了定位服務，請在「設定」檢查定位服務或裝置限制。")
         }
 
-        return "定位權限已關閉，請在「設定」允許 VetMap 於使用 App 期間取用位置。"
+        return String(localized: "定位權限已關閉，請在「設定」允許 VetMap 於使用 App 期間取用位置。")
     }
 
     private var locationButtonAccessibilityHint: String {
         if locationService.requiresSettingsRecovery {
-            return "顯示前往系統設定的選項"
+            return String(localized: "顯示前往系統設定的選項")
         }
 
         if locationService.canUseLocation {
-            return "取得最新位置並將地圖移到附近"
+            return String(localized: "取得最新位置並將地圖移到附近")
         }
 
-        return "請求使用位置，以顯示附近診所"
+        return String(localized: "請求使用位置，以顯示附近診所")
     }
 
     private func openLocationSettings() {

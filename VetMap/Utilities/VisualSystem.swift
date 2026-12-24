@@ -198,6 +198,21 @@ extension View {
     }
 }
 
+/// 內容短時置中，字級放大後可以捲動，唔會截字。
+struct CenteredScroll<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+}
+
 // MARK: - Shapes
 
 /// VetMap 的識別輪廓：一個有耳仔的頭。用於頭像、空狀態及品牌標記。

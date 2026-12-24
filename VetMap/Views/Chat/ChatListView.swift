@@ -81,14 +81,16 @@ struct ChatListView: View {
     }
 
     private var signedOutView: some View {
-        PetStateView(.sleeping, "登入後使用聊天室") {
-            Text("同社群評價作者私下交流；你可以隨時舉報訊息或封鎖對方。")
-        } actions: {
-            Button("登入 / 註冊") {
-                showLogin = true
+        CenteredScroll {
+            PetStateView(.sleeping, "登入後使用聊天室") {
+                Text("同社群評價作者私下交流；你可以隨時舉報訊息或封鎖對方。")
+            } actions: {
+                Button("登入 / 註冊") {
+                    showLogin = true
+                }
+                .buttonStyle(PrimaryActionStyle())
+                .padding(.horizontal, 12)
             }
-            .buttonStyle(PrimaryActionStyle())
-            .padding(.horizontal, 12)
         }
     }
 

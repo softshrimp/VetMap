@@ -73,7 +73,7 @@ struct ClinicRowView: View {
 
     private var accessibilityLabel: String {
         let availability = clinic.availabilityLabel(at: availabilityDate)
-            ?? "營業狀態未提供"
+            ?? String(localized: "營業狀態未提供")
         let distance = clinic.distanceText(from: currentLocation)
         return "\(clinic.name)，\(availability)，\(distance)"
     }
@@ -107,7 +107,7 @@ struct ClinicRowView: View {
     }
 
     private func urgentActionButton(
-        _ title: String,
+        _ title: LocalizedStringKey,
         systemImage: String,
         action: @escaping () -> Void
     ) -> some View {

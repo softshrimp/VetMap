@@ -70,58 +70,58 @@ struct ProfileTab: View {
     // MARK: - Signed Out
 
     private var signedOutView: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        CenteredScroll {
+            VStack(spacing: 24) {
+                PetFace(mood: .happy, size: 104)
 
-            PetFace(mood: .happy, size: 104)
+                VStack(spacing: 8) {
+                    Text("登入以解鎖完整功能")
+                        .font(.title3.weight(.semibold))
 
-            VStack(spacing: 8) {
-                Text("登入以解鎖完整功能")
-                    .font(.title3.weight(.semibold))
+                    Text("收藏診所同服務、投稿評論、分享報價")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
 
-                Text("收藏診所同服務、投稿評論、分享報價")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+                Button {
+                    showLogin = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "person.fill")
+                        Text("登入 / 註冊")
+                            .fontWeight(.semibold)
+                    }
+                }
+                .buttonStyle(PrimaryActionStyle())
+                .padding(.horizontal, 20)
+                .accessibilityLabel("登入或註冊")
+                .accessibilityHint("開啟登入頁面")
 
-            Button {
-                showLogin = true
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "person.fill")
-                    Text("登入 / 註冊")
-                        .fontWeight(.semibold)
+                NavigationLink {
+                    SupportContactView()
+                } label: {
+                    Label("支援與聯絡", systemImage: "questionmark.circle")
+                        .font(.subheadline.weight(.semibold))
+                }
+
+                NavigationLink {
+                    SupportDeveloperView()
+                } label: {
+                    Label("支持開發", systemImage: "cup.and.saucer.fill")
+                        .font(.subheadline.weight(.semibold))
+                }
+
+                NavigationLink {
+                    AboutVetMapView()
+                } label: {
+                    Label("關於 VetMap", systemImage: "info.circle")
+                        .font(.subheadline.weight(.semibold))
                 }
             }
-            .buttonStyle(PrimaryActionStyle())
-            .padding(.horizontal, 40)
-            .accessibilityLabel("登入或註冊")
-            .accessibilityHint("開啟登入頁面")
-
-            NavigationLink {
-                SupportContactView()
-            } label: {
-                Label("支援與聯絡", systemImage: "questionmark.circle")
-                    .font(.subheadline.weight(.semibold))
-            }
-
-            NavigationLink {
-                SupportDeveloperView()
-            } label: {
-                Label("支持開發", systemImage: "cup.and.saucer.fill")
-                    .font(.subheadline.weight(.semibold))
-            }
-
-            NavigationLink {
-                AboutVetMapView()
-            } label: {
-                Label("關於 VetMap", systemImage: "info.circle")
-                    .font(.subheadline.weight(.semibold))
-            }
-
-            Spacer()
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 24)
         }
-        .padding(.bottom, 40)
     }
 
     // MARK: - Signed In
@@ -297,13 +297,13 @@ struct ProfileTab: View {
     private var userHeader: some View {
         HStack(spacing: 14) {
             ClinicAvatar(
-                name: authViewModel.user?.displayName ?? "用戶",
+                name: authViewModel.user?.displayName ?? String(localized: "用戶"),
                 size: 60,
                 font: .title2
             )
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(authViewModel.user?.displayName ?? "用戶")
+                Text(authViewModel.user?.displayName ?? String(localized: "用戶"))
                     .font(.headline)
                 Text(authViewModel.user?.email ?? "")
                     .font(.subheadline)

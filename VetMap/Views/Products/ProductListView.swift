@@ -18,9 +18,9 @@ private enum ProductBrowseMode: String, CaseIterable {
 
     var label: String {
         switch self {
-        case .list: "列表"
-        case .grid: "格覽"
-        case .detail: "詳細"
+        case .list: String(localized: "列表")
+        case .grid: String(localized: "格覽")
+        case .detail: String(localized: "詳細")
         }
     }
 }
@@ -178,7 +178,7 @@ private struct CategoryFilterRow: View {
                         selected = category
                     } label: {
                         // 同一粒膠囊滑去新分類，令「由邊去邊」睇得明。
-                        Text(category)
+                        Text(LocalizedStringKey(category))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(selected == category ? Color.white : AppTheme.accentInk)
                             .padding(.horizontal, 16)
@@ -219,7 +219,7 @@ private struct ProductCardView: View {
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
 
-                Text(product.category)
+                Text(LocalizedStringKey(product.category))
                     .appChip(tint: AppTheme.accent)
             }
             .padding(.horizontal, 12)
@@ -260,7 +260,7 @@ private struct ProductListRowView: View {
                 Text(product.name)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
-                Text(product.category)
+                Text(LocalizedStringKey(product.category))
                     .appChip(tint: AppTheme.accent)
             }
 
@@ -297,7 +297,7 @@ private struct ProductDetailCard: View {
                 Text(product.name)
                     .font(.headline.weight(.semibold))
                     .lineLimit(2)
-                Text(product.category)
+                Text(LocalizedStringKey(product.category))
                     .appChip(tint: AppTheme.accent)
             }
             .padding(12)

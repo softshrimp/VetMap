@@ -38,6 +38,8 @@
       </BuildActionEntries>
    </BuildAction>
    <TestAction
+      language = "zh-Hant"
+      region = "HK"
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"

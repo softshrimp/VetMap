@@ -2,7 +2,7 @@ import SwiftUI
 
 struct ClinicSearchField: View {
     @Binding var text: String
-    var placeholder: String
+    var placeholder: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 8) {
@@ -77,7 +77,7 @@ struct ClinicFilterControls: View {
         Menu {
             Picker("營業狀態", selection: $filter.availability) {
                 ForEach(ClinicSearchFilter.Availability.allCases) { availability in
-                    Text(availability.rawValue).tag(availability)
+                    Text(availability.label).tag(availability)
                 }
             }
         } label: {
@@ -96,7 +96,7 @@ struct ClinicFilterControls: View {
         Menu {
             Picker("地區", selection: $filter.region) {
                 ForEach(ClinicSearchFilter.Region.allCases) { region in
-                    Text(region.rawValue).tag(region)
+                    Text(region.label).tag(region)
                 }
             }
         } label: {

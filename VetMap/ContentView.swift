@@ -135,7 +135,7 @@ struct ContentView: View {
         NavigationSplitView {
             List(selection: $selectedTab) {
                 ForEach(Self.visibleTabs, id: \.self) { tab in
-                    Label(tab.rawValue, systemImage: tab.systemImage)
+                    Label(LocalizedStringKey(tab.rawValue), systemImage: tab.systemImage)
                         .tag(tab)
                 }
             }

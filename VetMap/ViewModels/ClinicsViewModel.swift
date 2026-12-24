@@ -67,7 +67,9 @@ final class ClinicsViewModel {
             storageError = nil
         } catch {
             guard requestGeneration == loadRequestGeneration else { return }
-            networkError = "雲端診所資料暫時無法載入：\(error.localizedDescription)"
+            networkError = String(
+                localized: "雲端診所資料暫時無法載入：\(error.localizedDescription)"
+            )
             storageError = networkError
             CrashReporting.recordError(error, domain: "ClinicsViewModel.loadClinics")
         }

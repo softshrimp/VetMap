@@ -194,7 +194,9 @@ final class MapViewModel {
             clinics = fetchedClinics
         } catch {
             guard requestGeneration == loadRequestGeneration else { return }
-            networkError = "雲端診所資料暫時無法載入：\(error.localizedDescription)"
+            networkError = String(
+                localized: "雲端診所資料暫時無法載入：\(error.localizedDescription)"
+            )
             CrashReporting.recordError(error, domain: "MapViewModel.loadClinics")
         }
 
@@ -332,8 +334,8 @@ extension VetClinic {
     }
 
     func distanceText(from location: CLLocation?) -> String {
-        guard let mapCoordinate else { return "位置待確認" }
-        guard let location else { return "距離待定位" }
+        guard let mapCoordinate else { return String(localized: "位置待確認") }
+        guard let location else { return String(localized: "距離待定位") }
 
         let clinicLocation = CLLocation(
             latitude: mapCoordinate.latitude,

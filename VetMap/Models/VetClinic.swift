@@ -77,7 +77,9 @@ extension VetClinic {
         if availability.is24Hours {
             let label = availability.displayLabel
                 .trimmingCharacters(in: .whitespacesAndNewlines)
-            return .open24Hours(label: label.isEmpty ? "24 小時" : label)
+            return .open24Hours(
+                label: NSLocalizedString(label.isEmpty ? "24 小時" : label, comment: "")
+            )
         }
 
         guard
@@ -112,15 +114,17 @@ extension VetClinic {
         case .open24Hours(let label):
             return label
         case .open(let closingTime):
-            return "營業中 · 至 \(formattedClinicTime(closingTime))"
+            return String(localized: "營業中 · 至 \(formattedClinicTime(closingTime))")
         case .closed:
             if hasCurrentNightService(at: date) {
-                return "設夜診"
+                return String(localized: "設夜診")
             }
             guard let nextOpening = availability?.nextOpening(at: date) else {
-                return "休息中"
+                return String(localized: "休息中")
             }
-            return "休息中 · 預計\(formattedNextOpening(nextOpening, relativeTo: date)) 再開"
+            return String(
+                localized: "休息中 · 預計\(formattedNextOpening(nextOpening, relativeTo: date)) 再開"
+            )
         case .unavailable:
             return nil
         }
@@ -164,15 +168,12 @@ extension VetClinic {
         ).day
         let dayLabel: String
         switch dayOffset {
-        case 0: dayLabel = "今日"
-        case 1: dayLabel = "明日"
+        case 0: dayLabel = String(localized: "今日")
+        case 1: dayLabel = String(localized: "明日")
         default:
-            let formatter = DateFormatter()
-            formatter.calendar = calendar
-            formatter.locale = Locale(identifier: "zh_HK")
-            formatter.timeZone = calendar.timeZone
-            formatter.dateFormat = "EEEE"
-            dayLabel = formatter.string(from: opening)
+            let weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"]
+            let weekday = weekdays[calendar.component(.weekday, from: opening) - 1]
+            dayLabel = NSLocalizedString(weekday, comment: "")
         }
         return "\(dayLabel) \(formattedClinicTime(opening))"
     }

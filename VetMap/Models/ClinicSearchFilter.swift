@@ -6,13 +6,14 @@ struct ClinicSearchFilter: Equatable {
         case hongKong = "香港"
 
         var id: String { rawValue }
+        var label: String { NSLocalizedString(rawValue, comment: "") }
 
         var title: String {
             switch self {
             case .all:
-                return "地區"
+                return NSLocalizedString("地區", comment: "")
             case .hongKong:
-                return "香港"
+                return label
             }
         }
     }
@@ -24,6 +25,7 @@ struct ClinicSearchFilter: Equatable {
         case premium = "$$$"
 
         var id: String { rawValue }
+        var label: String { NSLocalizedString(rawValue, comment: "") }
 
         var title: String {
             switch self {
@@ -46,9 +48,10 @@ struct ClinicSearchFilter: Equatable {
         case nightService = "夜診"
 
         var id: String { rawValue }
+        var label: String { NSLocalizedString(rawValue, comment: "") }
 
         var title: String {
-            self == .all ? "營業狀態" : rawValue
+            self == .all ? NSLocalizedString("營業狀態", comment: "") : label
         }
 
         var limitationMessage: String? {
@@ -56,7 +59,7 @@ struct ClinicSearchFilter: Equatable {
             case .all:
                 return nil
             case .openNow, .open24Hours, .nightService:
-                return "只按有現行官方營業資料的診所篩選；未列出的診所不代表休息，出發前請先致電。"
+                return NSLocalizedString("只按有現行官方營業資料的診所篩選；未列出的診所不代表休息，出發前請先致電。", comment: "")
             }
         }
     }
@@ -81,18 +84,18 @@ struct ClinicSearchFilter: Equatable {
         }
 
         if region != .all {
-            parts.append(region.rawValue)
+            parts.append(region.label)
         }
 
         if availability != .all {
-            parts.append(availability.rawValue)
+            parts.append(availability.label)
         }
 
         if price != .all {
-            parts.append(price.rawValue)
+            parts.append(price.label)
         }
 
-        return parts.isEmpty ? "全部診所" : parts.joined(separator: "・")
+        return parts.isEmpty ? NSLocalizedString("全部診所", comment: "") : parts.joined(separator: "・")
     }
 
     func results(
