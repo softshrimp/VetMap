@@ -82,7 +82,7 @@ struct ChatThreadView: View {
             titleVisibility: .visible
         ) {
             ForEach(["騷擾或冒犯", "仇恨或危險內容", "廣告或詐騙", "不實內容", "其他"], id: \.self) { reason in
-                Button(reason) {
+                Button(LocalizedStringKey(reason)) {
                     submitReport(reason: reason)
                 }
             }
@@ -231,7 +231,7 @@ struct ChatThreadView: View {
             if isMine { Spacer(minLength: 54) }
 
             VStack(alignment: isMine ? .trailing : .leading, spacing: 4) {
-                Text(message.isDeleted ? "訊息已刪除" : message.body)
+                Text(message.isDeleted ? String(localized: "訊息已刪除") : message.body)
                     .font(.body)
                     .foregroundStyle(
                         message.isDeleted
@@ -427,7 +427,7 @@ struct ChatThreadView: View {
             do {
                 try await chat.reportMessage(message, reason: reason)
                 guard mayHandlePrivateResult(for: actionUserID) else { return }
-                notice = "舉報已送出，管理員會盡快審核。"
+                notice = String(localized: "舉報已送出，管理員會盡快審核。")
             } catch {
                 guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = error.localizedDescription
@@ -443,7 +443,7 @@ struct ChatThreadView: View {
                 guard mayHandlePrivateResult(for: actionUserID) else { return }
                 clearPrivateContentWithoutAnimation()
                 didBlock = true
-                notice = "已封鎖 \(target.displayName)。"
+                notice = String(localized: "已封鎖 \(target.displayName)。")
             } catch {
                 guard mayHandlePrivateResult(for: actionUserID) else { return }
                 notice = error.localizedDescription

@@ -883,7 +883,7 @@ struct ClinicDetailView: View {
     private func quoteRow(_ quote: Quote) -> some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(quote.treatmentType)
+                Text(NSLocalizedString(quote.treatmentType, comment: ""))
                     .font(.subheadline.weight(.semibold))
 
                 Text(quote.notes)

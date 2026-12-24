@@ -152,7 +152,7 @@ struct ReviewListView: View {
 
             Picker("排序", selection: $viewModel.sortOrder) {
                 ForEach(ReviewSortOrder.allCases, id: \.self) { order in
-                    Text(order.rawValue).tag(order)
+                    Text(LocalizedStringKey(order.rawValue)).tag(order)
                 }
             }
             .pickerStyle(.segmented)

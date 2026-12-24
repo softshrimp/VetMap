@@ -61,7 +61,7 @@ struct SupportDeveloperView: View {
                             .appMotion(value: viewModel.purchasingProductID == option.id)
                         }
                         .disabled(viewModel.isPurchasing || option.displayPrice == nil)
-                        .accessibilityLabel("\(option.title)，\(option.displayPrice ?? "暫時未能載入")")
+                        .accessibilityLabel("\(option.title)，\(option.displayPrice ?? String(localized: "暫時未能載入"))")
                         .accessibilityHint("一次性支持，並非訂閱或自動續期")
                         .appReveal()
                     }

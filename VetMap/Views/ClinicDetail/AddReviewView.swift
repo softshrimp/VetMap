@@ -134,7 +134,7 @@ struct AddReviewView: View {
         Section {
             Picker("治療類型", selection: $treatmentType) {
                 ForEach(treatmentTypes, id: \.self) { type in
-                    Text(type).tag(type)
+                    Text(NSLocalizedString(type, comment: "")).tag(type)
                 }
             }
 
@@ -180,11 +180,11 @@ struct AddReviewView: View {
 
     private var ratingDescription: String {
         switch rating {
-        case 1: return "非常不滿意"
-        case 2: return "不滿意"
-        case 3: return "一般"
-        case 4: return "滿意"
-        case 5: return "非常滿意"
+        case 1: return String(localized: "非常不滿意")
+        case 2: return String(localized: "不滿意")
+        case 3: return String(localized: "一般")
+        case 4: return String(localized: "滿意")
+        case 5: return String(localized: "非常滿意")
         default: return ""
         }
     }
@@ -207,22 +207,22 @@ struct AddReviewView: View {
 
     private func submit() async {
         guard !trimmed(title).isEmpty else {
-            validationMessage = "請填寫評價標題。"
+            validationMessage = String(localized: "請填寫評價標題。")
             return
         }
 
         guard !trimmed(content).isEmpty else {
-            validationMessage = "請填寫評價內容。"
+            validationMessage = String(localized: "請填寫評價內容。")
             return
         }
 
         guard (1...5).contains(rating) else {
-            validationMessage = "請選擇評分。"
+            validationMessage = String(localized: "請選擇評分。")
             return
         }
 
         guard !hasInvalidCost else {
-            validationMessage = "請輸入有效金額，或留空後再提交。"
+            validationMessage = String(localized: "請輸入有效金額，或留空後再提交。")
             return
         }
 

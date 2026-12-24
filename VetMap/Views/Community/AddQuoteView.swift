@@ -37,7 +37,7 @@ struct AddQuoteView: View {
                 Section {
                     Picker("治療類型", selection: $treatmentType) {
                         ForEach(treatmentTypes, id: \.self) { type in
-                            Text(type).tag(type)
+                            Text(NSLocalizedString(type, comment: "")).tag(type)
                         }
                     }
                 } header: {
@@ -179,7 +179,7 @@ struct AddQuoteView: View {
 
     private func submit() async {
         guard let estCost = parsedEstimatedCost else {
-            validationMessage = "請輸入有效的預估費用。"
+            validationMessage = String(localized: "請輸入有效的預估費用。")
             return
         }
 

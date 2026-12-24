@@ -9,7 +9,7 @@ struct AccountSettingsView: View {
         Form {
             Section("帳戶") {
                 LabeledContent("顯示名稱") {
-                    Text(authViewModel.user?.displayName ?? "VetMap 用戶")
+                    Text(authViewModel.user?.displayName ?? String(localized: "VetMap 用戶"))
                 }
 
                 if let email = authViewModel.user?.email, !email.isEmpty {
@@ -59,8 +59,13 @@ private struct DeleteAccountView: View {
     @State private var confirmationText = ""
     @State private var password = ""
 
+    /// 三種語言嘅確認字都接受，用邊種介面都刪得到。
+    private static let deletionWords: Set<String> = ["刪除", "删除", "delete"]
+
     private var hasConfirmedDeletion: Bool {
-        confirmationText.trimmingCharacters(in: .whitespacesAndNewlines) == "刪除"
+        Self.deletionWords.contains(
+            confirmationText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        )
     }
 
     var body: some View {
@@ -203,7 +208,7 @@ private struct DeleteAccountView: View {
         }
     }
 
-    private func destructiveButtonLabel(_ title: String) -> some View {
+    private func destructiveButtonLabel(_ title: LocalizedStringKey) -> some View {
         HStack {
             Spacer()
             if authViewModel.isDeletingAccount {

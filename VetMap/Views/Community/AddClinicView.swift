@@ -85,7 +85,7 @@ struct AddClinicView: View {
 
                     Picker("地區", selection: $viewModel.selectedRegion) {
                         ForEach(AddClinicViewModel.RegionPreset.allCases) { region in
-                            Text(region.rawValue).tag(region)
+                            Text(LocalizedStringKey(region.rawValue)).tag(region)
                         }
                     }
 
@@ -212,8 +212,7 @@ struct AddClinicView: View {
             } message: {
                 if let clinic = duplicateMatch?.clinic {
                     Text(
-                        "目錄內已有「\(clinic.name)」（\(clinic.address)）。"
-                            + "如現有資料有誤，請到診所詳情使用回報功能。"
+                        "目錄內已有「\(clinic.name)」（\(clinic.address)）。如現有資料有誤，請到診所詳情使用回報功能。"
                     )
                 } else {
                     Text("請先返回核對；如現有資料有誤，請到診所詳情使用回報功能。")

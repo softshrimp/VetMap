@@ -106,7 +106,8 @@ final class ReviewViewModel {
             reviews = refreshedReviews
             storageError = nil
         } catch {
-            storageError = "雲端評價暫時無法載入：\(error.localizedDescription)"
+            let summary = String(localized: "雲端評價暫時無法載入：")
+            storageError = "\(summary)\(error.localizedDescription)"
             CrashReporting.recordError(error, domain: "ReviewViewModel.loadReviews")
         }
     }

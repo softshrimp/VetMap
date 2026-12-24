@@ -81,7 +81,8 @@ final class QuoteViewModel {
             quotes = refreshedQuotes
             storageError = nil
         } catch {
-            storageError = "雲端報價暫時無法載入：\(error.localizedDescription)"
+            let summary = String(localized: "雲端報價暫時無法載入：")
+            storageError = "\(summary)\(error.localizedDescription)"
             CrashReporting.recordError(error, domain: "QuoteViewModel.loadQuotes")
         }
     }
@@ -91,7 +92,7 @@ final class QuoteViewModel {
         let cleanNotes = trimmed(draft.notes)
 
         guard !type.isEmpty, draft.estimatedCost > 0 else {
-            storageError = "請填寫治療類型和預估費用。"
+            storageError = String(localized: "請填寫治療類型和預估費用。")
             return .failed(
                 message: storageError ?? String(localized: "暫時無法提交報價。")
             )

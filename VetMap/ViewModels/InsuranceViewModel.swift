@@ -27,7 +27,7 @@ final class InsuranceViewModel {
     }
 
     func formattedPremium(_ amount: Decimal) -> String {
-        guard amount > .zero else { return "官方報價" }
+        guard amount > .zero else { return String(localized: "官方報價") }
 
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal

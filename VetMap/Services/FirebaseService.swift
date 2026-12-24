@@ -1003,27 +1003,27 @@ extension FirebaseError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured:
-            "Firebase 尚未設定，無法連接雲端服務。"
+            String(localized: "Firebase 尚未設定，無法連接雲端服務。")
         case .authenticationRequired:
-            "請先登入 Firebase 帳戶再提交。"
+            String(localized: "請先登入 Firebase 帳戶再提交。")
         case .adminRequired:
-            "只有管理員可以執行這項審核操作。"
+            String(localized: "只有管理員可以執行這項審核操作。")
         case .requiresModeration:
-            "此內容必須先提交審核，不能直接公開。"
+            String(localized: "此內容必須先提交審核，不能直接公開。")
         case .documentNotFound(let id):
-            "找不到文件：\(id)"
+            String(localized: "找不到文件：\(id)")
         case .invalidSubmission:
-            "投稿資料不完整，無法審核。"
+            String(localized: "投稿資料不完整，無法審核。")
         case .alreadyModerated:
-            "這項內容已由其他管理員處理。"
+            String(localized: "這項內容已由其他管理員處理。")
         case .publicDocumentConflict:
-            "投稿的公開識別碼與現有內容重複，已停止批准以免覆寫資料。"
+            String(localized: "投稿的公開識別碼與現有內容重複，已停止批准以免覆寫資料。")
         case .invalidReportTarget:
-            "找不到舉報所指的原始內容，已停止下架以免誤刪資料。"
+            String(localized: "找不到舉報所指的原始內容，已停止下架以免誤刪資料。")
         case .invalidReviewID:
-            "評價識別碼無效，未能標記為有用。"
+            String(localized: "評價識別碼無效，未能標記為有用。")
         case .invalidFavoriteClinicID:
-            "診所識別碼無效，未能更新收藏。"
+            String(localized: "診所識別碼無效，未能更新收藏。")
         case .invalidSavedCatalogItemID:
             String(localized: "服務或保險識別碼無效，未能更新收藏。")
         case .authenticationStateChanged:
@@ -1031,13 +1031,13 @@ extension FirebaseError: LocalizedError {
         case .catalogDocumentIdentityMismatch(let id):
             String(localized: "目錄文件識別碼不一致：\(id)")
         case .cannotBlockSelf:
-            "不能封鎖自己的帳戶。"
+            String(localized: "不能封鎖自己的帳戶。")
         case .invalidCatalog:
-            "香港商戶目錄尚未準備好或已過期。"
+            String(localized: "香港商戶目錄尚未準備好或已過期。")
         case .encodingFailed(let error):
-            "資料編碼失敗：\(error.localizedDescription)"
+            String(localized: "資料編碼失敗：\(error.localizedDescription)")
         case .decodingFailed(let error):
-            "資料解碼失敗：\(error.localizedDescription)"
+            String(localized: "資料解碼失敗：\(error.localizedDescription)")
         }
     }
 }

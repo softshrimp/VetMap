@@ -127,7 +127,7 @@ struct QuoteListView: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(quote.treatmentType)
+                    Text(NSLocalizedString(quote.treatmentType, comment: ""))
                         .font(.subheadline.weight(.semibold))
 
                     costSummary(quote)

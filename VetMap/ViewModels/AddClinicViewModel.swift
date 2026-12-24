@@ -76,7 +76,7 @@ final class AddClinicViewModel {
     func lookupAddressLocation() async {
         let query = trimmed(address)
         guard !query.isEmpty else {
-            locationLookupState = .failed("請先填寫地址。")
+            locationLookupState = .failed(String(localized: "請先填寫地址。"))
             return
         }
 
@@ -86,36 +86,36 @@ final class AddClinicViewModel {
             let result = try await geocodingService.resolve(address: query)
             guard query == trimmed(address) else { return }
             guard Self.isHongKongCoordinate(result.coordinate) else {
-                locationLookupState = .failed("只接受香港境內的診所位置。")
+                locationLookupState = .failed(String(localized: "只接受香港境內的診所位置。"))
                 return
             }
 
             selectedRegion = .custom
             latitude = Self.formatCoordinate(result.coordinate.latitude)
             longitude = Self.formatCoordinate(result.coordinate.longitude)
-            locationLookupState = .resolved("已找到：\(result.displayName)")
+            locationLookupState = .resolved(String(localized: "已找到：\(result.displayName)"))
             validationMessage = nil
         } catch {
             guard query == trimmed(address) else { return }
 
-            locationLookupState = .failed("找不到位置，請手動輸入經緯度。")
+            locationLookupState = .failed(String(localized: "找不到位置，請手動輸入經緯度。"))
         }
     }
 
     func makeClinic() -> VetClinic? {
         guard canSubmit else {
-            validationMessage = "請填寫診所名稱、地址、電話和有效位置。"
+            validationMessage = String(localized: "請填寫診所名稱、地址、電話和有效位置。")
             return nil
         }
 
         guard let coordinate = resolvedCoordinate else {
-            validationMessage = "請查找地址或輸入有效的香港經緯度。"
+            validationMessage = String(localized: "請查找地址或輸入有效的香港經緯度。")
             return nil
         }
 
         let reporterID = testingReporterID ?? AuthViewModel.shared.user?.uid
         guard let uid = reporterID, !uid.isEmpty else {
-            validationMessage = "請先登入後再提交診所資料。"
+            validationMessage = String(localized: "請先登入後再提交診所資料。")
             return nil
         }
 

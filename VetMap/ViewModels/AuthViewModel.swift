@@ -38,11 +38,11 @@ enum AccountAuthProvider {
     var displayName: String {
         switch self {
         case .email:
-            return "電子郵件及密碼"
+            return String(localized: "電子郵件及密碼")
         case .apple:
-            return "使用 Apple 登入"
+            return String(localized: "使用 Apple 登入")
         case .unknown:
-            return "其他登入方式"
+            return String(localized: "其他登入方式")
         }
     }
 }
@@ -296,7 +296,7 @@ final class AuthViewModel: NSObject, ObservableObject {
             do {
                 try Auth.auth().signOut()
             } catch {
-                errorMessage = "登出失敗，請再試一次。"
+                errorMessage = String(localized: "登出失敗，請再試一次。")
                 return
             }
         }
@@ -361,7 +361,7 @@ final class AuthViewModel: NSObject, ObservableObject {
                 resetPendingAppleAuthorization()
                 isAuthenticating = false
                 isDeletingAccount = false
-                errorMessage = "Apple 登入憑證無效，請重新嘗試。"
+                errorMessage = String(localized: "Apple 登入憑證無效，請重新嘗試。")
                 return
             }
 
@@ -396,7 +396,7 @@ final class AuthViewModel: NSObject, ObservableObject {
               let firebaseUser = Auth.auth().currentUser,
               let email = firebaseUser.email,
               !password.isEmpty else {
-            errorMessage = "請輸入目前密碼以確認刪除帳戶。"
+            errorMessage = String(localized: "請輸入目前密碼以確認刪除帳戶。")
             return false
         }
 
@@ -444,7 +444,7 @@ final class AuthViewModel: NSObject, ObservableObject {
               let idTokenString = String(data: identityToken, encoding: .utf8) else {
             isAuthenticating = false
             isDeletingAccount = false
-            errorMessage = "Apple 未有提供有效的身份憑證，請重新嘗試。"
+            errorMessage = String(localized: "Apple 未有提供有效的身份憑證，請重新嘗試。")
             return
         }
 
@@ -478,7 +478,7 @@ final class AuthViewModel: NSObject, ObservableObject {
                   let authorizationCodeString = String(data: authorizationCode, encoding: .utf8),
                   let firebaseUser = Auth.auth().currentUser else {
                 isDeletingAccount = false
-                errorMessage = "Apple 未有提供刪除帳戶所需的授權碼，請重新嘗試。"
+                errorMessage = String(localized: "Apple 未有提供刪除帳戶所需的授權碼，請重新嘗試。")
                 return
             }
 
@@ -511,15 +511,15 @@ final class AuthViewModel: NSObject, ObservableObject {
         case ASAuthorizationError.canceled.rawValue:
             errorMessage = nil
         case ASAuthorizationError.failed.rawValue:
-            errorMessage = "Apple 登入失敗，請再試一次。"
+            errorMessage = String(localized: "Apple 登入失敗，請再試一次。")
         case ASAuthorizationError.invalidResponse.rawValue:
-            errorMessage = "Apple 登入回應無效，請再試一次。"
+            errorMessage = String(localized: "Apple 登入回應無效，請再試一次。")
         case ASAuthorizationError.notHandled.rawValue:
-            errorMessage = "Apple 登入未能完成，請再試一次。"
+            errorMessage = String(localized: "Apple 登入未能完成，請再試一次。")
         case ASAuthorizationError.notInteractive.rawValue:
-            errorMessage = "Apple 登入暫時無法互動，請再試一次。"
+            errorMessage = String(localized: "Apple 登入暫時無法互動，請再試一次。")
         default:
-            errorMessage = "Apple 登入失敗，請再試一次。"
+            errorMessage = String(localized: "Apple 登入失敗，請再試一次。")
         }
     }
 
@@ -574,7 +574,7 @@ final class AuthViewModel: NSObject, ObservableObject {
         #endif
 
         clearSessionState()
-        errorMessage = "Apple 登入授權已失效，請重新登入。"
+        errorMessage = String(localized: "Apple 登入授權已失效，請重新登入。")
     }
 
     // MARK: - User profile
@@ -779,23 +779,23 @@ final class AuthViewModel: NSObject, ObservableObject {
 
         switch code {
         case .wrongPassword, .invalidCredential:
-            return "電子郵件或密碼不正確。"
+            return String(localized: "電子郵件或密碼不正確。")
         case .userNotFound:
-            return "找不到這個帳戶。"
+            return String(localized: "找不到這個帳戶。")
         case .networkError:
-            return "網絡錯誤，請檢查連線後再試。"
+            return String(localized: "網絡錯誤，請檢查連線後再試。")
         case .invalidEmail:
-            return "電子郵件格式不正確。"
+            return String(localized: "電子郵件格式不正確。")
         case .weakPassword:
-            return "密碼強度不足，請至少使用 6 個字元。"
+            return String(localized: "密碼強度不足，請至少使用 6 個字元。")
         case .emailAlreadyInUse:
-            return "此電子郵件已被註冊。"
+            return String(localized: "此電子郵件已被註冊。")
         case .tooManyRequests:
-            return "請求過於頻繁，請稍後再試。"
+            return String(localized: "請求過於頻繁，請稍後再試。")
         case .requiresRecentLogin:
-            return "基於安全理由，請重新登入後再刪除帳戶。"
+            return String(localized: "基於安全理由，請重新登入後再刪除帳戶。")
         case .missingOrInvalidNonce:
-            return "Apple 安全驗證失敗，請重新嘗試。"
+            return String(localized: "Apple 安全驗證失敗，請重新嘗試。")
         default:
             return error.localizedDescription
         }
@@ -878,13 +878,13 @@ private enum AuthOperationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .firebaseUnavailable:
-            return "登入服務暫時未能使用，請稍後再試。"
+            return String(localized: "登入服務暫時未能使用，請稍後再試。")
         case .firestoreUnavailable:
-            return "未能建立用戶資料，請稍後再試。"
+            return String(localized: "未能建立用戶資料，請稍後再試。")
         case .functionsUnavailable:
-            return "刪除帳戶服務暫時未能使用，帳戶尚未刪除。"
+            return String(localized: "刪除帳戶服務暫時未能使用，帳戶尚未刪除。")
         case .nonceGenerationFailed:
-            return "未能建立安全登入請求，請重新嘗試。"
+            return String(localized: "未能建立安全登入請求，請重新嘗試。")
         }
     }
 }

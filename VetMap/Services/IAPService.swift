@@ -136,13 +136,13 @@ enum IAPError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .userCancelled:
-            return "購買已取消"
+            return String(localized: "購買已取消")
         case .pending:
-            return "購買正在處理中，請稍後再試"
+            return String(localized: "購買正在處理中，請稍後再試")
         case .verificationFailed:
-            return "購買驗證失敗，請重新嘗試"
+            return String(localized: "購買驗證失敗，請重新嘗試")
         case .unknown:
-            return "發生未知錯誤，請稍後再試"
+            return String(localized: "發生未知錯誤，請稍後再試")
         }
     }
 }

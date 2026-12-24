@@ -214,17 +214,17 @@ struct SignUpView: View {
               !trimmedEmail.isEmpty,
               !trimmedPassword.isEmpty,
               !confirmPassword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            validationError = "請填寫所有欄位。"
+            validationError = String(localized: "請填寫所有欄位。")
             return false
         }
 
         guard trimmedPassword.count >= 6 else {
-            validationError = "密碼長度至少需要6個字元。"
+            validationError = String(localized: "密碼長度至少需要6個字元。")
             return false
         }
 
         guard password == confirmPassword else {
-            validationError = "兩次輸入的密碼不一致。"
+            validationError = String(localized: "兩次輸入的密碼不一致。")
             return false
         }
 

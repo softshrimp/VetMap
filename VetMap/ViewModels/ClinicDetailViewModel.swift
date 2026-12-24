@@ -101,7 +101,8 @@ final class ClinicDetailViewModel {
             quotes = refreshedQuotes
             storageError = nil
         } catch {
-            storageError = "雲端社群資料暫時無法載入：\(error.localizedDescription)"
+            let summary = String(localized: "雲端社群資料暫時無法載入：")
+            storageError = "\(summary)\(error.localizedDescription)"
             CrashReporting.recordError(error, domain: "ClinicDetail.loadCommunityData")
         }
         Analytics.clinicViewed(clinic.name)
@@ -115,7 +116,7 @@ final class ClinicDetailViewModel {
         let treatmentType = trimmed(draft.treatmentType)
 
         guard (1...5).contains(draft.rating), !title.isEmpty, !content.isEmpty else {
-            storageError = "請填寫評分、標題和內容。"
+            storageError = String(localized: "請填寫評分、標題和內容。")
             return .failed(
                 message: storageError ?? String(localized: "暫時無法提交評價。")
             )
@@ -168,7 +169,7 @@ final class ClinicDetailViewModel {
         let cleanNotes = trimmed(notes)
 
         guard !type.isEmpty, estimatedCost > 0 else {
-            storageError = "請填寫治療類型和預估費用。"
+            storageError = String(localized: "請填寫治療類型和預估費用。")
             return .failed(
                 message: storageError ?? String(localized: "暫時無法提交報價。")
             )

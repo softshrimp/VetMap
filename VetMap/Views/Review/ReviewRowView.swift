@@ -55,7 +55,7 @@ struct ReviewRowView: View {
 
             FlowLayout(spacing: 6) {
                 if let treatmentType = review.treatmentType, !treatmentType.isEmpty {
-                    Text(treatmentType)
+                    Text(NSLocalizedString(treatmentType, comment: ""))
                         .appChip(tint: AppTheme.accent)
                 }
 

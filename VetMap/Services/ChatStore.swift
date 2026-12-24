@@ -66,7 +66,7 @@ final class ChatStore: ObservableObject {
                           currentUser?.uid == uid else { return }
                     conversationsAreLoading = false
                     if let error {
-                        conversationLoadError = "未能載入對話，請檢查網絡後重試。"
+                        conversationLoadError = String(localized: "未能載入對話，請檢查網絡後重試。")
                         recordForDiagnostics(error, domain: "ChatStore.observeConversations")
                         return
                     }
@@ -78,7 +78,7 @@ final class ChatStore: ObservableObject {
                         } ?? []
                         conversationLoadError = nil
                     } catch {
-                        conversationLoadError = "部分對話資料未能讀取，請重新載入。"
+                        conversationLoadError = String(localized: "部分對話資料未能讀取，請重新載入。")
                         recordForDiagnostics(error, domain: "ChatStore.decodeConversations")
                     }
                 }
@@ -101,7 +101,7 @@ final class ChatStore: ObservableObject {
         guard ChatConversationID.isSafeDocumentID(conversationID),
               let db = firestore,
               let uid = currentUser?.uid else {
-            messageLoadError = "未能開啟此對話，請返回訊息列表再試。"
+            messageLoadError = String(localized: "未能開啟此對話，請返回訊息列表再試。")
             return
         }
 
@@ -124,7 +124,7 @@ final class ChatStore: ObservableObject {
                           currentUser?.uid == uid else { return }
                     messagesAreLoading = false
                     if let error {
-                        messageLoadError = "未能載入訊息，請檢查網絡後重試。"
+                        messageLoadError = String(localized: "未能載入訊息，請檢查網絡後重試。")
                         recordForDiagnostics(error, domain: "ChatStore.observeMessages")
                         return
                     }
@@ -135,7 +135,7 @@ final class ChatStore: ObservableObject {
                         messages = ChatMessageWindow.chronological(decoded)
                         messageLoadError = nil
                     } catch {
-                        messageLoadError = "部分訊息資料未能讀取，請重新載入。"
+                        messageLoadError = String(localized: "部分訊息資料未能讀取，請重新載入。")
                         recordForDiagnostics(error, domain: "ChatStore.decodeMessages")
                     }
                 }
@@ -358,9 +358,9 @@ enum ChatError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidRecipient: "無法建立此對話。"
-        case .invalidSourceReview: "請由已批准的社群評價重新開始對話。"
-        case .cannotDeleteMessage: "只可刪除自己發出的訊息。"
+        case .invalidRecipient: String(localized: "無法建立此對話。")
+        case .invalidSourceReview: String(localized: "請由已批准的社群評價重新開始對話。")
+        case .cannotDeleteMessage: String(localized: "只可刪除自己發出的訊息。")
         }
     }
 }

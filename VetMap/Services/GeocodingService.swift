@@ -13,9 +13,9 @@ enum GeocodingServiceError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyAddress:
-            return "請先填寫地址。"
+            return String(localized: "請先填寫地址。")
         case .notFound:
-            return "找不到這個地址的位置。"
+            return String(localized: "找不到這個地址的位置。")
         }
     }
 }
