@@ -95,7 +95,7 @@ struct ClinicRowView: View {
     private var urgentActions: some View {
         HStack(spacing: 8) {
             if callablePhone != nil, let onCall {
-                urgentActionButton("致電", systemImage: "phone.fill", action: onCall)
+                urgentActionButton("致電", systemImage: "phone.fill", isPrimary: true, action: onCall)
             }
             if clinic.mapCoordinate != nil, let onNavigate {
                 urgentActionButton("導航", systemImage: "arrow.triangle.turn.up.right.diamond.fill", action: onNavigate)
@@ -106,20 +106,31 @@ struct ClinicRowView: View {
         }
     }
 
+    @ViewBuilder
     private func urgentActionButton(
         _ title: LocalizedStringKey,
         systemImage: String,
+        isPrimary: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
+        // 緊急時第一眼要見到「致電」，其他動作退後一級。
+        let button = Button(action: action) {
             Label(title, systemImage: systemImage)
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
-                .frame(maxWidth: .infinity, minHeight: 42)
+                .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .buttonStyle(.borderedProminent)
         .buttonBorderShape(.roundedRectangle(radius: AppTheme.compactRadius))
-        .tint(AppTheme.primary)
+
+        if isPrimary {
+            button
+                .buttonStyle(.borderedProminent)
+                .tint(AppTheme.primary)
+        } else {
+            button
+                .buttonStyle(.bordered)
+                .tint(AppTheme.primaryInk)
+        }
     }
 
     private func detailsButton(_ action: @escaping () -> Void) -> some View {

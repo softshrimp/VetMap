@@ -69,6 +69,13 @@ struct ClinicMapView: View {
                 .appMotion(value: viewModel.isUrgentMode)
                 .padding(.bottom, 10)
         }
+        // 地圖文字唔會同狀態列嘅時間疊埋。
+        .overlay(alignment: .top) {
+            Color.clear
+                .frame(height: 0)
+                .background(.ultraThinMaterial, ignoresSafeAreaEdges: .top)
+                .allowsHitTesting(false)
+        }
         // 浮層再大就會遮晒個地圖；「診所」分頁提供同一份名單嘅完整字級。
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onAppear {
@@ -144,11 +151,14 @@ struct ClinicMapView: View {
                             .pulse,
                             isActive: shouldFocusOnUserLocation && !reduceMotion
                         )
+                        .foregroundStyle(AppTheme.primaryInk)
                         .frame(width: 44, height: 44)
+                        .background(
+                            AppTheme.primaryInk.opacity(0.12),
+                            in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
+                        )
                 }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
-                .tint(AppTheme.primary)
+                .buttonStyle(PressableCardStyle())
                 .accessibilityLabel("定位到目前位置")
                 .accessibilityHint(locationButtonAccessibilityHint)
             }
@@ -193,9 +203,7 @@ struct ClinicMapView: View {
             urgentCareControl
             ClinicFilterControls(filter: $viewModel.filter)
         }
-        .padding(.leading, 14)
-        .padding(.trailing, 8)
-        .padding(.vertical, 8)
+        .padding(12)
         .liquidGlass(cornerRadius: AppTheme.cardRadius)
         .appMotion(value: locationService.requiresSettingsRecovery)
         .appMotion(value: locationService.locationRequestFailed)
