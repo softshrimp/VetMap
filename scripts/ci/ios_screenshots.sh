@@ -36,6 +36,7 @@ for mode in light dark; do
   shot "$mode-04-services" 6 "${zh[@]}" -screenshotScreen 04-Products
   shot "$mode-05-messages" 6 "${zh[@]}" -screenshotScreen 05-Messages
   shot "$mode-06-profile" 6 "${zh[@]}" -screenshotScreen 05-Profile
+  shot "$mode-08-urgent" 12 "${zh[@]}" -screenshotScreen 01-Urgent
   shot "$mode-07-onboarding" 6 -UITestShowOnboarding -AppleLanguages "(zh-Hant)" -AppleLocale zh_HK
 done
 xcrun simctl ui "$device" appearance light
@@ -50,6 +51,7 @@ shot "hans-02-clinics" 6 -AppleLanguages "(zh-Hans)" -AppleLocale zh_HK -hasSeen
 # The system setting also reaches sheets, unlike the app's own test override.
 xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
 shot "ax-01-map" 10 "${zh[@]}" -screenshotScreen 01-Map
+shot "ax-08-urgent" 12 "${zh[@]}" -screenshotScreen 01-Urgent
 shot "ax-02-clinics" 6 "${zh[@]}" -screenshotScreen 02-Clinics
 shot "ax-03-detail" 8 "${zh[@]}" -screenshotScreen 03-ClinicDetail
 shot "ax-06-profile" 6 "${zh[@]}" -screenshotScreen 05-Profile

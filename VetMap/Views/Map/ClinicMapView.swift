@@ -3,6 +3,7 @@ import MapKit
 import UIKit
 
 struct ClinicMapView: View {
+    @Binding var urgentRequested: Bool
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.appReduceMotion) private var reduceMotion
@@ -84,6 +85,13 @@ struct ClinicMapView: View {
             guard shouldFocusOnUserLocation, let location else { return }
             shouldFocusOnUserLocation = false
             viewModel.focusOnUserLocation(location)
+        }
+        .onChange(of: urgentRequested, initial: true) { _, requested in
+            guard requested else { return }
+            urgentRequested = false
+            guard !viewModel.isUrgentMode else { return }
+            viewModel.activateUrgentMode()
+            focusOnUserLocation()
         }
         .onChange(of: locationService.locationRequestFailed) { _, failed in
             if failed {
@@ -504,5 +512,5 @@ struct ClinicMapView: View {
 }
 
 #Preview {
-    ClinicMapView()
+    ClinicMapView(urgentRequested: .constant(false))
 }

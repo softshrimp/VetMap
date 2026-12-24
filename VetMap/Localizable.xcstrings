@@ -11136,6 +11136,38 @@
           }
         }
       }
+    },
+    "搵而家開緊嘅診所": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a clinic open now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找现在营业的诊所"
+          }
+        }
+      }
+    },
+    "一撳就搵到而家開緊嘅獸醫診所": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a vet clinic that’s open now in one tap"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一键查找现在营业的兽医诊所"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

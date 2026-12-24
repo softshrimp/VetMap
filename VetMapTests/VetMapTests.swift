@@ -2192,6 +2192,13 @@ final class VetMapModelTests: XCTestCase {
         XCTAssertEqual(filter.results(from: [directoryOnly]).map(\.id), [directoryOnly.id])
     }
 
+    func testWidgetLinksOpenOnlyKnownDestinations() throws {
+        XCTAssertEqual(AppRoute(try XCTUnwrap(URL(string: "vetmap://urgent"))), .urgent)
+        XCTAssertEqual(AppRoute(try XCTUnwrap(URL(string: "vetmap://map"))), .map)
+        XCTAssertNil(AppRoute(try XCTUnwrap(URL(string: "vetmap://admin"))))
+        XCTAssertNil(AppRoute(try XCTUnwrap(URL(string: "https://urgent"))))
+    }
+
     @MainActor
     func testMapRegionFitsEveryClinicWithRoomForOverlays() throws {
         let coordinates = [

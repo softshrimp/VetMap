@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct HomeTab: View {
+    @Binding var urgentRequested: Bool
+
     var body: some View {
-        ClinicMapView()
+        ClinicMapView(urgentRequested: $urgentRequested)
     }
 }
 
 #Preview {
-    HomeTab()
+    HomeTab(urgentRequested: .constant(false))
 }

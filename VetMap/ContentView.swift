@@ -58,6 +58,7 @@ struct ContentView: View {
             .appMotion(.arrive, value: networkMonitor.isConnected)
         }
         .environmentObject(authViewModel)
+        .onOpenURL(perform: open)
         .fullScreenCover(isPresented: Binding(
             get: { !hasSeenOnboarding },
             set: { if !$0 { hasSeenOnboarding = true } }
@@ -80,6 +81,15 @@ struct ContentView: View {
         }
     }
 
+    /// 小工具入口。
+    private func open(_ url: URL) {
+        guard let route = AppRoute(url) else { return }
+        phoneTab = .home
+        selectedTab = .home
+        if route == .urgent { urgentRequested = true }
+    }
+
+    @State private var urgentRequested = AppLaunchFlags.screenshotScreen == "01-Urgent"
     @State private var didTriggerRatingPrompt = false
 
     private func triggerRatingPromptIfNeeded() {
@@ -91,7 +101,7 @@ struct ContentView: View {
 
     private var iphoneLayout: some View {
         TabView(selection: $phoneTab) {
-            HomeTab()
+            HomeTab(urgentRequested: $urgentRequested)
                 .tabItem {
                     Label("首頁", systemImage: "map.fill")
                 }
@@ -146,7 +156,7 @@ struct ContentView: View {
                 if let selectedTab {
                     switch selectedTab {
                     case .home:
-                        HomeTab()
+                        HomeTab(urgentRequested: $urgentRequested)
                     case .clinics:
                         ClinicsTab()
                     case .products:
@@ -168,6 +178,17 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+}
+
+/// 由小工具打開 app 嘅目的地；網址要同 `VetMapWidget` 一致。
+enum AppRoute: String {
+    case urgent
+    case map
+
+    init?(_ url: URL) {
+        guard url.scheme == "vetmap", let host = url.host() else { return nil }
+        self.init(rawValue: host)
+    }
 }
 
 /// 截圖模式（傳入 `-UITestSuppressPrompts`）：抑制系統權限／評分彈窗，
