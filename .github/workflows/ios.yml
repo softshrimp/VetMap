@@ -27,9 +27,15 @@ jobs:
   ios:
     runs-on: macos-26
     timeout-minutes: 75
+    outputs:
+      started: ${{ steps.started.outputs.started }}
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
+      # Stays empty when GitHub never assigns a Mac, so nothing is published.
+      - id: started
+        run: echo "started=true" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -126,7 +132,7 @@ jobs:
 
   publish:
     needs: ios
-    if: always() && needs.ios.result != 'cancelled'
+    if: always() && needs.ios.result != 'cancelled' && needs.ios.outputs.started == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
