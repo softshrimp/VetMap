@@ -60,8 +60,39 @@ struct HeartToggleLabel: View {
 struct ClinicPin: View {
     let isOpen: Bool
     let isSelected: Bool
+    /// 地圖縮得遠時，未揀嘅診所收細做圓點，避免大針互相遮住。
+    var isCompact = false
+
+    private var showsDot: Bool { isCompact && !isSelected }
 
     var body: some View {
+        ZStack(alignment: .bottom) {
+            if showsDot {
+                dot.transition(.scale(scale: 0.4, anchor: .bottom).combined(with: .opacity))
+            } else {
+                pin.transition(.scale(scale: 0.4, anchor: .bottom).combined(with: .opacity))
+            }
+        }
+        .frame(width: 30, height: 39, alignment: .bottom)
+        .contentShape(Rectangle())
+        .appMotion(.arrive, value: showsDot)
+    }
+
+    /// 開門中＝空心，其他＝實心；唔會淨係靠顏色分辨。
+    private var dot: some View {
+        Circle()
+            .fill(isOpen ? AppTheme.open : AppTheme.primary)
+            .overlay {
+                if isOpen {
+                    Circle().fill(.white).frame(width: 6, height: 6)
+                }
+            }
+            .overlay { Circle().stroke(.white, lineWidth: 2) }
+            .frame(width: 16, height: 16)
+            .shadow(color: .black.opacity(0.16), radius: 2, y: 1)
+    }
+
+    private var pin: some View {
         MapPinShape()
             .fill(isOpen ? AppTheme.open : AppTheme.primary)
             .overlay { MapPinShape().stroke(.white, lineWidth: 2) }

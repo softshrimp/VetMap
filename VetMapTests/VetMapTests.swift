@@ -1,4 +1,5 @@
 import CoreLocation
+import MapKit
 import XCTest
 @testable import VetMap
 
@@ -2189,6 +2190,30 @@ final class VetMapModelTests: XCTestCase {
         )
 
         XCTAssertEqual(filter.results(from: [directoryOnly]).map(\.id), [directoryOnly.id])
+    }
+
+    @MainActor
+    func testMapRegionFitsEveryClinicWithRoomForOverlays() throws {
+        let coordinates = [
+            CLLocationCoordinate2D(latitude: 22.28, longitude: 114.15),
+            CLLocationCoordinate2D(latitude: 22.38, longitude: 114.19)
+        ]
+        let region = try XCTUnwrap(MapViewModel.region(fitting: coordinates))
+
+        XCTAssertEqual(region.center.latitude, 22.33, accuracy: 0.0001)
+        XCTAssertEqual(region.center.longitude, 114.17, accuracy: 0.0001)
+        XCTAssertEqual(region.span.latitudeDelta, 0.18, accuracy: 0.0001)
+        XCTAssertEqual(region.span.longitudeDelta, 0.072, accuracy: 0.0001)
+    }
+
+    @MainActor
+    func testMapRegionHandlesNoClinicsAndASingleClinic() throws {
+        XCTAssertNil(MapViewModel.region(fitting: []))
+
+        let single = CLLocationCoordinate2D(latitude: 22.3, longitude: 114.17)
+        let region = try XCTUnwrap(MapViewModel.region(fitting: [single]))
+        XCTAssertEqual(region.center.latitude, 22.3, accuracy: 0.0001)
+        XCTAssertEqual(region.span.latitudeDelta, 0.05, accuracy: 0.0001)
     }
 
     @MainActor

@@ -14,6 +14,7 @@ struct ClinicMapView: View {
     @State private var urgentPulseDrawn = false
     /// 跟卡片實際高度走，字級放大時都唔會被裁。
     @State private var carouselHeight: CGFloat = 208
+    @State private var showsCompactPins = false
 
     var body: some View {
         ZStack {
@@ -25,7 +26,8 @@ struct ClinicMapView: View {
                         Annotation(coordinate: coordinate, anchor: .bottom) {
                             ClinicPin(
                                 isOpen: clinic.isOpen(at: viewModel.availabilityNow),
-                                isSelected: viewModel.selectedClinicID == clinic.id
+                                isSelected: viewModel.selectedClinicID == clinic.id,
+                                isCompact: showsCompactPins
                             )
                         } label: {
                             Text(
@@ -40,6 +42,9 @@ struct ClinicMapView: View {
                 }
             }
             .mapStyle(.standard(elevation: .realistic))
+            .onMapCameraChange(frequency: .onEnd) { context in
+                showsCompactPins = context.region.span.latitudeDelta > MapViewModel.compactPinSpan
+            }
             .mapControls {
                 MapCompass()
                 MapScaleView()

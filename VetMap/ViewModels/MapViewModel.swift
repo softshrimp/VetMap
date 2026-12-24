@@ -78,6 +78,7 @@ final class MapViewModel {
         }
     }
     private(set) var isUrgentMode = false
+    private var hasPositionedCamera = false
     private(set) var contextualLocation: CLLocation?
     var isLoading = false
     var networkError: String?
@@ -192,6 +193,7 @@ final class MapViewModel {
             let fetchedClinics = try await firebase.fetchClinics()
             guard requestGeneration == loadRequestGeneration else { return }
             clinics = fetchedClinics
+            frameCatalogOnce()
         } catch {
             guard requestGeneration == loadRequestGeneration else { return }
             networkError = String(
@@ -210,9 +212,40 @@ final class MapViewModel {
         }
     }
 
+    /// 第一次載入時框住所有診所；用戶郁過地圖或者已經定位就唔會搶鏡頭。
+    private func frameCatalogOnce() {
+        guard !hasPositionedCamera, !cameraPosition.positionedByUser,
+              let region = Self.region(fitting: mappableClinics.compactMap(\.mapCoordinate))
+        else { return }
+        hasPositionedCamera = true
+        cameraPosition = .region(region)
+    }
+
+    static func region(fitting coordinates: [CLLocationCoordinate2D]) -> MKCoordinateRegion? {
+        let latitudes = coordinates.map(\.latitude)
+        let longitudes = coordinates.map(\.longitude)
+        guard let south = latitudes.min(), let north = latitudes.max(),
+              let west = longitudes.min(), let east = longitudes.max()
+        else { return nil }
+
+        // 上下有搜尋面板同診所卡，所以留多啲邊位。
+        func span(_ distance: Double) -> Double { min(max(distance * 1.8, 0.05), 0.5) }
+        return MKCoordinateRegion(
+            center: CLLocationCoordinate2D(
+                latitude: (south + north) / 2,
+                longitude: (west + east) / 2
+            ),
+            span: MKCoordinateSpan(
+                latitudeDelta: span(north - south),
+                longitudeDelta: span(east - west)
+            )
+        )
+    }
+
     func focus(on clinic: VetClinic) {
         selectedClinicID = clinic.id
         guard let coordinate = clinic.mapCoordinate else { return }
+        hasPositionedCamera = true
         cameraPosition = .region(
             MKCoordinateRegion(
                 center: coordinate,
@@ -224,6 +257,7 @@ final class MapViewModel {
     func focusOnUserLocation(_ location: CLLocation?) {
         guard let coordinate = location?.coordinate else { return }
 
+        hasPositionedCamera = true
         cameraPosition = .region(
             MKCoordinateRegion(
                 center: coordinate,
@@ -271,6 +305,9 @@ final class MapViewModel {
         selectedClinicID = nil
         syncSelectionWithFilteredClinics(shouldFocus: false)
     }
+
+    /// 緯度跨度大過呢個值，大針就會開始互相遮住。
+    static let compactPinSpan = 0.12
 
     static let defaultRegion = MKCoordinateRegion(
         center: CLLocationCoordinate2D(latitude: 22.3193, longitude: 114.1694),
