@@ -11168,6 +11168,70 @@
           }
         }
       }
+    },
+    "內容不可留空。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write something first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内容不可为空。"
+          }
+        }
+      }
+    },
+    "內容過長，請縮短後再提交。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is too long. Shorten it and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内容过长，请缩短后再提交。"
+          }
+        }
+      }
+    },
+    "內容可能包含冒犯、仇恨或危險字眼，請修改後再提交。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This may contain offensive, hateful or dangerous language. Please edit it and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内容可能包含冒犯、仇恨或危险字眼，请修改后再提交。"
+          }
+        }
+      }
+    },
+    "內容包含過多連結，請移除廣告或垃圾訊息後再提交。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are too many links. Remove any advertising or spam and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内容包含过多链接，请移除广告或垃圾信息后再提交。"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

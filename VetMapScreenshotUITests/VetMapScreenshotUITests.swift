@@ -70,6 +70,55 @@ final class VetMapScreenshotUITests: XCTestCase {
         app.terminate()
     }
 
+    func testMotionTour() {
+        tourMainScreens(reducedMotion: false)
+    }
+
+    func testMotionTourReduced() {
+        tourMainScreens(reducedMotion: true)
+    }
+
+    /// Walks the main animated moments with dummy data while CI records the screen.
+    private func tourMainScreens(reducedMotion: Bool) {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-hasSeenOnboarding", "YES", "-UITestSuppressPrompts", "-UITestDemoData",
+            "-AppleLanguages", "(zh-Hant)", "-AppleLocale", "zh_HK",
+        ]
+        if reducedMotion { app.launchArguments.append("-UITestReduceMotion") }
+        app.launch()
+
+        let urgent = app.buttons["急需睇獸醫"]
+        XCTAssertTrue(urgent.waitForExistence(timeout: 60))
+        sleep(3)
+        urgent.tap()
+        let endUrgent = app.buttons["急需模式已啟用，按兩下結束"]
+        XCTAssertTrue(endUrgent.waitForExistence(timeout: 15), "Urgent mode must switch on")
+        sleep(3)
+        endUrgent.tap()
+        XCTAssertTrue(urgent.waitForExistence(timeout: 15), "Urgent mode must switch off")
+
+        app.tabBars.buttons["診所"].tap()
+        let clinic = app.buttons
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "示範診所乙")).firstMatch
+        XCTAssertTrue(clinic.waitForExistence(timeout: 30))
+        sleep(2)
+        clinic.tap()
+        XCTAssertTrue(app.buttons["致電診所"].waitForExistence(timeout: 20))
+        sleep(3)
+        app.swipeUp()
+        sleep(2)
+        app.buttons["完成"].firstMatch.tap()
+
+        app.tabBars.buttons["服務"].tap()
+        let grooming = app.buttons["美容"].firstMatch
+        XCTAssertTrue(grooming.waitForExistence(timeout: 30))
+        sleep(2)
+        grooming.tap()
+        sleep(2)
+        app.terminate()
+    }
+
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name

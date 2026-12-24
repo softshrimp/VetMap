@@ -203,10 +203,10 @@ enum ContentSafetyError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .empty: "內容不可留空。"
-        case .tooLong: "內容過長，請縮短後再提交。"
-        case .disallowedContent: "內容可能包含冒犯、仇恨或危險字眼，請修改後再提交。"
-        case .excessiveLinks: "內容包含過多連結，請移除廣告或垃圾訊息後再提交。"
+        case .empty: NSLocalizedString("內容不可留空。", comment: "")
+        case .tooLong: NSLocalizedString("內容過長，請縮短後再提交。", comment: "")
+        case .disallowedContent: NSLocalizedString("內容可能包含冒犯、仇恨或危險字眼，請修改後再提交。", comment: "")
+        case .excessiveLinks: NSLocalizedString("內容包含過多連結，請移除廣告或垃圾訊息後再提交。", comment: "")
         }
     }
 }

@@ -98,6 +98,11 @@ jobs:
             -only-testing:$suite/testOnboardingLargestTextAndReducedMotion \
             > logs/ui.log 2>&1
 
+      - name: Record motion tour
+        id: motion
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: bash scripts/ci/ios_motion.sh "$UDID" out/clips > logs/motion.log 2>&1
+
       - name: Summarise
         if: always()
         run: |
@@ -108,6 +113,7 @@ jobs:
             echo "- unit tests: ${{ steps.unit.outcome }}"
             echo "- onboarding UI tests: ${{ steps.ui.outcome }}"
             echo "- screenshots: ${{ steps.shots.outcome }}"
+            echo "- motion tour: ${{ steps.motion.outcome }}"
             echo; echo "All clinics, reviews and prices in the screenshots are dummy data."
             echo; echo '```'
             grep -hE "error:|Test Case.*failed|Executed [0-9]+ test|Fatal error" logs/*.log | sort -u | head -150 || true
@@ -120,7 +126,7 @@ jobs:
             done
           } > out/README.md
           grep -hE "$PWD/VetMap.*warning:" logs/build.log 2>/dev/null | sort -u | head -200 > out/warnings.txt || true
-          for log in build unit shots ui; do
+          for log in build unit shots ui motion; do
             [ -e "logs/$log.log" ] && tail -n 150 "logs/$log.log" > "out/$log-tail.txt" || true
           done
           cat out/README.md >> "$GITHUB_STEP_SUMMARY"
