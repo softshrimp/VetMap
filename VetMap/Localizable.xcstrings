@@ -11424,6 +11424,22 @@
           }
         }
       }
+    },
+    "未能更新位置，距離按上次位置計算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location couldn’t be updated. Distances use your last known location."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未能更新位置，距离按上次位置计算"
+          }
+        }
+      }
     }
   },
   "version": "1.1"

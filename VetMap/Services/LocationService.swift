@@ -29,12 +29,27 @@ enum LocationButtonPolicy {
     }
 }
 
+enum LocationFailurePolicy {
+    static let freshFixLifetime: TimeInterval = 120
+
+    /// 啱啱先攞到位置，之後一次更新失敗唔需要驚動用戶。
+    static func shouldReportFailure(
+        lastFixAt: Date?,
+        now: Date = Date()
+    ) -> Bool {
+        guard let lastFixAt else { return true }
+        return now.timeIntervalSince(lastFixAt) > freshFixLifetime
+    }
+}
+
 @MainActor
 @Observable
 final class LocationService: NSObject {
     private(set) var authorizationStatus: CLAuthorizationStatus
     private(set) var currentLocation: CLLocation?
     private(set) var locationRequestFailed = false
+    /// 每次失敗都加一，等畫面知道唔使再等，就算唔使顯示訊息。
+    private(set) var failedRequestCount = 0
 
     @ObservationIgnored private let manager: CLLocationManager
     @ObservationIgnored private var shouldRequestLocationAfterAuthorization = false
@@ -145,7 +160,10 @@ extension LocationService: CLLocationManagerDelegate {
 
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         Task { @MainActor in
-            locationRequestFailed = true
+            failedRequestCount += 1
+            locationRequestFailed = LocationFailurePolicy.shouldReportFailure(
+                lastFixAt: currentLocation?.timestamp
+            )
         }
     }
 }

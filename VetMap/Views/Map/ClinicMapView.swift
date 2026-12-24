@@ -100,10 +100,8 @@ struct ClinicMapView: View {
             viewModel.activateUrgentMode()
             focusOnUserLocation()
         }
-        .onChange(of: locationService.locationRequestFailed) { _, failed in
-            if failed {
-                shouldFocusOnUserLocation = false
-            }
+        .onChange(of: locationService.failedRequestCount) { _, _ in
+            shouldFocusOnUserLocation = false
         }
         .onChange(of: locationService.authorizationStatus) { _, _ in
             if locationService.requiresSettingsRecovery {
@@ -135,8 +133,8 @@ struct ClinicMapView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
-                        .contentTransition(.numericText())
-                        .appMotion(value: resultCountText)
+                        // 成句換字唔做逐字動畫，中途先唔會變成亂碼。
+                        .contentTransition(.identity)
                 }
 
                 Spacer()
@@ -183,7 +181,12 @@ struct ClinicMapView: View {
                 }
                 .appReveal()
             } else if locationService.locationRequestFailed {
-                Label("暫時無法取得位置，請稍後再試", systemImage: "location.slash")
+                Label(
+                    locationService.currentLocation == nil
+                        ? "暫時無法取得位置，請稍後再試"
+                        : "未能更新位置，距離按上次位置計算",
+                    systemImage: "location.slash"
+                )
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -244,7 +247,9 @@ struct ClinicMapView: View {
                 } else {
                     Image(systemName: "cross.case.fill")
                 }
+                // 急需嗰下要即刻睇得明，字直接換，只有底色過渡。
                 Text(viewModel.isUrgentMode ? "結束急需模式" : "急需睇獸醫")
+                    .contentTransition(.identity)
             }
             .font(.subheadline.weight(.bold))
             .frame(maxWidth: .infinity, minHeight: 46)

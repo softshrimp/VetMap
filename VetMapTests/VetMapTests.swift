@@ -428,6 +428,24 @@ final class VetMapModelTests: XCTestCase {
         )
     }
 
+    func testLocationFailureIsReportedOnlyWithoutARecentFix() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+        XCTAssertTrue(LocationFailurePolicy.shouldReportFailure(lastFixAt: nil, now: now))
+        XCTAssertFalse(
+            LocationFailurePolicy.shouldReportFailure(
+                lastFixAt: now.addingTimeInterval(-30),
+                now: now
+            )
+        )
+        XCTAssertTrue(
+            LocationFailurePolicy.shouldReportFailure(
+                lastFixAt: now.addingTimeInterval(-600),
+                now: now
+            )
+        )
+    }
+
     func testClinicWithoutCoordinateRoundTripsAndHasNoMapLocation() throws {
         let clinic = makeClinic(id: "directory-only-clinic", coordinate: nil)
 

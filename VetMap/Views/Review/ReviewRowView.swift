@@ -88,7 +88,7 @@ struct ReviewRowView: View {
             HStack {
                 Text(relativeDateString(from: review.createdAt))
                     .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
 
                 Spacer()
 
@@ -119,9 +119,12 @@ struct ReviewRowView: View {
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
-                            .font(.caption)
+                            .font(.subheadline)
+                            .frame(width: 44, height: 44, alignment: .trailing)
+                            .contentShape(Rectangle())
                     }
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, -12)
                     .accessibilityLabel("評價操作")
                 }
             }
