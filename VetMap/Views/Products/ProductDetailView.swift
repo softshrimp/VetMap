@@ -6,7 +6,13 @@ struct ProductDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                imagePlaceholder
+                if product.imageURL == nil {
+                    ServiceCategoryBadge(category: product.category, size: 72)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 16)
+                } else {
+                    productImage
+                }
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text(product.name)
@@ -46,7 +52,7 @@ struct ProductDetailView: View {
         }
     }
 
-    private var imagePlaceholder: some View {
+    private var productImage: some View {
         KingfisherImage(
             url: product.imageURL,
             placeholder: .pawprint,
@@ -62,7 +68,7 @@ struct ProductDetailView: View {
     private var tagsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
-                Text(product.category)
+                Text(LocalizedStringKey(product.category))
                     .appChip(tint: AppTheme.accent, isFilled: true)
 
                 ForEach(product.tags, id: \.self) { tag in

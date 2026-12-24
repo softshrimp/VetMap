@@ -45,7 +45,7 @@ struct ProductListView: View {
 
     private var gridColumns: [GridItem] {
         let count = horizontalSizeClass == .regular ? 3 : 2
-        return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+        return Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: count)
     }
 
     var body: some View {
@@ -58,6 +58,7 @@ struct ProductListView: View {
                 .appMotion(value: displayedProducts.count)
                 .accessibilityIdentifier("service-result-count")
                 .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
 
             Group {
@@ -203,6 +204,39 @@ private struct CategoryFilterRow: View {
     }
 }
 
+// MARK: - Items without a photo
+
+/// 冇相就用分類圖示代替，唔留一大格空白。
+struct ServiceCategoryBadge: View {
+    let category: String
+    var size: CGFloat = 48
+
+    private var systemImage: String {
+        switch category {
+        case "用品": "bag.fill"
+        case "美容": "scissors"
+        case "善終": "leaf.fill"
+        case "食品": "fork.knife"
+        case "玩具": "tennisball.fill"
+        case "保健": "stethoscope"
+        case "藥品": "pills.fill"
+        default: "pawprint.fill"
+        }
+    }
+
+    var body: some View {
+        Image(systemName: systemImage)
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(AppTheme.accentInk)
+            .frame(width: size, height: size)
+            .background(
+                AppTheme.accentInk.opacity(0.12),
+                in: RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous)
+            )
+            .accessibilityHidden(true)
+    }
+}
+
 // MARK: - Grid mode card (default)
 
 private struct ProductCardView: View {
@@ -210,9 +244,14 @@ private struct ProductCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            productImage
-                .aspectRatio(1, contentMode: .fit)
-                .padding([.top, .horizontal], 10)
+            if product.imageURL == nil {
+                ServiceCategoryBadge(category: product.category)
+                    .padding([.top, .horizontal], 12)
+            } else {
+                productImage
+                    .aspectRatio(1, contentMode: .fit)
+                    .padding([.top, .horizontal], 10)
+            }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name)
@@ -225,6 +264,7 @@ private struct ProductCardView: View {
             .padding(.horizontal, 12)
             .padding(.bottom, 12)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .appCard()
     }
 
@@ -246,15 +286,19 @@ private struct ProductListRowView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            KingfisherImage(
-                url: product.imageURL,
-                placeholder: .pawprint,
-                contentMode: .fill,
-                cornerRadius: AppTheme.compactRadius,
-                showsCardBorder: false
-            )
-            .frame(width: 56, height: 56)
-            .clipped()
+            if product.imageURL == nil {
+                ServiceCategoryBadge(category: product.category, size: 56)
+            } else {
+                KingfisherImage(
+                    url: product.imageURL,
+                    placeholder: .pawprint,
+                    contentMode: .fill,
+                    cornerRadius: AppTheme.compactRadius,
+                    showsCardBorder: false
+                )
+                .frame(width: 56, height: 56)
+                .clipped()
+            }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name)
@@ -282,16 +326,21 @@ private struct ProductDetailCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            KingfisherImage(
-                url: product.imageURL,
-                placeholder: .pawprint,
-                contentMode: .fill,
-                cornerRadius: 0,
-                showsCardBorder: false
-            )
-            .aspectRatio(16 / 9, contentMode: .fit)
-            .frame(maxWidth: .infinity)
-            .clipped()
+            if product.imageURL == nil {
+                ServiceCategoryBadge(category: product.category, size: 56)
+                    .padding([.top, .horizontal], 12)
+            } else {
+                KingfisherImage(
+                    url: product.imageURL,
+                    placeholder: .pawprint,
+                    contentMode: .fill,
+                    cornerRadius: 0,
+                    showsCardBorder: false
+                )
+                .aspectRatio(16 / 9, contentMode: .fit)
+                .frame(maxWidth: .infinity)
+                .clipped()
+            }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(product.name)
@@ -302,6 +351,7 @@ private struct ProductDetailCard: View {
             }
             .padding(12)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .appCard()
     }
