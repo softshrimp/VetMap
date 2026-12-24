@@ -90,6 +90,7 @@ struct ClinicFilterControls: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("營業狀態篩選")
+        .accessibilityValue(filter.availability.label)
     }
 
     private var regionMenu: some View {
@@ -109,6 +110,7 @@ struct ClinicFilterControls: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("地區篩選")
+        .accessibilityValue(filter.region.label)
     }
 
     private var clearButton: some View {

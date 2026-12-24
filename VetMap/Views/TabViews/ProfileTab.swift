@@ -313,7 +313,7 @@ struct ProfileTab: View {
             Spacer()
         }
         .padding(.vertical, 8)
-        .accessibilityLabel("用戶資料")
+        .accessibilityElement(children: .combine)
     }
 }
 

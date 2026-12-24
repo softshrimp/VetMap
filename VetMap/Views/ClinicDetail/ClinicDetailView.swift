@@ -496,7 +496,6 @@ struct ClinicDetailView: View {
                 }
             }
         }
-        .accessibilityLabel("查看評價")
     }
 
     private func canOfferMessage(_ review: Review) -> Bool {

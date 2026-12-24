@@ -106,14 +106,12 @@ struct ContentView: View {
                     Label("首頁", systemImage: "map.fill")
                 }
                 .tag(SidebarTab.home)
-                .accessibilityLabel("首頁")
 
             ClinicsTab()
                 .tabItem {
                     Label("診所", systemImage: "cross.case.fill")
                 }
                 .tag(SidebarTab.clinics)
-                .accessibilityLabel("診所")
 
             if FeatureFlags.catalogEnabled {
                 ProductsTab()
@@ -121,7 +119,6 @@ struct ContentView: View {
                         Label("服務", systemImage: "storefront.fill")
                     }
                     .tag(SidebarTab.products)
-                    .accessibilityLabel("寵物服務及保險")
             }
 
             ChatListView()
@@ -129,14 +126,12 @@ struct ContentView: View {
                     Label("訊息", systemImage: "bubble.left.and.bubble.right.fill")
                 }
                 .tag(SidebarTab.messages)
-                .accessibilityLabel("訊息")
 
             ProfileTab()
                 .tabItem {
                     Label("我的", systemImage: "person.fill")
                 }
                 .tag(SidebarTab.profile)
-                .accessibilityLabel("我的")
         }
         .tint(AppTheme.primaryInk)
     }

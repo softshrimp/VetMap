@@ -202,7 +202,6 @@ struct ClinicListView: View {
 
     private var filterBar: some View {
         ClinicFilterControls(filter: $viewModel.filter)
-            .accessibilityLabel("診所篩選")
     }
 
     private var resultsSummary: some View {
@@ -298,7 +297,9 @@ struct ClinicListView: View {
                 }
             }
             .accessibilityLabel(
-                "\(clinic.name), \(clinic.address)"
+                [clinic.name, clinic.availabilityLabel(at: viewModel.availabilityNow), clinic.address]
+                    .compactMap { $0 }
+                    .joined(separator: ", ")
             )
             .accessibilityHint("開啟診所詳情")
             .accessibilitySortPriority(1)

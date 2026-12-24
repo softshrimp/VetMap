@@ -80,6 +80,8 @@ final class VetMapScreenshotUITests: XCTestCase {
 
     /// Walks the main animated moments with dummy data while CI records the screen.
     private func tourMainScreens(reducedMotion: Bool) {
+        // Keep walking so one missing control does not cost the rest of the recording.
+        continueAfterFailure = true
         let app = XCUIApplication()
         app.launchArguments = [
             "-hasSeenOnboarding", "YES", "-UITestSuppressPrompts", "-UITestDemoData",
@@ -89,14 +91,18 @@ final class VetMapScreenshotUITests: XCTestCase {
         app.launch()
 
         let urgent = app.buttons["急需睇獸醫"]
-        XCTAssertTrue(urgent.waitForExistence(timeout: 60))
-        sleep(3)
-        urgent.tap()
-        let endUrgent = app.buttons["急需模式已啟用，按兩下結束"]
-        XCTAssertTrue(endUrgent.waitForExistence(timeout: 15), "Urgent mode must switch on")
-        sleep(3)
-        endUrgent.tap()
-        XCTAssertTrue(urgent.waitForExistence(timeout: 15), "Urgent mode must switch off")
+        if urgent.waitForExistence(timeout: 60) {
+            sleep(3)
+            urgent.tap()
+            let endUrgent = app.buttons["急需模式已啟用，按兩下結束"]
+            XCTAssertTrue(endUrgent.waitForExistence(timeout: 15), "Urgent mode must switch on")
+            sleep(3)
+            endUrgent.tap()
+            XCTAssertTrue(urgent.waitForExistence(timeout: 15), "Urgent mode must switch off")
+        } else {
+            print(app.debugDescription)
+            XCTFail("Assistive technology must find the urgent care button")
+        }
 
         app.tabBars.buttons["診所"].tap()
         let clinic = app.buttons

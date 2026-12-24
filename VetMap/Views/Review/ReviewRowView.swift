@@ -138,6 +138,7 @@ struct ReviewRowView: View {
                     .foregroundStyle(AppTheme.warningInk)
             }
         }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("評分 \(review.rating) 分")
     }
 

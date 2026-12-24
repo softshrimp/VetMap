@@ -127,7 +127,8 @@ jobs:
           } > out/README.md
           grep -hE "$PWD/VetMap.*warning:" logs/build.log 2>/dev/null | sort -u | head -200 > out/warnings.txt || true
           for log in build unit shots ui motion; do
-            [ -e "logs/$log.log" ] && tail -n 150 "logs/$log.log" > "out/$log-tail.txt" || true
+            lines=150; [ "$log" = motion ] && lines=1200
+            [ -e "logs/$log.log" ] && tail -n "$lines" "logs/$log.log" > "out/$log-tail.txt" || true
           done
           cat out/README.md >> "$GITHUB_STEP_SUMMARY"
 

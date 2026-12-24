@@ -119,3 +119,11 @@ test("new shared files are compiled by the app target", async () => {
   }
   assert.doesNotMatch(project, /ConfettiView|OrganicTexture|ComingSoonView|ContributorBadge/u);
 });
+
+test("a tab never gives its whole page one accessibility label", async () => {
+  // SwiftUI 會將標籤傳落分頁入面每個元素，VoiceOver 就讀唔到真正內容。
+  const content = await read("VetMap/ContentView.swift");
+  const tabs = content.match(/TabView\(selection:[\s\S]*?\.tint\(AppTheme\.primaryInk\)/u)?.[0];
+  assert.ok(tabs);
+  assert.doesNotMatch(tabs, /\.accessibilityLabel\(/u);
+});
