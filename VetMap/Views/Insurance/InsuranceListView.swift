@@ -5,7 +5,7 @@ struct InsuranceListView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if viewModel.isLoading && viewModel.plans.isEmpty {
+            if viewModel.isFirstLoad {
                 PawTrailLoader("載入香港保險目錄…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .appReveal()
@@ -56,7 +56,7 @@ struct InsuranceListView: View {
     }
 
     private var contentState: CatalogContentState {
-        if viewModel.isLoading && viewModel.plans.isEmpty {
+        if viewModel.isFirstLoad {
             return .loading
         }
         if viewModel.errorMessage != nil && viewModel.plans.isEmpty {

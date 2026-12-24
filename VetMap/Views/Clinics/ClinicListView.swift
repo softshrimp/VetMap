@@ -213,6 +213,8 @@ struct ClinicListView: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
                 .appMotion(value: resultCountText)
+                .opacity(viewModel.isFirstLoad ? 0 : 1)
+                .accessibilityHidden(viewModel.isFirstLoad)
             Spacer()
             Text(viewModel.filter.activeDescription)
                 .font(.footnote)
@@ -239,7 +241,7 @@ struct ClinicListView: View {
 
     @ViewBuilder
     private var clinicRows: some View {
-        if viewModel.clinics.isEmpty && viewModel.isLoading {
+        if viewModel.isFirstLoad {
             ClinicListSkeleton()
         } else if viewModel.clinics.isEmpty {
             if let networkError = viewModel.networkError {

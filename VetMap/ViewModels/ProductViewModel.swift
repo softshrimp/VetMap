@@ -6,6 +6,9 @@ final class ProductViewModel {
     var products: [PetProduct] = []
     var selectedCategory: String = "全部"
     var isLoading = false
+    private var hasLoaded = false
+    /// 首次載入完成之前都係載入中，唔會閃一下「未有資料」。
+    var isFirstLoad: Bool { products.isEmpty && (isLoading || !hasLoaded) }
     var errorMessage: String?
 
     static let categories = ["全部", "用品", "美容", "善終", "食品", "玩具", "保健", "藥品"]
@@ -21,7 +24,10 @@ final class ProductViewModel {
         guard !isLoading else { return }
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            isLoading = false
+            hasLoaded = true
+        }
 
         do {
             products = try await FirebaseService.shared

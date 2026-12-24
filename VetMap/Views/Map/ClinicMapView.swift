@@ -19,7 +19,9 @@ struct ClinicMapView: View {
     var body: some View {
         ZStack {
             Map(position: $viewModel.cameraPosition, selection: $viewModel.selectedClinicID) {
+                // 藍色係「你喺度」，唔會同啡色診所針撈亂。
                 UserAnnotation()
+                    .tint(.blue)
 
                 ForEach(viewModel.mappableClinics) { clinic in
                     if let coordinate = clinic.mapCoordinate {
@@ -29,13 +31,15 @@ struct ClinicMapView: View {
                                 isSelected: viewModel.selectedClinicID == clinic.id,
                                 isCompact: showsCompactPins
                             )
-                        } label: {
-                            Text(
+                            .accessibilityLabel(
                                 [clinic.name, clinic.availabilityLabel(at: viewModel.availabilityNow)]
                                     .compactMap { $0 }
                                     .joined(separator: "・")
                             )
+                        } label: {
+                            Text(clinic.name)
                         }
+                        .annotationTitles(showsCompactPins ? .hidden : .automatic)
                         .tint(AppTheme.primary)
                         .tag(clinic.id)
                     }
@@ -59,7 +63,7 @@ struct ClinicMapView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             clinicCarousel
-                .appMotion(value: viewModel.isLoading)
+                .appMotion(value: viewModel.isFirstLoad)
                 .appMotion(value: viewModel.filteredClinics.isEmpty)
                 .appMotion(value: viewModel.isUrgentMode)
                 .padding(.bottom, 10)
@@ -245,18 +249,18 @@ struct ClinicMapView: View {
 
     @ViewBuilder
     private var clinicCarousel: some View {
-        if viewModel.isLoading && viewModel.clinics.isEmpty {
+        if viewModel.isFirstLoad {
             PawTrailLoader("正在載入診所資料")
                 .frame(maxWidth: .infinity)
                 .padding(20)
                 .liquidGlass(cornerRadius: AppTheme.cardRadius)
                 .padding(.horizontal, 16)
-                .frame(height: 132)
+                .frame(minHeight: 132)
                 .appReveal()
         } else if viewModel.filteredClinics.isEmpty {
             mapEmptyState
                 .padding(.horizontal, 16)
-                .frame(height: 132)
+                .frame(minHeight: 132)
                 .appReveal()
         } else {
             GeometryReader { proxy in
@@ -285,6 +289,12 @@ struct ClinicMapView: View {
                                 )
                                 .frame(width: cardWidth)
                                 .fixedSize(horizontal: false, vertical: true)
+                                // Lazy 橫列只會回報外框高度，所以直接量揀中嗰張卡。
+                                .onGeometryChange(for: CGFloat.self) { geometry in
+                                    viewModel.selectedClinicID == clinic.id ? geometry.size.height : 0
+                                } action: { height in
+                                    if height > 0 { carouselHeight = height + 4 }
+                                }
                                 .id(clinic.id)
                                 .onTapGesture {
                                     focusOnClinic(clinic)
@@ -298,11 +308,6 @@ struct ClinicMapView: View {
                         .padding(.horizontal, carouselInset)
                         .scrollTargetLayout()
                         .padding(.vertical, 2)
-                        .onGeometryChange(for: CGFloat.self) { geometry in
-                            geometry.size.height
-                        } action: { height in
-                            if height > 0 { carouselHeight = height }
-                        }
                     }
                     .scrollTargetBehavior(.viewAligned)
                     .onAppear {

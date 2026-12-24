@@ -47,7 +47,7 @@ struct ProductsTab: View {
 
     @ViewBuilder
     private var productContent: some View {
-        if productViewModel.isLoading && productViewModel.products.isEmpty {
+        if productViewModel.isFirstLoad {
             PawTrailLoader("載入香港服務目錄…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .appReveal()
@@ -74,7 +74,7 @@ struct ProductsTab: View {
     }
 
     private var productContentState: CatalogContentState {
-        if productViewModel.isLoading && productViewModel.products.isEmpty {
+        if productViewModel.isFirstLoad {
             return .loading
         }
         if productViewModel.errorMessage != nil && productViewModel.products.isEmpty {

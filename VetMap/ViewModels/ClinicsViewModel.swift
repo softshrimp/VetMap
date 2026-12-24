@@ -11,6 +11,9 @@ final class ClinicsViewModel {
     private(set) var removedIDs: Set<String> = []
     private(set) var availabilityNow = Date()
     var isLoading = false
+    private var hasLoaded = false
+    /// 首次載入完成之前都係載入中，唔會閃一下「未有資料」。
+    var isFirstLoad: Bool { clinics.isEmpty && (isLoading || !hasLoaded) }
     var networkError: String?
 
     private let firebase: FirebaseService
@@ -53,6 +56,7 @@ final class ClinicsViewModel {
         defer {
             if requestGeneration == loadRequestGeneration {
                 isLoading = false
+                hasLoaded = true
             }
         }
 

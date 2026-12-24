@@ -6,6 +6,9 @@ final class InsuranceViewModel {
     var plans: [Insurance] = []
     var sortOrder: SortOrder = .lowToHigh
     var isLoading = false
+    private var hasLoaded = false
+    /// 首次載入完成之前都係載入中，唔會閃一下「未有資料」。
+    var isFirstLoad: Bool { plans.isEmpty && (isLoading || !hasLoaded) }
     var errorMessage: String?
 
     enum SortOrder: String, CaseIterable {
@@ -47,7 +50,10 @@ final class InsuranceViewModel {
         guard !isLoading else { return }
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            isLoading = false
+            hasLoaded = true
+        }
 
         do {
             plans = try await FirebaseService.shared.fetchInsurances()

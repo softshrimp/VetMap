@@ -81,6 +81,9 @@ final class MapViewModel {
     private var hasPositionedCamera = false
     private(set) var contextualLocation: CLLocation?
     var isLoading = false
+    private var hasLoaded = false
+    /// 首次載入完成之前都係載入中，唔會閃一下「未有資料」。
+    var isFirstLoad: Bool { clinics.isEmpty && (isLoading || !hasLoaded) }
     var networkError: String?
     private(set) var availabilityNow = Date()
 
@@ -184,6 +187,7 @@ final class MapViewModel {
         defer {
             if requestGeneration == loadRequestGeneration {
                 isLoading = false
+                hasLoaded = true
             }
         }
 

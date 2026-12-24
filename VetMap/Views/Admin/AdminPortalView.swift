@@ -552,7 +552,7 @@ struct AdminPendingQuotesView: View {
                             Text(pending.quote.treatmentType)
                                 .font(.subheadline.weight(.semibold))
                             Spacer()
-                            Text("\(pending.quote.currency) \(pending.quote.estimatedCost)")
+                            Text(verbatim: "\(pending.quote.currency) \(pending.quote.estimatedCost.formatted())")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(AppTheme.primaryInk)
                         }

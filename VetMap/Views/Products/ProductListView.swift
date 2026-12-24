@@ -75,7 +75,7 @@ struct ProductListView: View {
             .appMotion(value: viewMode)
         }
         .background(AppTheme.screenBackground)
-        .searchable(text: $searchText, prompt: "搜尋寵物用品")
+        .searchable(text: $searchText, prompt: "搜尋寵物服務")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {

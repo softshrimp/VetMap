@@ -105,6 +105,12 @@ struct ClinicDetailView: View {
         return keys[calendar.component(.weekday, from: date) - 1]
     }
 
+    private var isLoadingCommunity: Bool {
+        viewModel.isLoading
+            && viewModel.visibleReviews.isEmpty
+            && viewModel.visibleQuotes.isEmpty
+    }
+
     private var trimmedPhone: String {
         clinic.phone.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -131,43 +137,44 @@ struct ClinicDetailView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    if viewModel.isLoading {
-                        shimmerSections
+                    // 電話同路線唔使等評價載入；網絡慢都即刻用得。
+                    header
+                        .appReveal()
+                    contactActions
+                        .appReveal()
+                    storageErrorBanner
+                        .appReveal()
+                        .appMotion(value: viewModel.storageError)
+                        .appMotion(value: didSubmitClinicReport)
+                    infoSection
+                        .appReveal()
+                    if isLoadingCommunity {
+                        ClinicListSkeleton(count: 2)
                             .appReveal()
                     } else {
-                        header
-                            .appReveal()
-                        contactActions
-                            .appReveal()
-                        storageErrorBanner
-                            .appReveal()
-                            .appMotion(value: viewModel.storageError)
-                            .appMotion(value: didSubmitClinicReport)
-                        infoSection
-                            .appReveal()
                         reviewsSection
                             .appReveal()
                         quoteSection
                             .appReveal()
-                        if !clinic.services.isEmpty {
-                            servicesSection
-                                .appReveal()
-                        }
-                        if clinic.hasCurrentAvailability()
-                            || !visibleOpeningHours.isEmpty {
-                            openingHoursSection
-                                .appReveal()
-                        }
-                        if clinic.mapCoordinate != nil {
-                            mapSection
-                                .appReveal()
-                        }
+                    }
+                    if !clinic.services.isEmpty {
+                        servicesSection
+                            .appReveal()
+                    }
+                    if clinic.hasCurrentAvailability()
+                        || !visibleOpeningHours.isEmpty {
+                        openingHoursSection
+                            .appReveal()
+                    }
+                    if clinic.mapCoordinate != nil {
+                        mapSection
+                            .appReveal()
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
                 .padding(.bottom, 24)
-                .appMotion(value: viewModel.isLoading)
+                .appMotion(value: isLoadingCommunity)
             }
             .background(AppTheme.screenBackground)
             .refreshable {
@@ -316,6 +323,8 @@ struct ClinicDetailView: View {
 
                 Text("\(viewModel.visibleReviews.count) 則評價")
                     .foregroundStyle(.secondary)
+                    .opacity(isLoadingCommunity ? 0 : 1)
+                    .accessibilityHidden(isLoadingCommunity)
             }
             .font(.subheadline.weight(.semibold))
         }
@@ -362,10 +371,6 @@ struct ClinicDetailView: View {
                 .accessibilityLabel("導航到此診所")
             }
         }
-    }
-
-    private var shimmerSections: some View {
-        ClinicListSkeleton()
     }
 
     @ViewBuilder

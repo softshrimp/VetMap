@@ -4,6 +4,9 @@
 set -euo pipefail
 app=${1:?}; device=${2:?}; out=${3:?}
 bundle=com.vetmap.app
+scale=1
+# Intel simulators take about twice as long to reach the first screen.
+[ "$(uname -m)" = x86_64 ] && scale=2
 raw=$(mktemp -d)
 mkdir -p "$out"
 xcrun simctl install "$device" "$app"
@@ -15,7 +18,7 @@ shot() { # name, seconds to wait, launch arguments...
   local name=$1 wait=$2; shift 2
   xcrun simctl terminate "$device" "$bundle" 2>/dev/null || true
   xcrun simctl launch "$device" "$bundle" -UITestSuppressPrompts -UITestDemoData "$@" >/dev/null
-  sleep "$wait"
+  sleep "$((wait * scale))"
   xcrun simctl io "$device" screenshot "$raw/$name.png" >/dev/null
   if ! xcrun simctl spawn "$device" launchctl list | grep "$bundle" >/dev/null; then
     echo "$name: app is not running (crash?)" >> "$out/problems.txt"
