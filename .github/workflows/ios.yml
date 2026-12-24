@@ -25,8 +25,10 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-26
-    timeout-minutes: 75
+    # Same Xcode as macos-26. The arm64 pool twice had no machine to assign;
+    # Intel is slower, so allow more time.
+    runs-on: macos-26-intel
+    timeout-minutes: 120
     outputs:
       started: ${{ steps.started.outputs.started }}
     env:
