@@ -55,6 +55,9 @@ final class FirebaseService {
     // MARK: - Public content
 
     func fetchClinics() async throws -> [VetClinic] {
+        #if DEBUG
+        if DemoFixtures.isEnabled { return DemoFixtures.seedClinics }
+        #endif
         let snapshot = try await resolveFirestore()
             .collection("clinics")
             .whereField("status", isEqualTo: ModerationStatus.approved.rawValue)
@@ -175,6 +178,9 @@ final class FirebaseService {
     }
 
     func fetchReviews(for clinicId: String) async throws -> [Review] {
+        #if DEBUG
+        if DemoFixtures.isEnabled { return DemoFixtures.seedReviews(for: clinicId) }
+        #endif
         let snapshot = try await resolveFirestore()
             .collection("reviews")
             .whereField("clinicId", isEqualTo: clinicId)
@@ -184,6 +190,9 @@ final class FirebaseService {
     }
 
     func fetchQuotes(for clinicId: String) async throws -> [Quote] {
+        #if DEBUG
+        if DemoFixtures.isEnabled { return DemoFixtures.seedQuotes(for: clinicId) }
+        #endif
         let snapshot = try await resolveFirestore()
             .collection("quotes")
             .whereField("clinicId", isEqualTo: clinicId)
@@ -739,6 +748,9 @@ final class FirebaseService {
     // MARK: - Products / insurance
 
     func fetchProducts(category: String?) async throws -> [PetProduct] {
+        #if DEBUG
+        if DemoFixtures.isEnabled { return DemoFixtures.seedProducts }
+        #endif
         let db = try resolveFirestore()
         let catalogExpiry = try await currentHKCatalogExpiry(in: db)
         let query = db.collection("products")

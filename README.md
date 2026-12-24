@@ -41,7 +41,7 @@
 
 ```bash
 # Open the project for editing.
-# This Mac runs a beta macOS; build, test and archive through Xcode Cloud only.
+# Release archives come from Xcode Cloud. claude/** pushes are also checked by .github/workflows/ios.yml.
 open VetMap.xcodeproj
 ```
 

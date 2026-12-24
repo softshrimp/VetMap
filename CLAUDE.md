@@ -205,7 +205,7 @@ open VetMap.xcodeproj
   - Use Xcode String Catalog (`.xcstrings`) format
   - Default/development language: `zh-Hant-HK`
 - VetMap 1.0 is Hong Kong-only and uses HKD for new quote submissions
-- This Mac runs a beta macOS; build, test and archive through Xcode Cloud only
+- The Mac now runs a release macOS, so local builds are allowed. Signed archives and release proof still come from Xcode Cloud. `.github/workflows/ios.yml` builds, tests and photographs the app on a cloud Mac for `claude/**` pushes; results land on the public `ci-ios-results` branch (dummy data, no Firebase connection)
 - No third-party map SDK — use MapKit only
 - Firebase config connects to the production `vetmap-app` backend
 - Keep `MockClinicRepository` and `MockCommunityRepository` as fallback/local cache even after Firebase migration

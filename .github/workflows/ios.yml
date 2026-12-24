@@ -1,0 +1,150 @@
+name: iOS Build, Tests and Screenshots
+
+# Unsigned Debug simulator check. No secrets, no signing, no Firebase connection.
+# Results and dummy-data screenshots go to the public `ci-ios-results` branch.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "claude/**"
+    paths:
+      - "VetMap/**"
+      - "VetMapTests/**"
+      - "VetMapScreenshotUITests/**"
+      - "VetMapWidget/**"
+      - "VetMap.xcodeproj/**"
+      - "scripts/ci/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Use offline mode instead of the production Firebase config
+        run: |
+          mkdir -p out/shots logs
+          # An array is not a valid Firebase config, so the app stays in local mode.
+          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+            '<plist version="1.0"><array/></plist>' > VetMap/GoogleService-Info.plist
+          plutil -lint VetMap/GoogleService-Info.plist
+
+      - uses: actions/cache@v5
+        with:
+          path: spm
+          key: spm-${{ hashFiles('VetMap.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+
+      - name: Pick a simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r \
+            '[.devices[][] | select(.name == "iPhone 17")] | last | .udid')
+          test -n "$udid" && test "$udid" != null
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+
+      - name: Build
+        id: build
+        run: |
+          xcodebuild build-for-testing -project VetMap.xcodeproj -scheme VetMap \
+            -configuration Debug -destination "id=$UDID" \
+            -derivedDataPath dd -clonedSourcePackagesDirPath spm \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO > logs/build.log 2>&1
+
+      - name: Unit tests
+        id: unit
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: |
+          xcodebuild test-without-building -project VetMap.xcodeproj -scheme VetMap \
+            -destination "id=$UDID" -derivedDataPath dd -clonedSourcePackagesDirPath spm \
+            -only-testing:VetMapTests > logs/unit.log 2>&1
+
+      - name: Screenshots
+        id: shots
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: |
+          scripts/ci/ios_screenshots.sh dd/Build/Products/Debug-iphonesimulator/VetMap.app \
+            "$UDID" out/shots > logs/shots.log 2>&1
+
+      - name: Onboarding UI tests
+        id: ui
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: |
+          suite=VetMapScreenshotUITests/VetMapScreenshotUITests
+          xcodebuild test-without-building -project VetMap.xcodeproj -scheme VetMap \
+            -destination "id=$UDID" -derivedDataPath dd -clonedSourcePackagesDirPath spm \
+            -only-testing:$suite/testOnboardingPagingKeepsActionsAvailable \
+            -only-testing:$suite/testOnboardingLargestTextAndReducedMotion \
+            > logs/ui.log 2>&1
+
+      - name: Summarise
+        if: always()
+        run: |
+          {
+            echo "# iOS check for \`${GITHUB_SHA:0:7}\`"
+            echo
+            echo "- build: ${{ steps.build.outcome }}"
+            echo "- unit tests: ${{ steps.unit.outcome }}"
+            echo "- onboarding UI tests: ${{ steps.ui.outcome }}"
+            echo "- screenshots: ${{ steps.shots.outcome }}"
+            echo; echo "All clinics, reviews and prices in the screenshots are dummy data."
+            echo; echo '```'
+            grep -hE "error:|Test Case.*failed|Executed [0-9]+ test|Fatal error" logs/*.log | sort -u | head -150 || true
+            cat out/shots/problems.txt 2>/dev/null || true
+            echo '```'
+            for image in out/shots/*.jpg; do
+              [ -e "$image" ] || continue
+              name=$(basename "$image" .jpg)
+              printf '\n## %s\n\n<img src="shots/%s.jpg" width="320">\n' "$name" "$name"
+            done
+          } > out/README.md
+          grep -hE "$PWD/VetMap.*warning:" logs/build.log 2>/dev/null | sort -u | head -200 > out/warnings.txt || true
+          for log in build unit shots ui; do
+            [ -e "logs/$log.log" ] && tail -n 150 "logs/$log.log" > "out/$log-tail.txt" || true
+          done
+          cat out/README.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ios-results
+          path: out
+          retention-days: 14
+
+  publish:
+    needs: ios
+    if: always() && needs.ios.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-results
+          path: results
+
+      - name: Replace the results branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd results
+          git init -q -b ci-ios-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "iOS results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-ios-results
