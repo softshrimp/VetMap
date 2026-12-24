@@ -169,7 +169,7 @@ private struct DeleteAccountView: View {
                 }
                 .signInWithAppleButtonStyle(.black)
                 .frame(height: 48)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                 .disabled(!hasConfirmedDeletion || authViewModel.isDeletingAccount)
                 .accessibilityLabel("使用 Apple 驗證並永久刪除帳戶")
 
@@ -187,11 +187,7 @@ private struct DeleteAccountView: View {
 
         case .unknown:
             Section {
-                ContentUnavailableView(
-                    "未能確認登入方式",
-                    systemImage: "person.crop.circle.badge.questionmark",
-                    description: Text("請先登出並重新登入，然後再提出刪除帳戶。")
-                )
+                PetStateView(.sleeping, "未能確認登入方式") { Text("請先登出並重新登入，然後再提出刪除帳戶。") }
             }
         }
     }

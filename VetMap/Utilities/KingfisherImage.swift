@@ -65,19 +65,20 @@ struct KingfisherImage: View {
 
     private var placeholderView: some View {
         ZStack {
-            Color(AppTheme.surface)
-            ProgressView()
-                .tint(AppTheme.primary)
+            AppTheme.surface
+            PetHeadShape()
+                .fill(AppTheme.skeleton)
+                .frame(width: 34, height: 34)
         }
     }
 
     private var errorFallback: some View {
         ZStack {
-            Color(AppTheme.surface)
+            AppTheme.surface
             VStack(spacing: 6) {
                 Image(systemName: "exclamationmark.triangle")
                     .font(.body)
-                    .foregroundStyle(AppTheme.warning)
+                    .foregroundStyle(AppTheme.warningInk)
                 Text("圖片載入失敗")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
@@ -87,11 +88,11 @@ struct KingfisherImage: View {
 
     private var emptyState: some View {
         ZStack {
-            Color(AppTheme.surface)
+            AppTheme.surface
             VStack(spacing: 6) {
                 Image(systemName: placeholder.systemName)
                     .font(.title3)
-                    .foregroundStyle(AppTheme.primary.opacity(0.35))
+                    .foregroundStyle(AppTheme.primaryInk.opacity(0.55))
                 Text("暫無圖片")
                     .font(.caption2)
                     .foregroundStyle(.secondary)

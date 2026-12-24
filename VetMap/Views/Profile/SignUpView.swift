@@ -47,9 +47,7 @@ struct SignUpView: View {
 
     private var brandingHeader: some View {
         VStack(spacing: 8) {
-            Image(systemName: "pawprint.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(AppTheme.primary)
+            PetFace(mood: .happy, size: 76)
 
             Text("建立帳號")
                 .font(.title2.weight(.bold))
@@ -73,12 +71,7 @@ struct SignUpView: View {
                 .autocapitalization(.words)
                 .accessibilityLabel("顯示名稱")
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField()
     }
 
     private var emailField: some View {
@@ -93,12 +86,7 @@ struct SignUpView: View {
                 .disableAutocorrection(true)
                 .accessibilityLabel("電子郵件")
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField()
     }
 
     private var passwordField: some View {
@@ -111,12 +99,7 @@ struct SignUpView: View {
                 .accessibilityLabel("密碼")
                 .accessibilityHint("至少六個字元")
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField()
     }
 
     private var confirmPasswordField: some View {
@@ -128,12 +111,7 @@ struct SignUpView: View {
                 .textContentType(.newPassword)
                 .accessibilityLabel("確認密碼")
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField()
     }
 
     // MARK: - Errors
@@ -144,14 +122,14 @@ struct SignUpView: View {
             if let error = validationError {
                 HStack(spacing: 8) {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                     Text(error)
                         .font(.callout)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(AppTheme.warningInk.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                 .padding(.horizontal, 16)
                 .appReveal()
             }
@@ -165,14 +143,14 @@ struct SignUpView: View {
             if let error = authViewModel.errorMessage {
                 HStack(spacing: 8) {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                     Text(error)
                         .font(.callout)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(AppTheme.warningInk.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                 .padding(.horizontal, 16)
                 .appReveal()
             }
@@ -194,18 +172,14 @@ struct SignUpView: View {
             HStack(spacing: 8) {
                 if isLoading {
                     ProgressView()
-                        .tint(.white)
-                        .appReveal()
+                        .appReveal(.chip)
                 }
                 Text("註冊")
                     .fontWeight(.semibold)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
             .appMotion(value: isLoading)
         }
-        .foregroundStyle(.white)
-        .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .buttonStyle(PrimaryActionStyle())
         .disabled(isLoading || authViewModel.isAuthenticating)
         .padding(.horizontal, 16)
         .accessibilityLabel("註冊")
@@ -223,7 +197,7 @@ struct SignUpView: View {
                     .foregroundStyle(.secondary)
                 Text("登入")
                     .fontWeight(.semibold)
-                    .foregroundStyle(AppTheme.primary)
+                    .foregroundStyle(AppTheme.primaryInk)
             }
             .font(.subheadline)
         }

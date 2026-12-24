@@ -11,6 +11,24 @@ final class VetMapModelTests: XCTestCase {
         case message(String)
     }
 
+    func testTodayHoursBarSplitsOvernightHoursAcrossDays() {
+        let overnight = ClinicHoursInterval(opensAt: "18:00", closesAt: "02:00")
+        let daytime = ClinicHoursInterval(opensAt: "09:00", closesAt: "18:00")
+
+        XCTAssertEqual(
+            TodayHoursBar.segments(today: [overnight], previousDay: [overnight]),
+            [0...(120.0 / 1_440), 0.75...1]
+        )
+        XCTAssertEqual(
+            TodayHoursBar.segments(today: [daytime], previousDay: [daytime]),
+            [0.375...0.75]
+        )
+    }
+
+    func testClinicAvatarColourIsStableAcrossLaunches() {
+        XCTAssertEqual(ClinicAvatar.paletteIndex(for: "測試診所"), 5)
+    }
+
     func testAuthenticatedActionWaitsForRestoreAndResumesExactlyOnce() {
         var continuation = AuthenticatedActionContinuation<TestCommunityAction>()
 

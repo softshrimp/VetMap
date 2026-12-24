@@ -43,7 +43,7 @@ struct ChatListView: View {
             Group {
                 switch auth.authState {
                 case .loading:
-                    ProgressView("載入訊息…")
+                    PawTrailLoader("載入訊息…")
                 case .signedOut:
                     signedOutView
                 case .signedIn:
@@ -59,6 +59,7 @@ struct ChatListView: View {
                         }
                 }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationTitle("訊息")
             .background(AppTheme.screenBackground)
         }
@@ -80,9 +81,7 @@ struct ChatListView: View {
     }
 
     private var signedOutView: some View {
-        ContentUnavailableView {
-            Label("登入後使用聊天室", systemImage: "bubble.left.and.bubble.right.fill")
-        } description: {
+        PetStateView(.sleeping, "登入後使用聊天室") {
             Text("同社群評價作者私下交流；你可以隨時舉報訊息或封鎖對方。")
         } actions: {
             Button("登入 / 註冊") {
@@ -96,15 +95,13 @@ struct ChatListView: View {
     @ViewBuilder
     private var signedInView: some View {
         if !mayShowPrivateConversations {
-            ProgressView("載入對話…")
+            PawTrailLoader("載入對話…")
         } else if chat.conversationsAreLoading && chat.conversations.isEmpty {
-            ProgressView("載入對話…")
+            PawTrailLoader("載入對話…")
                 .appReveal()
         } else if let error = chat.conversationLoadError,
                   visibleConversations.isEmpty {
-            ContentUnavailableView {
-                Label("未能載入對話", systemImage: "wifi.exclamationmark")
-            } description: {
+            PetStateView(.alert, "未能載入對話") {
                 Text(error)
             } actions: {
                 Button("重新載入") {
@@ -115,9 +112,7 @@ struct ChatListView: View {
             }
             .appReveal()
         } else if visibleConversations.isEmpty {
-            ContentUnavailableView {
-                Label("未有對話", systemImage: "bubble.left.and.bubble.right")
-            } description: {
+            PetStateView(.sleeping, "未有對話") {
                 Text("你可在診所評價的操作選單選擇「傳送訊息」開始對話。")
             }
             .appReveal()
@@ -127,7 +122,7 @@ struct ChatListView: View {
                     Section {
                         Label(error, systemImage: "wifi.exclamationmark")
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.warning)
+                            .foregroundStyle(AppTheme.warningInk)
 
                         Button("重新載入") {
                             chat.observeConversations()
@@ -164,9 +159,7 @@ struct ChatListView: View {
 
     private func conversationRow(_ conversation: ChatConversation, target: ChatTarget) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 38))
-                .foregroundStyle(AppTheme.primary)
+            ClinicAvatar(name: target.displayName, size: 42)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(target.displayName)

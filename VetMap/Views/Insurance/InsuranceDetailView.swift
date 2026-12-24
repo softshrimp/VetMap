@@ -46,7 +46,7 @@ struct InsuranceDetailView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(plan.providerName)
                 .font(.caption.weight(.medium))
-                .foregroundStyle(AppTheme.accent)
+                .foregroundStyle(AppTheme.accentInk)
 
             Text(plan.planName)
                 .font(.title2.weight(.bold))
@@ -62,7 +62,7 @@ struct InsuranceDetailView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .appCard(fill: Color(.systemBackground))
+        .appCard(fill: AppTheme.card)
         .padding(.horizontal, 16)
         .padding(.top, 12)
     }
@@ -82,25 +82,26 @@ struct InsuranceDetailView: View {
                 .foregroundStyle(.secondary)
             Text(viewModel.formattedPremium(amount))
                 .font(.title3.weight(.heavy))
-                .foregroundStyle(AppTheme.warning)
+                .foregroundStyle(.primary)
+                .monospacedDigit()
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .appCard(fill: AppTheme.warning.opacity(0.06), stroke: AppTheme.warning.opacity(0.18))
+        .appCard(fill: AppTheme.card)
     }
 
     private var coverageSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("保障範圍", systemImage: "checkmark.shield.fill")
                 .font(.headline)
-                .foregroundStyle(.green)
+                .foregroundStyle(AppTheme.accentInk)
 
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(plan.coverage, id: \.self) { item in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.caption)
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.accentInk)
                             .padding(.top, 2)
                         Text(item)
                             .font(.subheadline)
@@ -109,7 +110,7 @@ struct InsuranceDetailView: View {
                 }
             }
             .padding(14)
-            .appCard(fill: .green.opacity(0.05), stroke: .green.opacity(0.15))
+            .appCard(fill: AppTheme.accentInk.opacity(0.10))
         }
         .padding(.horizontal, 16)
     }
@@ -118,14 +119,14 @@ struct InsuranceDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("不保事項", systemImage: "xmark.shield.fill")
                 .font(.headline)
-                .foregroundStyle(.red)
+                .foregroundStyle(AppTheme.warningInk)
 
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(plan.exclusions, id: \.self) { item in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(AppTheme.warningInk)
                             .padding(.top, 2)
                         Text(item)
                             .font(.subheadline)
@@ -134,7 +135,7 @@ struct InsuranceDetailView: View {
                 }
             }
             .padding(14)
-            .appCard(fill: .red.opacity(0.05), stroke: .red.opacity(0.15))
+            .appCard(fill: AppTheme.warningInk.opacity(0.10))
         }
         .padding(.horizontal, 16)
     }
@@ -142,7 +143,7 @@ struct InsuranceDetailView: View {
     private var contactSection: some View {
         HStack(spacing: 10) {
             Image(systemName: "phone.fill")
-                .foregroundStyle(AppTheme.primary)
+                .foregroundStyle(AppTheme.primaryInk)
             Text("聯絡電話：")
                 .font(.subheadline.weight(.medium))
             Text(plan.contactPhone)
@@ -162,13 +163,8 @@ struct InsuranceDetailView: View {
                 Image(systemName: "globe")
                 Text("前往官網")
             }
-            .font(.headline)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PrimaryActionStyle())
         .padding(.horizontal, 16)
     }
 
@@ -189,7 +185,7 @@ struct InsuranceDetailView: View {
                         } label: {
                             similarPlanRow(other)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(PressableCardStyle())
                         .appReveal()
                     }
                 }
@@ -204,7 +200,7 @@ struct InsuranceDetailView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(plan.providerName)
                     .font(.caption)
-                    .foregroundStyle(AppTheme.accent)
+                    .foregroundStyle(AppTheme.accentInk)
                 Text(plan.planName)
                     .font(.subheadline.weight(.semibold))
             }
@@ -213,7 +209,7 @@ struct InsuranceDetailView: View {
 
             Text(viewModel.formattedPremium(plan.monthlyPremium))
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(AppTheme.warning)
+                .foregroundStyle(AppTheme.warningInk)
         }
         .padding(12)
         .appCard()

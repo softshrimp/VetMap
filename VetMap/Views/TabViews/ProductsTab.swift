@@ -32,9 +32,10 @@ struct ProductsTab: View {
                             .appReveal()
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .appMotion(value: selectedSegment)
             }
-            .organicBackground()
+            .background(AppTheme.screenBackground)
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.large)
             .task {
@@ -47,28 +48,24 @@ struct ProductsTab: View {
     @ViewBuilder
     private var productContent: some View {
         if productViewModel.isLoading && productViewModel.products.isEmpty {
-            ProgressView("載入香港服務目錄…")
+            PawTrailLoader("載入香港服務目錄…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .appReveal()
         } else if let errorMessage = productViewModel.errorMessage,
                   productViewModel.products.isEmpty {
-            ContentUnavailableView {
-                Label("未能載入服務目錄", systemImage: "wifi.exclamationmark")
-            } description: {
+            PetStateView(.alert, "未能載入服務目錄") {
                 Text(errorMessage)
             } actions: {
                 Button("重試") {
                     Task { await productViewModel.loadProducts() }
                 }
                 .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .tint(AppTheme.primary)
             }
             .appReveal()
         } else if productViewModel.products.isEmpty {
-            ContentUnavailableView(
-                "暫未有服務資料",
-                systemImage: "storefront",
-                description: Text("經審核的香港寵物服務將會顯示在此。")
-            )
+            PetStateView(.sleeping, "暫未有服務資料") { Text("經審核的香港寵物服務將會顯示在此。") }
             .appReveal()
         } else {
             ProductListView(viewModel: productViewModel)
@@ -102,9 +99,9 @@ struct ProductsTab: View {
     private var navigationTitle: String {
         switch selectedSegment {
         case .products:
-            "寵物服務 (\(productViewModel.products.count))"
+            String(localized: "寵物服務")
         case .insurance:
-            "寵物保險 (\(insuranceViewModel.plans.count))"
+            String(localized: "寵物保險")
         }
     }
 }

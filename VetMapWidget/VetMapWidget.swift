@@ -34,7 +34,7 @@ struct VetMapWidgetEntryView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: "pawprint.fill").foregroundStyle(.teal)
+                Image(systemName: "pawprint.fill").foregroundStyle(Color(red: 0.64, green: 0.31, blue: 0.02))
                 Text("VetMap 社群").font(.headline)
                 Spacer()
             }

@@ -80,7 +80,7 @@ struct AddClinicView: View {
                         .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
-                    .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                    .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                     .disabled(!viewModel.canLookupAddress)
 
                     Picker("地區", selection: $viewModel.selectedRegion) {
@@ -131,7 +131,8 @@ struct AddClinicView: View {
                             Text("價格等級")
                             Spacer()
                             Text(String(repeating: "$", count: viewModel.priceLevel))
-                                .foregroundStyle(.teal)
+                                .foregroundStyle(AppTheme.primaryInk)
+                                .contentTransition(.numericText())
                                 .fontWeight(.semibold)
                         }
                     }
@@ -192,15 +193,6 @@ struct AddClinicView: View {
                     .fontWeight(.semibold)
                 }
             }
-            .overlay {
-                ZStack {
-                    if showSuccess {
-                        successOverlay
-                            .appReveal()
-                    }
-                }
-                .appMotion(value: showSuccess)
-            }
             .confirmationDialog(
                 "可能已收錄",
                 isPresented: $showDuplicateConfirmation,
@@ -228,6 +220,13 @@ struct AddClinicView: View {
                 }
             }
         }
+        .overlay {
+            if showSuccess {
+                SuccessSeal(title: successMessage, onDone: { dismiss() })
+                    .appReveal()
+            }
+        }
+        .appMotion(.arrive, value: showSuccess)
         .fullScreenCover(isPresented: $showLogin, onDismiss: loginDidDismiss) {
             LoginView(authViewModel: auth)
         }
@@ -241,25 +240,6 @@ struct AddClinicView: View {
         }
         .onChange(of: auth.user?.uid) { _, _ in
             authenticationDidChange()
-        }
-    }
-
-    private var successOverlay: some View {
-        ZStack {
-            Color.black.opacity(0.3)
-                .ignoresSafeArea()
-
-            VStack(spacing: 16) {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 56))
-                    .foregroundStyle(AppTheme.primary)
-
-                Text(successMessage)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.primary)
-            }
-            .padding(32)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
     }
 
@@ -313,10 +293,8 @@ struct AddClinicView: View {
             submissionContinuation.cancel()
             Analytics.clinicAdded(clinic.name)
             Haptics.success()
+            focusedField = nil
             showSuccess = true
-            try? await Task.sleep(for: .milliseconds(800))
-            showSuccess = false
-            dismiss()
         case .authenticationRequired:
             duplicateGate.finishSubmission(clinic, succeeded: false)
             submissionContinuation.deferUntilAuthenticated(clinic)
@@ -400,13 +378,13 @@ struct AddClinicView: View {
         case .resolved(let message):
             Label(message, systemImage: "checkmark.circle.fill")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.primary)
+                .foregroundStyle(AppTheme.primaryInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .appReveal()
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.warning)
+                .foregroundStyle(AppTheme.warningInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .appReveal()
         }

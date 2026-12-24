@@ -63,13 +63,7 @@ struct ProfileTab: View {
     // MARK: - Loading
 
     private var loadingView: some View {
-        VStack(spacing: 16) {
-            ProgressView()
-                .scaleEffect(1.2)
-            Text("載入中…")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
+        PawTrailLoader("載入中…")
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -79,9 +73,7 @@ struct ProfileTab: View {
         VStack(spacing: 24) {
             Spacer()
 
-            Image(systemName: "pawprint.circle")
-                .font(.system(size: 64))
-                .foregroundStyle(AppTheme.primary.opacity(0.6))
+            PetFace(mood: .happy, size: 104)
 
             VStack(spacing: 8) {
                 Text("登入以解鎖完整功能")
@@ -100,11 +92,8 @@ struct ProfileTab: View {
                     Text("登入 / 註冊")
                         .fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
             }
-            .foregroundStyle(.white)
-            .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .buttonStyle(PrimaryActionStyle())
             .padding(.horizontal, 40)
             .accessibilityLabel("登入或註冊")
             .accessibilityHint("開啟登入頁面")
@@ -307,10 +296,11 @@ struct ProfileTab: View {
 
     private var userHeader: some View {
         HStack(spacing: 14) {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 52))
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 60, height: 60)
+            ClinicAvatar(
+                name: authViewModel.user?.displayName ?? "用戶",
+                size: 60,
+                font: .title2
+            )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(authViewModel.user?.displayName ?? "用戶")
@@ -348,7 +338,7 @@ private struct ClinicFavoritesView: View {
                 Section {
                     Label(errorMessage, systemImage: "icloud.slash")
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(AppTheme.warningInk)
 
                     Button("重新同步") {
                         Task { await refresh() }
@@ -360,7 +350,7 @@ private struct ClinicFavoritesView: View {
                 Section {
                     Label(networkError, systemImage: "wifi.slash")
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(AppTheme.warningInk)
 
                     Button("重新載入診所") {
                         Task { await clinicsViewModel.retryLoad() }
@@ -371,16 +361,10 @@ private struct ClinicFavoritesView: View {
             if favoriteClinics.isEmpty {
                 Section {
                     if favorites.isLoading || clinicsViewModel.isLoading {
-                        HStack(spacing: 10) {
-                            ProgressView()
-                            Text("正在同步收藏…")
-                                .foregroundStyle(.secondary)
-                        }
+                        PawTrailLoader("正在同步收藏…")
                         .frame(maxWidth: .infinity, minHeight: 88)
                     } else {
-                        ContentUnavailableView {
-                            Label("尚未收藏診所", systemImage: "heart")
-                        } description: {
+                        PetStateView(.sleeping, "尚未收藏診所") {
                             Text("在診所詳情按心形按鈕，收藏會同步到你的 VetMap 帳戶。")
                         }
                         .frame(maxWidth: .infinity, minHeight: 220)
@@ -589,7 +573,7 @@ private struct CatalogFavoritesView: View {
             Section {
                 Label(errorMessage, systemImage: "icloud.slash")
                     .font(.footnote)
-                    .foregroundStyle(AppTheme.warning)
+                    .foregroundStyle(AppTheme.warningInk)
 
                 Button("重新同步") {
                     Task { await favorites.refresh(force: true) }
@@ -601,7 +585,7 @@ private struct CatalogFavoritesView: View {
             Section {
                 Label(errorMessage, systemImage: "wifi.slash")
                     .font(.footnote)
-                    .foregroundStyle(AppTheme.warning)
+                    .foregroundStyle(AppTheme.warningInk)
 
                 Button("重新載入服務") {
                     Task { await productViewModel.loadProducts() }
@@ -613,7 +597,7 @@ private struct CatalogFavoritesView: View {
             Section {
                 Label(errorMessage, systemImage: "wifi.slash")
                     .font(.footnote)
-                    .foregroundStyle(AppTheme.warning)
+                    .foregroundStyle(AppTheme.warningInk)
 
                 Button("重新載入保險入口") {
                     Task { await insuranceViewModel.loadPlans() }
@@ -625,23 +609,15 @@ private struct CatalogFavoritesView: View {
     @ViewBuilder
     private var emptyOrLoadingState: some View {
         if isLoading {
-            HStack(spacing: 10) {
-                ProgressView()
-                Text("正在同步收藏服務…")
-                    .foregroundStyle(.secondary)
-            }
+            PawTrailLoader("正在同步收藏服務…")
             .frame(maxWidth: .infinity, minHeight: 88)
         } else if favorites.itemIDs.isEmpty {
-            ContentUnavailableView {
-                Label("尚未收藏服務", systemImage: "heart")
-            } description: {
+            PetStateView(.sleeping, "尚未收藏服務") {
                 Text("在服務或保險詳情按心形按鈕，收藏會同步到你的 VetMap 帳戶。")
             }
             .frame(maxWidth: .infinity, minHeight: 220)
         } else if catalogLoadFailed {
-            ContentUnavailableView {
-                Label("未能顯示收藏", systemImage: "wifi.exclamationmark")
-            } description: {
+            PetStateView(.alert, "未能顯示收藏") {
                 Text("請使用上方重試按鈕重新載入香港服務及保險目錄。")
             }
             .frame(maxWidth: .infinity, minHeight: 180)

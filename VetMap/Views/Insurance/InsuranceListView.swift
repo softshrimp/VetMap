@@ -6,28 +6,24 @@ struct InsuranceListView: View {
     var body: some View {
         VStack(spacing: 0) {
             if viewModel.isLoading && viewModel.plans.isEmpty {
-                ProgressView("載入香港保險目錄…")
+                PawTrailLoader("載入香港保險目錄…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .appReveal()
             } else if let errorMessage = viewModel.errorMessage,
                       viewModel.plans.isEmpty {
-                ContentUnavailableView {
-                    Label("未能載入保險目錄", systemImage: "wifi.exclamationmark")
-                } description: {
+                PetStateView(.alert, "未能載入保險目錄") {
                     Text(errorMessage)
                 } actions: {
                     Button("重試") {
                         Task { await viewModel.loadPlans() }
                     }
                     .buttonStyle(.borderedProminent)
+                    .buttonBorderShape(.capsule)
+                    .tint(AppTheme.primary)
                 }
                 .appReveal()
             } else if viewModel.plans.isEmpty {
-                ContentUnavailableView(
-                    "暫未有保險資料",
-                    systemImage: "shield",
-                    description: Text("經審核的香港寵物保險資料將會顯示在此。")
-                )
+                PetStateView(.sleeping, "暫未有保險資料") { Text("經審核的香港寵物保險資料將會顯示在此。") }
                 .appReveal()
             } else {
                 sortPicker
@@ -40,7 +36,7 @@ struct InsuranceListView: View {
                             } label: {
                                 InsuranceCardView(plan: plan, viewModel: viewModel)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PressableCardStyle())
                             .appReveal()
                         }
                     }
@@ -54,7 +50,8 @@ struct InsuranceListView: View {
                 }
             }
         }
-        .organicBackground()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(AppTheme.screenBackground)
         .appMotion(value: contentState)
     }
 
@@ -106,7 +103,7 @@ private struct InsuranceCardView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(plan.providerName)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(AppTheme.accent)
+                        .foregroundStyle(AppTheme.accentInk)
 
                     Text(plan.planName)
                         .font(.headline)
@@ -120,7 +117,7 @@ private struct InsuranceCardView: View {
                         .foregroundStyle(.secondary)
                     Text(formattedPremium)
                         .font(.title3.weight(.heavy))
-                        .foregroundStyle(AppTheme.warning)
+                        .monospacedDigit()
                 }
             }
 
@@ -134,7 +131,7 @@ private struct InsuranceCardView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.caption2)
-                            .foregroundStyle(.green)
+                            .foregroundStyle(AppTheme.accentInk)
                         Text(item)
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -165,7 +162,7 @@ struct InsuranceDisclaimerView: View {
                 .lineSpacing(2)
         }
         .padding(12)
-        .appCard(fill: Color(.systemBackground))
+        .appCard(fill: AppTheme.card)
     }
 }
 

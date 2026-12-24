@@ -63,7 +63,7 @@ struct ProductDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Text(product.category)
-                    .appChip(tint: categoryColor, isFilled: true)
+                    .appChip(tint: AppTheme.accent, isFilled: true)
 
                 ForEach(product.tags, id: \.self) { tag in
                     Text(tag)
@@ -79,24 +79,10 @@ struct ProductDetailView: View {
                 Image(systemName: "globe")
                 Text("查看官方資料")
             }
-            .font(.headline)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PrimaryActionStyle())
     }
 
-    private var categoryColor: Color {
-        switch product.category {
-        case "食品": return .green
-        case "玩具": return .orange
-        case "保健": return .purple
-        case "藥品": return .red
-        default: return AppTheme.accent
-        }
-    }
 }
 
 #Preview {

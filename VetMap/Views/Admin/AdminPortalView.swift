@@ -11,7 +11,7 @@ struct AdminPortalView: View {
                 Section {
                     Label(error, systemImage: "icloud.slash")
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(AppTheme.warningInk)
                 }
             }
 
@@ -46,7 +46,7 @@ struct AdminPortalView: View {
                         title: "待審核留言",
                         subtitle: "批核社群留下的評價",
                         systemImage: "text.bubble.fill",
-                        tint: .purple,
+                        tint: AppTheme.accentInk,
                         badge: store.pendingReviews.count
                     )
                 }
@@ -58,7 +58,7 @@ struct AdminPortalView: View {
                         title: "待審核報價",
                         subtitle: "批核社群提交的費用資料",
                         systemImage: "dollarsign.circle.fill",
-                        tint: .green,
+                        tint: AppTheme.primaryInk,
                         badge: store.pendingQuotes.count
                     )
                 }
@@ -155,7 +155,7 @@ struct AdminClinicManageView: View {
                         if store.isPinned(clinic.id) {
                             Image(systemName: "pin.fill")
                                 .font(.caption)
-                                .foregroundStyle(AppTheme.primary)
+                                .foregroundStyle(AppTheme.primaryInk)
                         }
                         if store.isRemoved(clinicID: clinic.id) {
                             Text("已下架")
@@ -187,7 +187,7 @@ struct AdminClinicManageView: View {
                         .buttonStyle(.bordered)
                         .buttonBorderShape(.capsule)
                         .controlSize(.small)
-                        .tint(AppTheme.primary)
+                        .tint(AppTheme.primaryInk)
 
                         Button(role: store.isRemoved(clinicID: clinic.id) ? nil : .destructive) {
                             Task {
@@ -255,7 +255,7 @@ struct AdminPendingClinicsView: View {
                 Section {
                     Label("操作未完成：\(error)", systemImage: "icloud.slash")
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(AppTheme.warningInk)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -295,7 +295,7 @@ struct AdminPendingClinicsView: View {
                         } else {
                             Label("缺少可靠座標，不能批准", systemImage: "mappin.slash")
                                 .font(.caption.weight(.medium))
-                                .foregroundStyle(AppTheme.warning)
+                                .foregroundStyle(AppTheme.warningInk)
                         }
                         if !pending.clinic.services.isEmpty {
                             Text("投稿聲稱服務：\(pending.clinic.services.joined(separator: "、"))")
@@ -499,11 +499,11 @@ struct AdminPendingReviewsView: View {
                             Spacer()
                             Label("\(pending.review.rating)", systemImage: "star.fill")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(AppTheme.warning)
+                                .foregroundStyle(AppTheme.warningInk)
                         }
                         Text(pending.clinicName)
                             .font(.caption)
-                            .foregroundStyle(AppTheme.primary)
+                            .foregroundStyle(AppTheme.primaryInk)
                         Text(pending.review.content)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -554,11 +554,11 @@ struct AdminPendingQuotesView: View {
                             Spacer()
                             Text("\(pending.quote.currency) \(pending.quote.estimatedCost)")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(AppTheme.primary)
+                                .foregroundStyle(AppTheme.primaryInk)
                         }
                         Text(pending.clinicName)
                             .font(.caption)
-                            .foregroundStyle(AppTheme.primary)
+                            .foregroundStyle(AppTheme.primaryInk)
                         if !pending.quote.notes.isEmpty {
                             Text(pending.quote.notes)
                                 .font(.subheadline)
@@ -646,7 +646,7 @@ struct AdminReportsView: View {
                         } else {
                             Label("找不到原始內容；不可執行下架", systemImage: "exclamationmark.triangle.fill")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(AppTheme.warning)
+                                .foregroundStyle(AppTheme.warningInk)
                         }
                         switch availabilityFeedback {
                         case let .structured(ticket):
@@ -660,7 +660,7 @@ struct AdminReportsView: View {
                                 systemImage: "exclamationmark.triangle.fill"
                             )
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(AppTheme.warning)
+                            .foregroundStyle(AppTheme.warningInk)
                             Text("原始內容：\(rawReason)")
                                 .font(.caption.monospaced())
                                 .foregroundStyle(.secondary)
@@ -753,7 +753,7 @@ struct AdminReportsView: View {
         .foregroundStyle(.secondary)
         Text("必須重新向官方來源核實；不可直接套用用戶回報內容。")
             .font(.caption.weight(.semibold))
-            .foregroundStyle(AppTheme.warning)
+            .foregroundStyle(AppTheme.warningInk)
     }
 
     private func statusChip(

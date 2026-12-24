@@ -10,7 +10,7 @@ struct SupportDeveloperView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("請開發團隊飲杯嘢", systemImage: "cup.and.saucer.fill")
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(AppTheme.primary)
+                        .foregroundStyle(AppTheme.primaryInk)
 
                     Text("一次性支持 VetMap 核實香港診所資料、更新營業時間同持續維護地圖。")
                     Text("這不是訂閱，沒有自動續期，亦不會解鎖永久會員資格。")
@@ -22,7 +22,8 @@ struct SupportDeveloperView: View {
 
             Section("一次性支持") {
                 if viewModel.isLoading {
-                    HStack { ProgressView(); Text("正在載入支持選項…") }
+                    PawTrailLoader("正在載入支持選項…")
+                        .frame(maxWidth: .infinity, minHeight: 88)
                 } else {
                     ForEach(viewModel.supportOptions) { option in
                         Button {
@@ -74,13 +75,18 @@ struct SupportDeveloperView: View {
 
             if let errorMessage = viewModel.errorMessage {
                 Section { Label(errorMessage, systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(AppTheme.warning) }
+                        .foregroundStyle(AppTheme.warningInk) }
                     .appReveal()
             }
 
             if viewModel.purchaseSucceeded {
-                Section { Label("多謝你支持 VetMap！", systemImage: "heart.fill")
-                        .foregroundStyle(AppTheme.primary) }
+                Section {
+                    HStack(spacing: 14) {
+                        PetFace(mood: .happy, size: 52)
+                        Text("多謝你支持 VetMap！")
+                            .font(.headline)
+                    }
+                }
                     .appReveal()
             }
         }

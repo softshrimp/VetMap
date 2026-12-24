@@ -54,13 +54,17 @@ struct ProductListView: View {
             Text("共 \(displayedProducts.count) 項服務")
                 .font(.caption)
                 .monospacedDigit()
+                .contentTransition(.numericText())
+                .appMotion(value: displayedProducts.count)
                 .accessibilityIdentifier("service-result-count")
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 16)
 
             Group {
                 if displayedProducts.isEmpty {
-                    ContentUnavailableView.search(text: searchText)
+                    PetStateView(.searching, "找不到相關結果") {
+                        Text("嘗試調整搜尋條件或篩選器")
+                    }
                         .appReveal()
                         .accessibilityIdentifier("service-search-empty")
                 } else {
@@ -70,7 +74,7 @@ struct ProductListView: View {
             .appMotion(value: displayedProducts.map(\.id))
             .appMotion(value: viewMode)
         }
-        .organicBackground()
+        .background(AppTheme.screenBackground)
         .searchable(text: $searchText, prompt: "搜尋寵物用品")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -80,6 +84,7 @@ struct ProductListView: View {
                     }
                 } label: {
                     Image(systemName: viewMode.next.icon)
+                        .contentTransition(.symbolEffect(.replace))
                         .frame(minWidth: 44, minHeight: 44)
                 }
                 .accessibilityLabel("切換為\(viewMode.next.label)模式")
@@ -147,14 +152,14 @@ struct ProductListView: View {
             } label: {
                 label()
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableCardStyle())
         } else {
             NavigationLink {
                 ProductDetailView(product: product)
             } label: {
                 label()
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableCardStyle())
         }
     }
 }
@@ -163,21 +168,32 @@ struct ProductListView: View {
 
 private struct CategoryFilterRow: View {
     @Binding var selected: String
+    @Namespace private var selection
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: 2) {
                 ForEach(ProductViewModel.categories, id: \.self) { category in
                     Button {
                         selected = category
                     } label: {
+                        // 同一粒膠囊滑去新分類，令「由邊去邊」睇得明。
                         Text(category)
-                            .appChip(
-                                tint: selected == category ? AppTheme.primary : AppTheme.accent,
-                                isFilled: selected == category
-                            )
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(selected == category ? Color.white : AppTheme.accentInk)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 44)
+                            .background {
+                                if selected == category {
+                                    Capsule()
+                                        .fill(AppTheme.primary)
+                                        .matchedGeometryEffect(id: "category", in: selection)
+                                }
+                            }
+                            .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityAddTraits(selected == category ? .isSelected : [])
                 }
             }
             .padding(.horizontal, 16)
@@ -196,6 +212,7 @@ private struct ProductCardView: View {
         VStack(alignment: .leading, spacing: 8) {
             productImage
                 .aspectRatio(1, contentMode: .fit)
+                .padding([.top, .horizontal], 10)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name)
@@ -203,10 +220,10 @@ private struct ProductCardView: View {
                     .lineLimit(2)
 
                 Text(product.category)
-                    .appChip(tint: categoryColor(for: product.category), isFilled: false)
+                    .appChip(tint: AppTheme.accent)
             }
-            .padding(.horizontal, 8)
-            .padding(.bottom, 8)
+            .padding(.horizontal, 12)
+            .padding(.bottom, 12)
         }
         .appCard()
     }
@@ -244,7 +261,7 @@ private struct ProductListRowView: View {
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2)
                 Text(product.category)
-                    .appChip(tint: categoryColor(for: product.category), isFilled: false)
+                    .appChip(tint: AppTheme.accent)
             }
 
             Spacer(minLength: 4)
@@ -281,24 +298,12 @@ private struct ProductDetailCard: View {
                     .font(.headline.weight(.semibold))
                     .lineLimit(2)
                 Text(product.category)
-                    .appChip(tint: categoryColor(for: product.category), isFilled: false)
+                    .appChip(tint: AppTheme.accent)
             }
             .padding(12)
         }
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .appCard()
-        .clipped()
-    }
-}
-
-// MARK: - Shared helpers
-
-private func categoryColor(for category: String) -> Color {
-    switch category {
-    case "食品": return .green
-    case "玩具": return .orange
-    case "保健": return .purple
-    case "藥品": return .red
-    default: return AppTheme.accent
     }
 }
 

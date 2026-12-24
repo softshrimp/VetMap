@@ -9,7 +9,6 @@ struct ClinicDetailView: View {
     @State private var viewModel: ClinicDetailViewModel
     @State private var isAddingReview = false
     @State private var safariURL: URL?
-    @State private var showPendingNotice = false
     @State private var showClinicReport = false
     @State private var showAvailabilityReport = false
     @State private var isSubmittingClinicReport = false
@@ -70,16 +69,7 @@ struct ClinicDetailView: View {
         else {
             return []
         }
-        let dayOrder = [
-            ("mon", "星期一"),
-            ("tue", "星期二"),
-            ("wed", "星期三"),
-            ("thu", "星期四"),
-            ("fri", "星期五"),
-            ("sat", "星期六"),
-            ("sun", "星期日")
-        ]
-        return dayOrder.map { key, title in
+        return Self.dayTitles.map { key, title in
             let intervals = availability.weeklyHours[key] ?? []
             let hours = intervals.isEmpty
                 ? "休息"
@@ -88,6 +78,27 @@ struct ClinicDetailView: View {
                     .joined(separator: "、")
             return (title, hours)
         }
+    }
+
+    private static let dayTitles: [(key: String, title: String)] = [
+        ("mon", "星期一"),
+        ("tue", "星期二"),
+        ("wed", "星期三"),
+        ("thu", "星期四"),
+        ("fri", "星期五"),
+        ("sat", "星期六"),
+        ("sun", "星期日")
+    ]
+
+    private func curatedDayTitle(for key: String) -> String? {
+        Self.dayTitles.first { $0.key == key }?.title
+    }
+
+    private func weekdayKey(at date: Date) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Hong_Kong") ?? .current
+        let keys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]
+        return keys[calendar.component(.weekday, from: date) - 1]
     }
 
     private var trimmedPhone: String {
@@ -192,17 +203,8 @@ struct ClinicDetailView: View {
             }
             .sheet(isPresented: $isAddingReview) {
                 AddReviewView(clinicName: clinic.name) { draft in
-                    let result = await viewModel.submitReviewForModeration(draft)
-                    if result == .submitted {
-                        showPendingNotice = true
-                    }
-                    return result
+                    await viewModel.submitReviewForModeration(draft)
                 }
-            }
-            .alert("已送出", isPresented: $showPendingNotice) {
-                Button("好", role: .cancel) {}
-            } message: {
-                Text("評價已提交，待管理員審核後顯示。")
             }
             .confirmationDialog("舉報此診所", isPresented: $showClinicReport, titleVisibility: .visible) {
                 ForEach(Self.reportReasons, id: \.self) { reason in
@@ -305,7 +307,7 @@ struct ClinicDetailView: View {
             HStack(spacing: 10) {
                 if !viewModel.visibleReviews.isEmpty {
                     Label(String(format: "%.1f", visibleAverageRating), systemImage: "star.fill")
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(AppTheme.warningInk)
                 }
 
                 Text("\(viewModel.visibleReviews.count) 則評價")
@@ -329,7 +331,7 @@ struct ClinicDetailView: View {
                     actionLabel("致電", systemImage: "phone.fill")
                 }
                 .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 .tint(AppTheme.primary)
                 .accessibilityLabel("致電診所")
             }
@@ -341,7 +343,7 @@ struct ClinicDetailView: View {
                     actionLabel("網站", systemImage: "safari.fill")
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 .accessibilityLabel("診所網站")
             }
 
@@ -352,39 +354,22 @@ struct ClinicDetailView: View {
                     actionLabel("路線", systemImage: "arrow.triangle.turn.up.right.diamond.fill")
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 .accessibilityLabel("導航到此診所")
             }
         }
     }
 
     private var shimmerSections: some View {
-        Group {
-            ShimmerCard()
-            ShimmerCard()
-            ShimmerCard()
-            ShimmerCard()
-        }
+        ClinicListSkeleton()
     }
 
     @ViewBuilder
     private var storageErrorBanner: some View {
         if didSubmitClinicReport {
-            Label("已回報此診所，我們會跟進。", systemImage: "checkmark.circle.fill")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.primary)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .appCard(fill: AppTheme.primary.opacity(0.10), stroke: AppTheme.primary.opacity(0.20))
-                .appReveal()
+            StatusBanner(message: String(localized: "已回報此診所，我們會跟進。"), systemImage: "checkmark.circle.fill", tone: .confirmation)
         } else if let storageError = viewModel.storageError {
-            Label(storageError, systemImage: "externaldrive.badge.exclamationmark")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.warning)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
-                .appReveal()
+            StatusBanner(message: storageError, systemImage: "externaldrive.badge.exclamationmark")
         }
     }
 
@@ -413,11 +398,11 @@ struct ClinicDetailView: View {
     private var reviewsSection: some View {
         detailCard(title: "社群評價", systemImage: "text.bubble.fill") {
             HStack(alignment: .center) {
-                Label("\(viewModel.visibleReviews.count) 則近期回報", systemImage: "person.2.fill")
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.secondary)
-
-                Spacer()
+                if viewModel.visibleReviews.isEmpty {
+                    Spacer()
+                } else {
+                    RatingSummary(ratings: viewModel.visibleReviews.map(\.rating))
+                }
 
                 Button {
                     requestAuthenticatedAction(.addReview)
@@ -426,7 +411,7 @@ struct ClinicDetailView: View {
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 .tint(AppTheme.primary)
             }
 
@@ -473,7 +458,7 @@ struct ClinicDetailView: View {
                         HStack {
                             Text("查看全部 \(viewModel.visibleReviews.count) 則評價")
                                 .font(.subheadline.weight(.medium))
-                                .foregroundStyle(AppTheme.primary)
+                                .foregroundStyle(AppTheme.primaryInk)
 
                             Spacer()
 
@@ -539,7 +524,7 @@ struct ClinicDetailView: View {
                                 .foregroundStyle(.tertiary)
                         }
                         .padding(12)
-                        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+                        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                     }
                     .buttonStyle(.plain)
                 }
@@ -552,8 +537,7 @@ struct ClinicDetailView: View {
             FlowLayout(spacing: 8) {
                 ForEach(clinic.services, id: \.self) { service in
                     Text(service)
-                        .font(.subheadline.weight(.medium))
-                        .appChip(tint: AppTheme.primary)
+                        .appChip(tint: AppTheme.accent)
                 }
             }
         }
@@ -573,15 +557,43 @@ struct ClinicDetailView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
+                    if !availability.weeklyHours.isEmpty {
+                        TimelineView(.periodic(from: .now, by: 60)) { context in
+                            TodayHoursBar(
+                                intervals: availability.weeklyHours[
+                                    weekdayKey(at: context.date)
+                                ] ?? [],
+                                previousDayIntervals: availability.weeklyHours[
+                                    weekdayKey(at: context.date.addingTimeInterval(-86_400))
+                                ] ?? [],
+                                now: context.date
+                            )
+                        }
+                        .padding(.vertical, 4)
+                    }
+
                     ForEach(curatedOpeningHours, id: \.day) { day, hours in
+                        let isToday = day == curatedDayTitle(for: weekdayKey(at: Date()))
                         HStack {
                             Text(day)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(isToday ? .primary : .secondary)
                             Spacer()
                             Text(hours)
-                                .fontWeight(.medium)
+                                .fontWeight(isToday ? .bold : .regular)
+                                .monospacedDigit()
                         }
-                        .font(.subheadline)
+                        .font(.subheadline.weight(isToday ? .bold : .regular))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(
+                            isToday ? AppTheme.surface : .clear,
+                            in: RoundedRectangle(
+                                cornerRadius: AppTheme.compactRadius,
+                                style: .continuous
+                            )
+                        )
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(isToday ? .isSelected : [])
                     }
 
                     Button {
@@ -591,7 +603,7 @@ struct ClinicDetailView: View {
                             .font(.footnote.weight(.semibold))
                     }
                     .buttonStyle(.plain)
-                    .foregroundStyle(AppTheme.primary)
+                    .foregroundStyle(AppTheme.primaryInk)
 
                     Text(
                         "由 \(availability.sourceName) 核實；"
@@ -847,7 +859,7 @@ struct ClinicDetailView: View {
                         )
                     )) {
                         Marker(clinic.name, systemImage: "cross.case.fill", coordinate: coordinate)
-                            .tint(.teal)
+                            .tint(AppTheme.primary)
                     }
                     .frame(height: 180)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
@@ -860,7 +872,7 @@ struct ClinicDetailView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
-                    .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                    .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 }
             }
         }
@@ -883,7 +895,7 @@ struct ClinicDetailView: View {
             VStack(alignment: .trailing, spacing: 3) {
                 Text(costText(quote.actualCost ?? quote.estimatedCost, currency: quote.currency))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(AppTheme.primary)
+                    .foregroundStyle(AppTheme.primaryInk)
 
                 if quote.actualCost == nil {
                     Text("估算")
@@ -916,16 +928,12 @@ struct ClinicDetailView: View {
             }
         }
         .padding(12)
-        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
     }
 
     private func emptyCommunityState(_ message: String) -> some View {
         HStack(spacing: 10) {
-            Image(systemName: "text.bubble")
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 36, height: 36)
-                .background(AppTheme.primary.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
-                .accessibilityHidden(true)
+            PetFace(mood: .sleeping, size: 38)
 
             Text(message)
                 .font(.subheadline)
@@ -933,7 +941,7 @@ struct ClinicDetailView: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+        .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
     }
 
     private func costText(_ amount: Decimal, currency: String) -> String {
@@ -969,7 +977,7 @@ struct ClinicDetailView: View {
     private func infoRow(_ title: String, _ value: String, systemImage: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: systemImage)
-                .foregroundStyle(AppTheme.primary)
+                .foregroundStyle(AppTheme.primaryInk)
                 .frame(width: 22)
                 .accessibilityHidden(true)
 

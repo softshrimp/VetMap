@@ -126,20 +126,16 @@ struct ChatThreadView: View {
             Color.clear
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if conversationID == nil {
-            ContentUnavailableView {
-                Label("開始對話", systemImage: "bubble.left")
-            } description: {
+            PetStateView(.sleeping, "開始對話") {
                 Text("向 \(target.displayName) 傳送第一則訊息。")
             }
             .frame(maxHeight: .infinity)
         } else if chat.messagesAreLoading && chat.messages.isEmpty {
-            ProgressView("載入訊息…")
+            PawTrailLoader("載入訊息…")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let error = chat.messageLoadError,
                   chat.messages.isEmpty {
-            ContentUnavailableView {
-                Label("未能載入訊息", systemImage: "wifi.exclamationmark")
-            } description: {
+            PetStateView(.alert, "未能載入訊息") {
                 Text(error)
             } actions: {
                 Button("重新載入") {
@@ -155,7 +151,7 @@ struct ChatThreadView: View {
                     HStack(spacing: 10) {
                         Label(error, systemImage: "wifi.exclamationmark")
                             .font(.footnote)
-                            .foregroundStyle(AppTheme.warning)
+                            .foregroundStyle(AppTheme.warningInk)
                         Spacer(minLength: 8)
                         Button("重試") { retryMessages() }
                             .font(.footnote.weight(.semibold))
@@ -172,13 +168,17 @@ struct ChatThreadView: View {
                             ForEach(chat.messages) { message in
                                 messageRow(message)
                                     .id(message.id)
-                                    .transition(messageRowTransition)
+                                    .transition(
+                                        messageRowTransition(
+                                            isMine: message.senderId == auth.user?.uid
+                                        )
+                                    )
                             }
                         }
                         .padding(14)
                         .animation(
                             allowsMessageEntryAnimation
-                                ? AppMotion.animation(reduceMotion: reduceMotion)
+                                ? AppMotion.animation(.arrive, reduceMotion: reduceMotion)
                                 : nil,
                             value: chat.messages.map(\.id)
                         )
@@ -215,10 +215,12 @@ struct ChatThreadView: View {
 
     /// New messages get a short entrance. Deletions, account changes, and blocks
     /// use identity removal so text is not retained for a visual exit effect.
-    private var messageRowTransition: AnyTransition {
+    private func messageRowTransition(isMine: Bool) -> AnyTransition {
         guard allowsMessageEntryAnimation else { return .identity }
         return .asymmetric(
-            insertion: .opacity.combined(with: .offset(y: 8)),
+            insertion: .opacity.combined(
+                with: .scale(scale: 0.72, anchor: isMine ? .bottomTrailing : .bottomLeading)
+            ),
             removal: .identity
         )
     }
@@ -241,8 +243,8 @@ struct ChatThreadView: View {
                     .background(
                         message.isDeleted
                             ? Color(.tertiarySystemFill)
-                            : (isMine ? AppTheme.primary : Color(.secondarySystemGroupedBackground)),
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            : (isMine ? AppTheme.primary : AppTheme.card),
+                        in: ChatBubbleShape(isMine: isMine)
                     )
 
                 Text(message.sentAt, style: .time)
@@ -282,13 +284,22 @@ struct ChatThreadView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 TextField("輸入訊息", text: $draft, axis: .vertical)
                     .lineLimit(1...4)
-                    .textFieldStyle(.roundedBorder)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(
+                        AppTheme.surface,
+                        in: RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    )
 
                 Button {
                     send()
                 } label: {
+                    // 有字先亮起；送出中向上流動，唔使另一個轉圈。
                     Image(systemName: "arrow.up.circle.fill")
-                        .font(.title2)
+                        .font(.title)
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(AppTheme.primaryInk)
+                        .symbolEffect(.pulse, isActive: chat.isSending && !reduceMotion)
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
                 }
@@ -309,7 +320,7 @@ struct ChatThreadView: View {
     private var failedMessageBanner: some View {
         HStack(alignment: .center, spacing: 10) {
             Image(systemName: "exclamationmark.arrow.triangle.2.circlepath")
-                .foregroundStyle(AppTheme.warning)
+                .foregroundStyle(AppTheme.warningInk)
                 .accessibilityHidden(true)
 
             Text("上一則訊息未能送出")

@@ -13,7 +13,7 @@ struct AddQuoteView: View {
     @State private var notes = ""
     @State private var validationMessage: String?
     @State private var isSubmitting = false
-    @State private var showSubmittedNotice = false
+    @State private var didSubmit = false
     @State private var showLogin = false
     @State private var didAuthenticateDuringLogin = false
     @State private var submissionContinuation =
@@ -101,11 +101,6 @@ struct AddQuoteView: View {
             .background(AppTheme.screenBackground)
             .navigationTitle("新增報價")
             .navigationBarTitleDisplayMode(.inline)
-            .alert("已送出", isPresented: $showSubmittedNotice) {
-                Button("好") { dismiss() }
-            } message: {
-                Text("報價已提交，待管理員審核後公開。")
-            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") {
@@ -137,6 +132,17 @@ struct AddQuoteView: View {
                 }
             }
         }
+        .overlay {
+            if didSubmit {
+                SuccessSeal(
+                    title: "已送出",
+                    message: "報價已提交，待管理員審核後公開。",
+                    onDone: { dismiss() }
+                )
+                .appReveal()
+            }
+        }
+        .appMotion(.arrive, value: didSubmit)
         .fullScreenCover(isPresented: $showLogin, onDismiss: loginDidDismiss) {
             LoginView(authViewModel: auth)
         }
@@ -211,7 +217,9 @@ struct AddQuoteView: View {
         switch result {
         case .submitted:
             submissionContinuation.cancel()
-            showSubmittedNotice = true
+            focusedField = nil
+            Haptics.success()
+            didSubmit = true
         case .authenticationRequired:
             submissionContinuation.deferUntilAuthenticated(draft)
             validationMessage = String(

@@ -513,17 +513,7 @@ struct FavoriteButton: View {
                 showLogin = true
             }
         } label: {
-            ZStack {
-                Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .foregroundStyle(isFavorite ? Color.red : Color.secondary)
-                    .font(.title3)
-                    .opacity(favorites.isUpdating(clinicID) ? 0.25 : 1)
-
-                if favorites.isUpdating(clinicID) {
-                    ProgressView()
-                        .controlSize(.small)
-                }
-            }
+            HeartToggleLabel(isOn: isFavorite, isUpdating: favorites.isUpdating(clinicID))
             .frame(width: 44, height: 44)
             .contentShape(Circle())
         }
@@ -626,17 +616,7 @@ struct CatalogFavoriteButton: View {
                 showLogin = true
             }
         } label: {
-            ZStack {
-                Image(systemName: isSaved ? "heart.fill" : "heart")
-                    .foregroundStyle(isSaved ? Color.red : Color.secondary)
-                    .font(.title3)
-                    .opacity(favorites.isUpdating(itemID) ? 0.25 : 1)
-
-                if favorites.isUpdating(itemID) {
-                    ProgressView()
-                        .controlSize(.small)
-                }
-            }
+            HeartToggleLabel(isOn: isSaved, isUpdating: favorites.isUpdating(itemID))
             .frame(width: 44, height: 44)
             .contentShape(Circle())
         }

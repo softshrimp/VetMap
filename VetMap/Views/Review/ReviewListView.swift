@@ -37,16 +37,7 @@ struct ReviewListView: View {
                 sortPicker
 
                 if let error = viewModel.storageError {
-                    Label(error, systemImage: "icloud.slash")
-                        .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .appCard(
-                            fill: AppTheme.warning.opacity(0.12),
-                            stroke: AppTheme.warning.opacity(0.22)
-                        )
-                        .appReveal()
+                    StatusBanner(message: error, systemImage: "icloud.slash")
                 }
 
                 if viewModel.sortedReviews.isEmpty {
@@ -171,37 +162,15 @@ struct ReviewListView: View {
     }
 
     private var reviewCountSummary: some View {
-        HStack {
-            Label("共 \(viewModel.sortedReviews.count) 則評價", systemImage: "text.bubble.fill")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(.secondary)
-
-            Spacer()
-        }
-        .padding(.horizontal, 2)
+        RatingSummary(ratings: viewModel.sortedReviews.map(\.rating))
+            .padding(16)
+            .appCard()
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "text.bubble")
-                .font(.title)
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 56, height: 56)
-                .background(
-                    AppTheme.primary.opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                )
-
-            Text("暫無評價")
-                .font(.headline)
-
+        PetStateView(.sleeping, "暫無評價") {
             Text("成為第一位分享經驗的寵物主人")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
         }
-        .padding(24)
-        .frame(maxWidth: .infinity)
-        .appCard()
     }
 
     private var authenticationPhase: CommunityAuthenticationPhase {

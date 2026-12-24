@@ -3,12 +3,20 @@ import AuthenticationServices
 
 struct LoginView: View {
     @ObservedObject var authViewModel: AuthViewModel
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
 
     @State private var email = ""
     @State private var password = ""
     @State private var isLoading = false
     @State private var isShowingPasswordReset = false
+    @State private var failedAttempts = 0
+    @FocusState private var focusedField: LoginField?
+
+    private enum LoginField: Hashable {
+        case email
+        case password
+    }
 
     var body: some View {
         NavigationStack {
@@ -22,6 +30,7 @@ struct LoginView: View {
                         forgotPasswordButton
                     }
                     .padding(.horizontal, 16)
+                    .shakes(on: failedAttempts)
 
                     errorSection
 
@@ -65,13 +74,11 @@ struct LoginView: View {
 
     private var brandingHeader: some View {
         VStack(spacing: 8) {
-            Image(systemName: "pawprint.fill")
-                .font(.system(size: 48))
-                .foregroundStyle(AppTheme.primary)
+            PetFace(mood: .happy, size: 76)
 
             Text("VetMap")
                 .font(.largeTitle.weight(.bold))
-                .foregroundStyle(AppTheme.primary)
+                .foregroundStyle(AppTheme.primaryInk)
 
             Text("願世間再無誤診毛孩")
                 .font(.subheadline)
@@ -93,13 +100,9 @@ struct LoginView: View {
                 .autocapitalization(.none)
                 .disableAutocorrection(true)
                 .accessibilityLabel("電子郵件")
+                .focused($focusedField, equals: .email)
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField(isFocused: focusedField == .email)
     }
 
     private var passwordField: some View {
@@ -110,13 +113,9 @@ struct LoginView: View {
             SecureField("密碼", text: $password)
                 .textContentType(.password)
                 .accessibilityLabel("密碼")
+                .focused($focusedField, equals: .password)
         }
-        .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appField(isFocused: focusedField == .password)
     }
 
     private var forgotPasswordButton: some View {
@@ -124,7 +123,7 @@ struct LoginView: View {
             isShowingPasswordReset = true
         }
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(AppTheme.primary)
+        .foregroundStyle(AppTheme.primaryInk)
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .trailing)
         .contentShape(Rectangle())
         .disabled(isLoading || authViewModel.isAuthenticating)
@@ -140,14 +139,14 @@ struct LoginView: View {
             if let error = authViewModel.errorMessage {
                 HStack(spacing: 8) {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                     Text(error)
                         .font(.callout)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(AppTheme.warningInk)
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(AppTheme.warningInk.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                 .padding(.horizontal, 16)
                 .appReveal()
             }
@@ -163,23 +162,23 @@ struct LoginView: View {
                 isLoading = true
                 await authViewModel.signIn(email: email, password: password)
                 isLoading = false
+                if authViewModel.errorMessage != nil {
+                    failedAttempts += 1
+                    Haptics.error()
+                }
             }
         } label: {
             HStack(spacing: 8) {
                 if isLoading {
                     ProgressView()
-                        .tint(.white)
-                        .appReveal()
+                        .appReveal(.chip)
                 }
                 Text("登入")
                     .fontWeight(.semibold)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
             .appMotion(value: isLoading)
         }
-        .foregroundStyle(.white)
-        .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .buttonStyle(PrimaryActionStyle())
         .disabled(
             isLoading
                 || authViewModel.isAuthenticating
@@ -197,10 +196,11 @@ struct LoginView: View {
         } onCompletion: { result in
             authViewModel.processAppleAuthorization(result: result, purpose: .signIn)
         }
-        .signInWithAppleButtonStyle(.black)
+        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+        .id(colorScheme)
         .frame(maxWidth: .infinity)
         .frame(height: 48)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
         .padding(.horizontal, 16)
         .disabled(isLoading || authViewModel.isAuthenticating)
         .accessibilityLabel("使用 Apple 登入")
@@ -217,7 +217,7 @@ struct LoginView: View {
                     .foregroundStyle(.secondary)
                 Text("註冊")
                     .fontWeight(.semibold)
-                    .foregroundStyle(AppTheme.primary)
+                    .foregroundStyle(AppTheme.primaryInk)
             }
             .font(.subheadline)
         }
@@ -295,11 +295,11 @@ private struct PasswordResetView: View {
                 .autocorrectionDisabled()
                 .padding(14)
                 .background(
-                    Color(.systemBackground),
-                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    AppTheme.card,
+                    in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
                 )
                 .overlay {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
                         .stroke(fieldError == nil ? AppTheme.hairline : Color.red, lineWidth: 1)
                 }
                 .disabled(isSending || isAccepted)
@@ -326,12 +326,12 @@ private struct PasswordResetView: View {
             Text("如果此電子郵件已註冊，你稍後會收到重設密碼電郵。請檢查收件箱及垃圾郵件。")
         } icon: {
             Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+                .foregroundStyle(AppTheme.primaryInk)
         }
         .font(.callout)
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.green.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+        .background(AppTheme.primaryInk.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
         .accessibilityIdentifier("passwordReset.success")
         .accessibilityFocused($accessibilityFocus, equals: .success)
     }
@@ -342,10 +342,10 @@ private struct PasswordResetView: View {
             if let requestError {
                 Label(requestError, systemImage: "exclamationmark.triangle.fill")
                     .font(.callout)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.warningInk)
                     .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                    .background(AppTheme.warningInk.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                     .accessibilityIdentifier("passwordReset.requestError")
                     .accessibilityFocused($accessibilityFocus, equals: .requestError)
                     .appReveal()
@@ -361,15 +361,12 @@ private struct PasswordResetView: View {
             HStack(spacing: 8) {
                 if isSending {
                     ProgressView()
-                        .tint(.white)
                 }
                 Text(isSending ? "正在傳送重設密碼電郵" : "傳送重設密碼電郵")
                     .fontWeight(.semibold)
             }
-            .frame(maxWidth: .infinity, minHeight: 48)
         }
-        .foregroundStyle(.white)
-        .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .buttonStyle(PrimaryActionStyle())
         .disabled(isSending)
         .accessibilityIdentifier("passwordReset.send")
         .accessibilityLabel(isSending ? "正在傳送重設密碼電郵" : "傳送重設密碼電郵")

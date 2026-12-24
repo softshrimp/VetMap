@@ -43,16 +43,19 @@ struct ContentView: View {
 
             VStack(spacing: 0) {
                 if !networkMonitor.isConnected {
-                    Text("離線模式 — 雲端資料可能未更新")
-                        .font(.caption.weight(.medium))
+                    Label("離線模式 — 雲端資料可能未更新", systemImage: "wifi.slash")
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
-                        .background(AppTheme.warning)
-                        .appReveal()
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(AppTheme.warning, in: Capsule())
+                        .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
+                        .padding(.horizontal, 16)
+                        .padding(.top, 4)
+                        .appReveal(.banner)
                 }
             }
-            .appMotion(value: networkMonitor.isConnected)
+            .appMotion(.arrive, value: networkMonitor.isConnected)
         }
         .environmentObject(authViewModel)
         .fullScreenCover(isPresented: Binding(
@@ -125,7 +128,7 @@ struct ContentView: View {
                 .tag(SidebarTab.profile)
                 .accessibilityLabel("我的")
         }
-        .tint(AppTheme.primary)
+        .tint(AppTheme.primaryInk)
     }
 
     private var ipadLayout: some View {
@@ -154,11 +157,9 @@ struct ContentView: View {
                         ProfileTab()
                     }
                 } else {
-                    ContentUnavailableView(
-                        "選擇分頁",
-                        systemImage: "sidebar.left",
-                        description: Text("從側邊欄選擇一個分頁")
-                    )
+                    PetStateView(.searching, "選擇分頁") {
+                        Text("從側邊欄選擇一個分頁")
+                    }
                 }
             }
         }
@@ -219,16 +220,48 @@ enum AppTheme {
     static let primary = Color(red: 0.64, green: 0.31, blue: 0.02)
     static let accent = Color(red: 0.29, green: 0.43, blue: 0.48)
     static let warning = Color(red: 0.74, green: 0.33, blue: 0.04)
-    static let screenBackground = Color(.systemGroupedBackground)
-    static let surface = Color(.secondarySystemGroupedBackground)
-    static let cardRadius: CGFloat = 8
-    static let compactRadius: CGFloat = 6
-    static let hairline = Color(.separator).opacity(0.18)
+    static let screenBackground = dynamic(light: (0.976, 0.961, 0.937), dark: (0.082, 0.075, 0.067))
+    static let card = dynamic(light: (1, 1, 1), dark: (0.149, 0.137, 0.125))
+    static let surface = dynamic(light: (0.961, 0.941, 0.910), dark: (0.196, 0.180, 0.165))
+    static let skeleton = dynamic(light: (0.902, 0.875, 0.835), dark: (0.265, 0.247, 0.227))
+
+    // Ink = 文字與 icon 用色。深色模式提亮，確保對比度達 4.5:1。
+    static let primaryInk = dynamic(light: (0.64, 0.31, 0.02), dark: (0.973, 0.706, 0.396))
+    static let accentInk = dynamic(light: (0.29, 0.43, 0.48), dark: (0.620, 0.784, 0.835))
+    static let warningInk = dynamic(light: (0.698, 0.294, 0.027), dark: (1.0, 0.639, 0.361))
+    /// 綠色只代表「而家營業中」。
+    static let open = dynamic(light: (0.075, 0.455, 0.290), dark: (0.290, 0.690, 0.478))
+    static let openInk = dynamic(light: (0.055, 0.400, 0.255), dark: (0.480, 0.860, 0.640))
+    static let heart = dynamic(light: (0.827, 0.184, 0.231), dark: (1.0, 0.420, 0.435))
+
+    static let cardRadius: CGFloat = 20
+    static let controlRadius: CGFloat = 14
+    static let compactRadius: CGFloat = 10
+    static let hairline = Color(.separator).opacity(0.28)
+
+    static func ink(for tint: Color) -> Color {
+        switch tint {
+        case primary: return primaryInk
+        case accent: return accentInk
+        case warning: return warningInk
+        default: return tint
+        }
+    }
+
+    private static func dynamic(
+        light: (Double, Double, Double),
+        dark: (Double, Double, Double)
+    ) -> Color {
+        Color(uiColor: UIColor { traits in
+            let value = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: value.0, green: value.1, blue: value.2, alpha: 1)
+        })
+    }
 }
 
 struct AppCardModifier: ViewModifier {
-    var fill: Color = Color(.systemBackground)
-    var stroke: Color = AppTheme.hairline
+    var fill: Color = AppTheme.card
+    var stroke: Color = .clear
 
     func body(content: Content) -> some View {
         content
@@ -248,18 +281,18 @@ struct AppChipModifier: ViewModifier {
         content
             .font(.caption.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(isFilled ? .white : tint)
-            .padding(.horizontal, 8)
+            .foregroundStyle(isFilled ? .white : AppTheme.ink(for: tint))
+            .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(
-                isFilled ? tint : tint.opacity(0.11),
-                in: RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous)
+                isFilled ? tint : AppTheme.ink(for: tint).opacity(0.12),
+                in: Capsule()
             )
     }
 }
 
 extension View {
-    func appCard(fill: Color = Color(.systemBackground), stroke: Color = AppTheme.hairline) -> some View {
+    func appCard(fill: Color = AppTheme.card, stroke: Color = .clear) -> some View {
         modifier(AppCardModifier(fill: fill, stroke: stroke))
     }
 

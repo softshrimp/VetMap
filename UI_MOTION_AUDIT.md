@@ -1,5 +1,7 @@
 # VetMap UI motion and readability acceptance
 
+> **Superseded (2026-12-24):** the visual and motion contract below is retired. See `VISUAL_SYSTEM.md`. The release evidence, privacy-clearing rules and device gates remain valid history.
+
 ## Objective
 
 為任何可以添加的元素創建退出/進入動畫。流暢。尋找其他機會。改進 UI，保持極簡主義，讓它看起來吸引人且易於立即視覺解析。

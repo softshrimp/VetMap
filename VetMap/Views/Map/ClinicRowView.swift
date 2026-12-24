@@ -61,9 +61,10 @@ struct ClinicRowView: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .appCard(
-            fill: Color(.systemBackground),
-            stroke: isSelected ? AppTheme.primary.opacity(0.45) : AppTheme.hairline
+            fill: AppTheme.card,
+            stroke: isSelected ? AppTheme.primaryInk.opacity(0.75) : .clear
         )
+        .appMotion(value: isSelected)
         .contentShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityLabel)
@@ -129,7 +130,7 @@ struct ClinicRowView: View {
                 .frame(height: 42)
         }
         .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+        .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
         .tint(AppTheme.primary)
     }
 }

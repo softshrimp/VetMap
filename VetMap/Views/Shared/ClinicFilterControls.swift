@@ -32,9 +32,9 @@ struct ClinicSearchField: View {
         .appMotion(value: text.isEmpty)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(Color(.systemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+        .background(AppTheme.card, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
                 .stroke(AppTheme.hairline, lineWidth: 1)
         )
     }
@@ -52,7 +52,7 @@ struct ClinicFilterControls: View {
 
                     if filter.isActive {
                         clearButton
-                            .appReveal()
+                            .appReveal(.chip)
                     }
                 }
                 .padding(.vertical, 1)
@@ -119,9 +119,9 @@ struct ClinicFilterControls: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: 44, height: 44)
-                .background(Color(.systemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+                .background(AppTheme.card, in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous))
                 .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+                    RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
                         .stroke(AppTheme.hairline, lineWidth: 1)
                 )
         }
@@ -137,7 +137,14 @@ struct ClinicAvailabilityBadge: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { context in
             if let label = clinic.availabilityLabel(at: context.date) {
-                Label(label, systemImage: systemImage(at: context.date))
+                HStack(spacing: 5) {
+                    if clinic.isOpen(at: context.date) {
+                        LiveDot()
+                    } else {
+                        Image(systemName: systemImage(at: context.date))
+                    }
+                    Text(label)
+                }
                     .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
                     .foregroundStyle(foregroundStyle(at: context.date))
                     .padding(.horizontal, compact ? 7 : 9)
@@ -154,10 +161,8 @@ struct ClinicAvailabilityBadge: View {
 
     private func systemImage(at date: Date) -> String {
         switch clinic.operatingStatus(at: date) {
-        case .open24Hours:
-            return "clock.badge.checkmark"
-        case .open:
-            return "door.left.hand.open"
+        case .open24Hours, .open:
+            return "clock.fill"
         case .closed where clinic.hasCurrentNightService(at: date):
             return "moon.stars.fill"
         case .closed, .unavailable:
@@ -168,11 +173,11 @@ struct ClinicAvailabilityBadge: View {
     private func foregroundStyle(at date: Date) -> Color {
         switch clinic.operatingStatus(at: date) {
         case .open24Hours, .open:
-            return AppTheme.primary
+            return AppTheme.openInk
         case .closed where clinic.hasCurrentNightService(at: date):
-            return AppTheme.accent
+            return AppTheme.accentInk
         case .closed, .unavailable:
-            return .gray
+            return Color(.secondaryLabel)
         }
     }
 }
@@ -203,12 +208,12 @@ private struct ClinicFilterChip: View {
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
         .background(
-            isActive ? AppTheme.primary : Color(.systemBackground).opacity(0.94),
-            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+            isActive ? AppTheme.primary : AppTheme.card,
+            in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                .stroke(isActive ? AppTheme.primary.opacity(0.35) : AppTheme.hairline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
+                .stroke(isActive ? .clear : AppTheme.hairline, lineWidth: 1)
         )
     }
 }

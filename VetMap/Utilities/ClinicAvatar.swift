@@ -1,69 +1,54 @@
 import SwiftUI
 
-// MARK: - 診所頭像 — 以診所名首字取代通用 icon
-
+/// 有耳仔的首字頭像。診所同用戶共用。
 struct ClinicAvatar: View {
     let name: String
     var size: CGFloat = 46
     var font: Font = .headline
 
-    /// 柔和診所配色：依名稱 hash 揀色，確保同一診所每次相同色
-    private var tintColor: Color {
-        let colors: [Color] = [
-            Color(red: 0.91, green: 0.66, blue: 0.22), // warm amber
-            Color(red: 0.24, green: 0.48, blue: 0.36), // sage green
-            Color(red: 0.35, green: 0.55, blue: 0.75), // sky blue
-            Color(red: 0.75, green: 0.40, blue: 0.40), // terracotta
-            Color(red: 0.55, green: 0.45, blue: 0.65), // lavender
-            Color(red: 0.30, green: 0.60, blue: 0.55), // teal
-            Color(red: 0.85, green: 0.50, blue: 0.35), // rust
-            Color(red: 0.40, green: 0.45, blue: 0.60), // slate blue
-        ]
-        let hash = abs(name.hashValue)
-        return colors[hash % colors.count]
-    }
+    private nonisolated static let palette: [Color] = [
+        Color(red: 0.62, green: 0.36, blue: 0.06), // amber
+        Color(red: 0.24, green: 0.44, blue: 0.36), // sage
+        Color(red: 0.24, green: 0.42, blue: 0.60), // sky
+        Color(red: 0.64, green: 0.30, blue: 0.28), // terracotta
+        Color(red: 0.45, green: 0.35, blue: 0.56), // lavender
+        Color(red: 0.32, green: 0.38, blue: 0.54), // slate
+    ]
 
-    /// 診所名首字（取第一個非空白字元）
-    private var initial: String {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let first = trimmed.first else { return "?" }
-        return String(first)
-    }
-
-    var body: some View {
-        ZStack {
-            Circle()
-                .fill(tintColor.opacity(0.13))
-
-            Circle()
-                .stroke(tintColor.opacity(0.30), lineWidth: 1.5)
-
-            Text(initial)
-                .font(font.weight(.bold))
-                .foregroundStyle(tintColor)
+    /// `String.hashValue` 每次啟動都會換 seed；用固定 FNV-1a 確保同一間診所永遠同色。
+    nonisolated static func paletteIndex(for name: String) -> Int {
+        let hash = name.utf8.reduce(UInt64(14_695_981_039_346_656_037)) {
+            ($0 ^ UInt64($1)) &* 1_099_511_628_211
         }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
+        return Int(hash % UInt64(palette.count))
     }
-}
 
-// MARK: - 小型 avatar（列表用）
-
-struct ClinicAvatarSmall: View {
-    let name: String
+    private var initial: String {
+        name.trimmingCharacters(in: .whitespacesAndNewlines).first.map(String.init) ?? "?"
+    }
 
     var body: some View {
-        ClinicAvatar(name: name, size: 42, font: .headline)
+        PetHeadShape()
+            .fill(Self.palette[Self.paletteIndex(for: name)])
+            .overlay {
+                Text(verbatim: initial)
+                    .font(font.weight(.bold))
+                    .foregroundStyle(.white)
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .padding(.horizontal, size * 0.16)
+                    .offset(y: size * 0.05)
+            }
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }
 
 #Preview {
     HStack(spacing: 16) {
         ClinicAvatar(name: "VetMap 測試診所 A")
-        ClinicAvatar(name: "VetMap 測試診所 B")
-        ClinicAvatar(name: "VetMap Preview Clinic")
-        ClinicAvatar(name: "VetMap 測試診所 C")
-        ClinicAvatar(name: "VetMap Preview Centre")
+        ClinicAvatar(name: "Preview Clinic")
+        ClinicAvatar(name: "測試診所")
     }
     .padding()
 }

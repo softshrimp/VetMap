@@ -11,6 +11,7 @@ struct ClinicMapView: View {
     @State private var clinicForDetail: VetClinic?
     @State private var shouldFocusOnUserLocation = false
     @State private var isShowingLocationSettingsAlert = false
+    @State private var urgentPulseDrawn = false
 
     var body: some View {
         ZStack {
@@ -19,13 +20,11 @@ struct ClinicMapView: View {
 
                 ForEach(viewModel.mappableClinics) { clinic in
                     if let coordinate = clinic.mapCoordinate {
-                        Annotation(coordinate: coordinate) {
-                            Image(systemName: "cross.case.fill")
-                                .foregroundStyle(
-                                    clinic.isOpen(at: viewModel.availabilityNow)
-                                        ? Color.green
-                                        : AppTheme.primary
-                                )
+                        Annotation(coordinate: coordinate, anchor: .bottom) {
+                            ClinicPin(
+                                isOpen: clinic.isOpen(at: viewModel.availabilityNow),
+                                isSelected: viewModel.selectedClinicID == clinic.id
+                            )
                         } label: {
                             Text(
                                 [clinic.name, clinic.availabilityLabel(at: viewModel.availabilityNow)]
@@ -107,6 +106,9 @@ struct ClinicMapView: View {
                     Text(resultCountText)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .appMotion(value: resultCountText)
                 }
 
                 Spacer()
@@ -114,12 +116,17 @@ struct ClinicMapView: View {
                 Button {
                     focusOnUserLocation()
                 } label: {
+                    // 搵緊位置時箭嘴逐層亮起，定位完成即停。
                     Image(systemName: "location.fill")
                         .font(.headline)
+                        .symbolEffect(
+                            .pulse,
+                            isActive: shouldFocusOnUserLocation && !reduceMotion
+                        )
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
                 .tint(AppTheme.primary)
                 .accessibilityLabel("定位到目前位置")
                 .accessibilityHint(locationButtonAccessibilityHint)
@@ -140,7 +147,7 @@ struct ClinicMapView: View {
                     .font(.caption.weight(.semibold))
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.roundedRectangle(radius: AppTheme.compactRadius))
-                    .tint(AppTheme.primary)
+                    .tint(AppTheme.primaryInk)
                     .accessibilityHint("前往系統設定更改 VetMap 定位權限")
                 }
                 .appReveal()
@@ -200,21 +207,26 @@ struct ClinicMapView: View {
                 focusOnUserLocation()
             }
         } label: {
-            Label(
-                viewModel.isUrgentMode ? "結束急需模式" : "急需睇獸醫",
-                systemImage: viewModel.isUrgentMode ? "xmark.circle.fill" : "cross.case.fill"
-            )
+            HStack(spacing: 10) {
+                if viewModel.isUrgentMode {
+                    UrgentPulse(isActive: urgentPulseDrawn)
+                        .onAppear { urgentPulseDrawn = true }
+                        .onDisappear { urgentPulseDrawn = false }
+                } else {
+                    Image(systemName: "cross.case.fill")
+                }
+                Text(viewModel.isUrgentMode ? "結束急需模式" : "急需睇獸醫")
+            }
             .font(.subheadline.weight(.bold))
             .frame(maxWidth: .infinity, minHeight: 46)
-            .foregroundStyle(viewModel.isUrgentMode ? Color.white : AppTheme.primary)
+            .foregroundStyle(viewModel.isUrgentMode ? Color.white : AppTheme.primaryInk)
             .background(
-                viewModel.isUrgentMode ? AppTheme.warning : AppTheme.primary.opacity(0.10),
-                in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+                viewModel.isUrgentMode ? AppTheme.warning : AppTheme.primaryInk.opacity(0.12),
+                in: RoundedRectangle(cornerRadius: AppTheme.controlRadius, style: .continuous)
             )
         }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-        .tint(viewModel.isUrgentMode ? AppTheme.warning : AppTheme.primary)
+        .buttonStyle(PressableCardStyle())
+        .sensoryFeedback(.impact, trigger: viewModel.isUrgentMode)
         .accessibilityLabel(viewModel.isUrgentMode ? "急需模式已啟用，按兩下結束" : "急需睇獸醫")
         .accessibilityValue(viewModel.isUrgentMode ? "已啟用" : "未啟用")
         .accessibilityHint(viewModel.isUrgentMode ? "結束急需模式並回復一般診所目錄" : "只顯示有現行官方營業資料並確認此刻營業中的診所")
@@ -225,7 +237,7 @@ struct ClinicMapView: View {
     @ViewBuilder
     private var clinicCarousel: some View {
         if viewModel.isLoading && viewModel.clinics.isEmpty {
-            ProgressView("正在載入診所資料")
+            PawTrailLoader("正在載入診所資料")
                 .frame(maxWidth: .infinity)
                 .padding(20)
                 .liquidGlass(cornerRadius: AppTheme.cardRadius)
@@ -317,12 +329,12 @@ struct ClinicMapView: View {
 
     private var mapEmptyState: some View {
         HStack(spacing: 12) {
-            Image(systemName: "magnifyingglass")
-                .font(.headline)
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 44, height: 44)
-                .background(AppTheme.primary.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
-                .accessibilityHidden(true)
+            PetFace(
+                mood: viewModel.networkError != nil
+                    ? .alert
+                    : viewModel.clinics.isEmpty ? .sleeping : .searching,
+                size: 48
+            )
 
             VStack(alignment: .leading, spacing: 4) {
                 Group {
@@ -364,8 +376,8 @@ struct ClinicMapView: View {
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-                .tint(AppTheme.primary)
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
+                .tint(AppTheme.primaryInk)
             } else if viewModel.isUrgentMode {
                 Button {
                     viewModel.deactivateUrgentMode()
@@ -374,8 +386,8 @@ struct ClinicMapView: View {
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-                .tint(AppTheme.primary)
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
+                .tint(AppTheme.primaryInk)
             } else if viewModel.filter.isActive {
                 Button {
                     viewModel.clearFilters()
@@ -384,8 +396,8 @@ struct ClinicMapView: View {
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.bordered)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-                .tint(AppTheme.primary)
+                .buttonBorderShape(.roundedRectangle(radius: AppTheme.controlRadius))
+                .tint(AppTheme.primaryInk)
             }
         }
         .padding(14)

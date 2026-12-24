@@ -54,7 +54,7 @@ struct ClinicListView: View {
     private var iphoneLayout: some View {
         NavigationStack {
             clinicListContent
-                .navigationTitle("獸醫診所 (\(viewModel.filteredClinics.count))")
+                .navigationTitle("獸醫診所")
                 .navigationBarTitleDisplayMode(.large)
                 .searchable(text: $viewModel.filter.query, prompt: "搜尋診所、地區、服務")
                 .onSubmit(of: .search) { Analytics.searchPerformed(viewModel.filter.query) }
@@ -66,6 +66,7 @@ struct ClinicListView: View {
                             }
                         } label: {
                             Image(systemName: viewMode.next.icon)
+                                .contentTransition(.symbolEffect(.replace))
                         }
                         .accessibilityLabel("切換為\(viewMode.next.label)模式")
                     }
@@ -75,21 +76,6 @@ struct ClinicListView: View {
                         }
                         .accessibilityLabel("新增診所")
                     }
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    Button { requestAddClinic() } label: {
-                        Image(systemName: "plus")
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 56, height: 56)
-                            .background(AppTheme.primary, in: Circle())
-                            .clipShape(Circle())
-                            .liquidGlassCapsule(tint: AppTheme.primary)
-                            .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
-                    }
-                    .padding(.trailing, 20)
-                    .padding(.bottom, 20)
-                    .accessibilityLabel("新增診所")
                 }
                 .sheet(item: $clinicForDetail) { clinic in
                     ClinicDetailView(clinic: clinic)
@@ -120,7 +106,7 @@ struct ClinicListView: View {
     private var ipadLayout: some View {
         NavigationSplitView {
             clinicListContent
-                .navigationTitle("獸醫診所 (\(viewModel.filteredClinics.count))")
+                .navigationTitle("獸醫診所")
                 .navigationBarTitleDisplayMode(.large)
                 .searchable(text: $viewModel.filter.query, prompt: "搜尋診所、地區、服務")
                 .onSubmit(of: .search) { Analytics.searchPerformed(viewModel.filter.query) }
@@ -132,6 +118,7 @@ struct ClinicListView: View {
                             }
                         } label: {
                             Image(systemName: viewMode.next.icon)
+                                .contentTransition(.symbolEffect(.replace))
                         }
                         .accessibilityLabel("切換為\(viewMode.next.label)模式")
                     }
@@ -166,11 +153,7 @@ struct ClinicListView: View {
             if let clinic = clinicForDetail {
                 NavigationStack { ClinicDetailView(clinic: clinic) }
             } else {
-                ContentUnavailableView(
-                    "選擇診所",
-                    systemImage: "cross.case",
-                    description: Text("從列表中選擇一間診所以查看詳情")
-                )
+                PetStateView(.sleeping, "選擇診所") { Text("從列表中選擇一間診所以查看詳情") }
             }
         }
     }
@@ -180,7 +163,6 @@ struct ClinicListView: View {
     private var clinicListContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                header
                 filterBar
                 storageErrorBanner
                 resultsSummary
@@ -197,14 +179,15 @@ struct ClinicListView: View {
 
             Text("診所目錄由 VetMap 建立或經授權使用，並由 VetMap 整理及審核。")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.top, 8)
         }
         .refreshable { await viewModel.retryLoad() }
-        .organicBackground()
+        .background(AppTheme.screenBackground)
         .onAppear {
             Task {
                 await viewModel.loadClinics()
@@ -217,32 +200,8 @@ struct ClinicListView: View {
 
     // MARK: - Subviews
 
-    private var header: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "cross.case.fill")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: 46, height: 46)
-                .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("香港獸醫診所目錄")
-                    .font(.headline.weight(.semibold))
-                Text("搜尋診所；有現行官方營業資料時會標示，社群投稿經審核後公開。")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .appCard()
-    }
-
     private var filterBar: some View {
         ClinicFilterControls(filter: $viewModel.filter)
-            .padding(10)
-            .appCard()
             .accessibilityLabel("診所篩選")
     }
 
@@ -251,6 +210,9 @@ struct ClinicListView: View {
             Text(resultCountText)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .appMotion(value: resultCountText)
             Spacer()
             Text(viewModel.filter.activeDescription)
                 .font(.footnote)
@@ -269,13 +231,7 @@ struct ClinicListView: View {
     @ViewBuilder
     private var storageErrorBanner: some View {
         if let err = viewModel.storageError {
-            Label(err, systemImage: "externaldrive.badge.exclamationmark")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.warning)
-                .padding(12)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
-                .appReveal()
+            StatusBanner(message: err, systemImage: "externaldrive.badge.exclamationmark")
         }
     }
 
@@ -284,11 +240,7 @@ struct ClinicListView: View {
     @ViewBuilder
     private var clinicRows: some View {
         if viewModel.clinics.isEmpty && viewModel.isLoading {
-            ProgressView("正在載入診所資料")
-                .frame(maxWidth: .infinity)
-                .padding(32)
-                .appCard()
-                .padding(.top, 20)
+            ClinicListSkeleton()
         } else if viewModel.clinics.isEmpty {
             if let networkError = viewModel.networkError {
                 dataLoadErrorView(networkError)
@@ -330,7 +282,7 @@ struct ClinicListView: View {
     @ViewBuilder
     private func clinicButton<Label: View>(_ clinic: VetClinic, @ViewBuilder label: () -> Label) -> some View {
         Button { clinicForDetail = clinic } label: { label() }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableCardStyle())
             .appReveal()
             .overlay(alignment: .topLeading) {
                 if viewModel.isPinned(clinic.id) {
@@ -352,7 +304,6 @@ struct ClinicListView: View {
 
     private var noApprovedClinicsView: some View {
         EmptyStateView(
-            icon: "cross.case.fill",
             title: "暫未有已審核診所",
             subtitle: "你可以提交診所資料，經管理員審核後會公開。",
             action: ("新增診所", requestAddClinic)
@@ -400,7 +351,6 @@ struct ClinicListView: View {
 
     private func dataLoadErrorView(_ message: String) -> some View {
         ErrorRetryView(
-            icon: "wifi.slash",
             title: "無法載入診所資料",
             message: LocalizedStringKey(message),
             retryLabel: "重試",
@@ -411,7 +361,7 @@ struct ClinicListView: View {
 
     private var emptyState: some View {
         EmptyStateView(
-            icon: "magnifyingglass",
+            mood: .searching,
             title: "找不到相關診所",
             subtitle: "試試放寬篩選，或改用地區、服務項目搜尋。",
             action: viewModel.filter.isActive

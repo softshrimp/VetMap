@@ -50,12 +50,12 @@ extension View {
             }
         } else {
             self
-                .background(tint ?? Color(.systemBackground), in: Capsule())
+                .background(tint ?? AppTheme.card, in: Capsule())
                 .overlay(Capsule().stroke(.white.opacity(0.3), lineWidth: 1))
         }
         #else
         self
-            .background(tint ?? Color(.systemBackground), in: Capsule())
+            .background(tint ?? AppTheme.card, in: Capsule())
             .overlay(Capsule().stroke(.white.opacity(0.3), lineWidth: 1))
         #endif
     }

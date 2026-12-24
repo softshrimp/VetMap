@@ -44,11 +44,10 @@ struct ClinicListRowView: View {
         }
         .padding(14)
         .appCard()
-        .pressScale()
     }
 
     private var statusIcon: some View {
-        ClinicAvatarSmall(name: clinic.name)
+        ClinicAvatar(name: clinic.name, size: 42)
     }
 }
 

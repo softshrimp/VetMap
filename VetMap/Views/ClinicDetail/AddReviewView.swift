@@ -19,7 +19,7 @@ struct AddReviewView: View {
     @State private var submissionContinuation =
         AuthenticatedActionContinuation<ReviewDraft>()
 
-    @State private var showConfetti = false
+    @State private var didSubmit = false
 
     private let treatmentTypes = [
         "疫苗接種", "一般診療", "外科手術", "牙科",
@@ -44,7 +44,6 @@ struct AddReviewView: View {
             .background(AppTheme.screenBackground)
             .navigationTitle("新增評價")
             .navigationBarTitleDisplayMode(.inline)
-        .confetti(isShowing: $showConfetti)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
@@ -74,6 +73,17 @@ struct AddReviewView: View {
                 }
             }
         }
+        .overlay {
+            if didSubmit {
+                SuccessSeal(
+                    title: "已送出",
+                    message: "評價已提交，待管理員審核後顯示。",
+                    onDone: { dismiss() }
+                )
+                .appReveal()
+            }
+        }
+        .appMotion(.arrive, value: didSubmit)
         .fullScreenCover(isPresented: $showLogin, onDismiss: loginDidDismiss) {
             LoginView(authViewModel: auth)
         }
@@ -90,23 +100,13 @@ struct AddReviewView: View {
     private var ratingSection: some View {
         Section {
             VStack(alignment: .center, spacing: 10) {
-                HStack(spacing: 12) {
-                    ForEach(1...5, id: \.self) { value in
-                        Button {
-                            rating = value
-                        } label: {
-                            Image(systemName: value <= rating ? "star.fill" : "star")
-                                .font(.title2)
-                                .foregroundStyle(value <= rating ? AppTheme.warning : .gray.opacity(0.35))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("\(value) 星")
-                    }
-                }
+                RatingInput(rating: $rating)
 
                 Text(ratingDescription)
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
+                    .contentTransition(.opacity)
+                    .appMotion(.respond, value: rating)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
@@ -151,7 +151,7 @@ struct AddReviewView: View {
             if hasInvalidCost {
                 Label("請輸入有效金額，或留空。", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(AppTheme.warning)
+                    .foregroundStyle(AppTheme.warningInk)
                     .appReveal()
             }
         } header: {
@@ -260,7 +260,9 @@ struct AddReviewView: View {
         switch result {
         case .submitted:
             submissionContinuation.cancel()
-            dismiss()
+            focusedField = nil
+            Haptics.success()
+            didSubmit = true
         case .authenticationRequired:
             submissionContinuation.deferUntilAuthenticated(draft)
             validationMessage = String(

@@ -36,13 +36,7 @@ struct QuoteListView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if let error = viewModel.storageError {
-                    Label(error, systemImage: "externaldrive.badge.exclamationmark")
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(AppTheme.warning)
-                        .padding(12)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
-                        .appReveal()
+                    StatusBanner(message: error, systemImage: "externaldrive.badge.exclamationmark")
                 }
 
                 if viewModel.visibleQuotes.isEmpty {
@@ -108,19 +102,9 @@ struct QuoteListView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "dollarsign.circle")
-                .font(.largeTitle)
-                .foregroundStyle(AppTheme.primary)
-                .accessibilityHidden(true)
-
-            Text("尚無報價記錄，成為第一個分享的吧！")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        PetStateView(.sleeping, "暫無報價記錄") {
+            Text("成為第一個分享的吧！")
         }
-        .padding(40)
-        .frame(maxWidth: .infinity)
-        .appCard()
     }
 
     private var publicRowTransition: AnyTransition {
@@ -135,8 +119,11 @@ struct QuoteListView: View {
     private func quoteCard(_ quote: Quote) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 10) {
-                Text("💉")
-                    .font(.title3)
+                Image(systemName: "stethoscope")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(AppTheme.primaryInk)
+                    .frame(width: 38, height: 38)
+                    .background(AppTheme.surface, in: Circle())
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {

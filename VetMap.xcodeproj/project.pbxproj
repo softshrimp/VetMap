@@ -49,7 +49,6 @@
 		74A1B1C2D3E4F5A6B7C8D9E0 /* MapViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A1B1C2D3E4F5A6B7C8D9E0 /* MapViewModel.swift */; };
 		76A1B1C2D3E4F5A6B7C8D9E0 /* ClinicMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A1B1C2D3E4F5A6B7C8D9E0 /* ClinicMapView.swift */; };
 		78A1B1C2D3E4F5A6B7C8D9E0 /* ClinicRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A1B1C2D3E4F5A6B7C8D9E0 /* ClinicRowView.swift */; };
-		7AA1B1C2D3E4F5A6B7C8D9E0 /* ComingSoonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BA1B1C2D3E4F5A6B7C8D9E0 /* ComingSoonView.swift */; };
 		7CA1B1C2D3E4F5A6B7C8D9E0 /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DA1B1C2D3E4F5A6B7C8D9E0 /* HomeTab.swift */; };
 		7EA1B1C2D3E4F5A6B7C8D9E0 /* ClinicsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FA1B1C2D3E4F5A6B7C8D9E0 /* ClinicsTab.swift */; };
 		80A1B1C2D3E4F5A6B7C8D9E0 /* ProductsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81A1B1C2D3E4F5A6B7C8D9E0 /* ProductsTab.swift */; };
@@ -91,7 +90,7 @@
 		D6754446904665F8D575A07D /* InsuranceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09C846DD91B86E206479EC1E /* InsuranceDetailView.swift */; };
 		E20D4A6EB05F3AB0E028D97E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4F6407283E8485DC459A810 /* LoginView.swift */; };
 		E64F4C3D9C6229DF3F6A46C1 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 387A4EEC83D190FCAA87F293 /* LoadingView.swift */; };
-		E94CA13CC0A34BFEBDC7AD17 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C49DD1F75004E7282472B68 /* ConfettiView.swift */; };
+		E94CA13CC0A34BFEBDC7AD17 /* SignatureElements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C49DD1F75004E7282472B68 /* SignatureElements.swift */; };
 		EBA74286A9481D0ED196BE51 /* InsuranceViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296B440BA22458B5682B1E66 /* InsuranceViewModel.swift */; };
 		EF4F47B3A3453F6D5500C65C /* AddQuoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35B4FB2A153492F527E15CE /* AddQuoteView.swift */; };
 		F2C644D99AE97084E94BE63A /* ReviewListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C62841BFAAB6D01481A4B479 /* ReviewListView.swift */; };
@@ -105,7 +104,7 @@
 		'WGT009E5A6B7C8D9E0F1A2B3C4' = {isa = PBXBuildFile; fileRef = 6E44DE5024594496B1268FB7 /* Localizable.xcstrings */; };
 		95C3E8FA567F420A84AB7DF2 /* Fonts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07D14029358344E08500C36F /* Fonts.swift */; };
 		1E54A4853EFD4796B31D1B11 /* ClinicAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6015AB6F314D4136B3551537 /* ClinicAvatar.swift */; };
-		A652A0C6596F44A2A6704ED0 /* OrganicTexture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20890FFF848345828DC4DD8A /* OrganicTexture.swift */; };
+		A652A0C6596F44A2A6704ED0 /* VisualSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20890FFF848345828DC4DD8A /* VisualSystem.swift */; };
 		773984603C98419AA192DDC2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D5481FD47C3A4ED49B05ED87 /* PrivacyInfo.xcprivacy */; };
 		F96F9CD1F1A049BC966DE388 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 06A1B1C2D3E4F5A6B7C8D9E0 /* Assets.xcassets */; };
 		B7E2A91F4C0D48E1A3F56789 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 08A1B1C2D3E4F5A6B7C8D9E0 /* GoogleService-Info.plist */; };
@@ -213,7 +212,6 @@
 		75A1B1C2D3E4F5A6B7C8D9E0 /* MapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewModel.swift; sourceTree = "<group>"; };
 		77A1B1C2D3E4F5A6B7C8D9E0 /* ClinicMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClinicMapView.swift; sourceTree = "<group>"; };
 		79A1B1C2D3E4F5A6B7C8D9E0 /* ClinicRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClinicRowView.swift; sourceTree = "<group>"; };
-		7BA1B1C2D3E4F5A6B7C8D9E0 /* ComingSoonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComingSoonView.swift; sourceTree = "<group>"; };
 		7DA1B1C2D3E4F5A6B7C8D9E0 /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
 		7DE84471B3DE037336B1B5AF /* FirebaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FirebaseService.swift; path = VetMap/Services/FirebaseService.swift; sourceTree = SOURCE_ROOT; };
 		7FA1B1C2D3E4F5A6B7C8D9E0 /* ClinicsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClinicsTab.swift; sourceTree = "<group>"; };
@@ -232,7 +230,7 @@
 		958B486D91CF653805C3B89F /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LoadingView.swift; path = VetMap/Utilities/LoadingView.swift; sourceTree = SOURCE_ROOT; };
 		95A1B1C2D3E4F5A6B7C8D9E0 /* AddClinicViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddClinicViewModel.swift; sourceTree = "<group>"; };
 		97A1B1C2D3E4F5A6B7C8D9E0 /* AddClinicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddClinicView.swift; sourceTree = "<group>"; };
-		9C49DD1F75004E7282472B68 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ConfettiView.swift; path = VetMap/Utilities/ConfettiView.swift; sourceTree = SOURCE_ROOT; };
+		9C49DD1F75004E7282472B68 /* SignatureElements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SignatureElements.swift; path = VetMap/Utilities/SignatureElements.swift; sourceTree = SOURCE_ROOT; };
 		9DE44135A16CBE80325CA56B /* ClinicRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClinicRepository.swift; path = VetMap/Services/ClinicRepository.swift; sourceTree = SOURCE_ROOT; };
 		A1A1B1C2D3E4F5A6B7C8D9E0 /* GeocodingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeocodingService.swift; sourceTree = "<group>"; };
 		A3F743DAA74116CE8BC60A40 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AuthViewModel.swift; path = VetMap/ViewModels/AuthViewModel.swift; sourceTree = SOURCE_ROOT; };
@@ -275,7 +273,7 @@
 		'WGT021E5A6B7C8D9E0F1A2B3C4' = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VetMapWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		07D14029358344E08500C36F /* Fonts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Fonts.swift; path = VetMap/Utilities/Fonts.swift; sourceTree = SOURCE_ROOT; };
 		6015AB6F314D4136B3551537 /* ClinicAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ClinicAvatar.swift; path = VetMap/Utilities/ClinicAvatar.swift; sourceTree = SOURCE_ROOT; };
-		20890FFF848345828DC4DD8A /* OrganicTexture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OrganicTexture.swift; path = VetMap/Utilities/OrganicTexture.swift; sourceTree = SOURCE_ROOT; };
+		20890FFF848345828DC4DD8A /* VisualSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VisualSystem.swift; path = VetMap/Utilities/VisualSystem.swift; sourceTree = SOURCE_ROOT; };
 		D5481FD47C3A4ED49B05ED87 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A64C5E4FF15E491697CD8B35 /* GlassEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = GlassEffects.swift; path = VetMap/Utilities/GlassEffects.swift; sourceTree = SOURCE_ROOT; };
 		6E44DE5024594496B1268FB7 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -526,7 +524,6 @@
 		88A1B1C2D3E4F5A6B7C8D9E0 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				7BA1B1C2D3E4F5A6B7C8D9E0 /* ComingSoonView.swift */,
 				B3A1B1C2D3E4F5A6B7C8D9E0 /* ClinicFilterControls.swift */,
 				80309AA09F6348BA80C2D37D /* OnboardingView.swift */,
 			);
@@ -585,7 +582,7 @@
 				5FED1A632B7249B0A7DC20B7 /* RatingPrompt.swift */,
 				07D14029358344E08500C36F /* Fonts.swift */,
 				6015AB6F314D4136B3551537 /* ClinicAvatar.swift */,
-				20890FFF848345828DC4DD8A /* OrganicTexture.swift */,
+				20890FFF848345828DC4DD8A /* VisualSystem.swift */,
 				A64C5E4FF15E491697CD8B35 /* GlassEffects.swift */,
 			);
 			name = Utilities;
@@ -800,7 +797,7 @@
 				CHAT0004D3E4F5A6B7C8D9E0 /* ChatStore.swift in Sources */,
 				CHAT0006D3E4F5A6B7C8D9E0 /* ChatListView.swift in Sources */,
 				CHAT0008D3E4F5A6B7C8D9E0 /* ChatThreadView.swift in Sources */,
-				E94CA13CC0A34BFEBDC7AD17 /* ConfettiView.swift in Sources */,
+				E94CA13CC0A34BFEBDC7AD17 /* SignatureElements.swift in Sources */,
 				C913330B60864C46A8A2B21E /* FavoriteButton.swift in Sources */,
 				01A1B1C2D3E4F5A6B7C8D9E0 /* VetMapApp.swift in Sources */,
 				03A1B1C2D3E4F5A6B7C8D9E0 /* ContentView.swift in Sources */,
@@ -822,7 +819,6 @@
 				74A1B1C2D3E4F5A6B7C8D9E0 /* MapViewModel.swift in Sources */,
 				76A1B1C2D3E4F5A6B7C8D9E0 /* ClinicMapView.swift in Sources */,
 				78A1B1C2D3E4F5A6B7C8D9E0 /* ClinicRowView.swift in Sources */,
-				7AA1B1C2D3E4F5A6B7C8D9E0 /* ComingSoonView.swift in Sources */,
 				B2A1B1C2D3E4F5A6B7C8D9E0 /* ClinicFilterControls.swift in Sources */,
 				7CA1B1C2D3E4F5A6B7C8D9E0 /* HomeTab.swift in Sources */,
 				7EA1B1C2D3E4F5A6B7C8D9E0 /* ClinicsTab.swift in Sources */,
@@ -873,7 +869,7 @@
 				06EE4CA45B454052BAD84CCA /* RatingPrompt.swift in Sources */,
 				95C3E8FA567F420A84AB7DF2 /* Fonts.swift in Sources */,
 				1E54A4853EFD4796B31D1B11 /* ClinicAvatar.swift in Sources */,
-				A652A0C6596F44A2A6704ED0 /* OrganicTexture.swift in Sources */,
+				A652A0C6596F44A2A6704ED0 /* VisualSystem.swift in Sources */,
 				C7CA5B01A2ED43399FDBEA19 /* GlassEffects.swift in Sources */,
 				3CC3E5EDB00D45598CA26C58 /* OnboardingView.swift in Sources */,
 			);

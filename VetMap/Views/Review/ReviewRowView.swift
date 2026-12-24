@@ -14,6 +14,9 @@ struct ReviewRowView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
+                ClinicAvatar(name: review.userName, size: 34, font: .subheadline)
+                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 5 }
+
                 VStack(alignment: .leading, spacing: 3) {
                     Text(review.title)
                         .font(.subheadline.weight(.semibold))
@@ -65,13 +68,17 @@ struct ReviewRowView: View {
                     Button {
                         onMarkHelpful()
                     } label: {
-                        Label("有用 (\(review.helpfulCount))", systemImage: "hand.thumbsup")
+                        Label("有用 (\(review.helpfulCount))", systemImage: "hand.thumbsup.fill")
                             .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                            .symbolEffect(.bounce.up, value: reduceMotion ? 0 : review.helpfulCount)
+                            .appMotion(value: review.helpfulCount)
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
                     .controlSize(.small)
-                    .tint(AppTheme.warning)
+                    .tint(AppTheme.accentInk)
                 } else {
                     Label("\(review.helpfulCount)", systemImage: "hand.thumbsup.fill")
                         .appChip(tint: AppTheme.warning)
@@ -84,10 +91,6 @@ struct ReviewRowView: View {
                     .foregroundStyle(.tertiary)
 
                 Spacer()
-
-                Text("評分 \(review.rating)/5")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
 
                 if onReport != nil || onBlockAuthor != nil || onMessageAuthor != nil {
                     Menu {
@@ -132,12 +135,7 @@ struct ReviewRowView: View {
             ForEach(1...5, id: \.self) { value in
                 Image(systemName: value <= review.rating ? "star.fill" : "star")
                     .font(.caption2)
-                    .foregroundStyle(AppTheme.warning)
-                    .scaleEffect(value <= review.rating ? 1.0 : 0.8)
-                    .animation(
-                        AppMotion.animation(reduceMotion: reduceMotion),
-                        value: review.rating
-                    )
+                    .foregroundStyle(AppTheme.warningInk)
             }
         }
         .accessibilityLabel("評分 \(review.rating) 分")

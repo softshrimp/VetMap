@@ -102,11 +102,12 @@ VetMap/
 - Currently local JSON persistence (Application Support/VetMap/*.json)
 - Firebase migration planned: repositories will become Facades over Firestore + local cache
 
-### Design System (`ContentView.swift` lines 34-85)
-- `AppTheme` enum: `primary=teal`, `accent=indigo`, `warning=orange`
-- `AppCardModifier`: card with rounded corners + hairline border
-- `AppChipModifier`: tag chips with tint/filled variants
-- View extensions: `.appCard()`, `.appChip()`
+### Design System
+- **Read `VISUAL_SYSTEM.md` before any UI change.** It holds the goals, the meaning of each motion, and the list of retired elements that must not return (enforced by `scripts/validate_visual_system.test.mjs`).
+- Tokens: `AppTheme` in `ContentView.swift`. `primary`/`accent`/`warning` are fills behind white text; use the `*Ink` versions for text and icons. Green (`open`/`openInk`) means "open now" only.
+- Motion: `AppMotion.Intent` and shared shapes in `Utilities/VisualSystem.swift`
+- Product-specific elements (pin, heart, hours, rating, onboarding): `Utilities/SignatureElements.swift`
+- View extensions: `.appCard()`, `.appChip()`, `.appReveal()`, `.appMotion()`, `.appField()`
 
 ### Naming Conventions
 - Chinese tab labels: 首頁, 診所, 好物, 我的

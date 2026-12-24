@@ -75,6 +75,7 @@ jobs:
       - name: Validate iOS first-run, discovery, chat, and refresh resilience
         run: |
           node --test scripts/validate_onboarding_localization.test.mjs
+          node --test scripts/validate_visual_system.test.mjs
           node --test scripts/validate_map_carousel_selection.test.mjs
           node --test scripts/validate_urgent_clinic_mode.test.mjs
           node --test scripts/validate_latest_clinic_load.test.mjs
