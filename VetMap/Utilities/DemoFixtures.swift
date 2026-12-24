@@ -93,7 +93,9 @@ enum DemoFixtures {
         return VetClinic(
             id: "demo-clinic-\(number)", name: name, address: address,
             coordinate: ClinicCoordinate(latitude: latitude, longitude: longitude),
-            catalogRegion: "HK", phone: "", website: nil, openingHours: [:],
+            catalogRegion: "HK", phone: "0000 0000", // DUMMY
+            website: URL(string: "https://example.com"), // DUMMY
+            openingHours: [:],
             availability: availability,
             services: ["一般診療", "疫苗接種", "牙科"], avgRating: 4.3, reviewCount: 4,
             priceLevel: 2, images: [], tags: ["示範"], createdAt: Date(), updatedAt: Date(),

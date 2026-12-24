@@ -87,8 +87,8 @@ struct ChatListView: View {
             Button("登入 / 註冊") {
                 showLogin = true
             }
-            .buttonStyle(.borderedProminent)
-            .tint(AppTheme.primary)
+            .buttonStyle(PrimaryActionStyle())
+            .padding(.horizontal, 12)
         }
     }
 

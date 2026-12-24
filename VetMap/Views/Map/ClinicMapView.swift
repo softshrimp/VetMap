@@ -12,6 +12,8 @@ struct ClinicMapView: View {
     @State private var shouldFocusOnUserLocation = false
     @State private var isShowingLocationSettingsAlert = false
     @State private var urgentPulseDrawn = false
+    /// 跟卡片實際高度走，字級放大時都唔會被裁。
+    @State private var carouselHeight: CGFloat = 208
 
     var body: some View {
         ZStack {
@@ -256,7 +258,7 @@ struct ClinicMapView: View {
 
                 ScrollViewReader { scrollProxy in
                     ScrollView(.horizontal, showsIndicators: false) {
-                        LazyHStack(spacing: 10) {
+                        LazyHStack(alignment: .top, spacing: 10) {
                             ForEach(viewModel.filteredClinics) { clinic in
                                 ClinicRowView(
                                     clinic: clinic,
@@ -275,6 +277,7 @@ struct ClinicMapView: View {
                                     }
                                 )
                                 .frame(width: cardWidth)
+                                .fixedSize(horizontal: false, vertical: true)
                                 .id(clinic.id)
                                 .onTapGesture {
                                     focusOnClinic(clinic)
@@ -287,6 +290,12 @@ struct ClinicMapView: View {
                         }
                         .padding(.horizontal, carouselInset)
                         .scrollTargetLayout()
+                        .padding(.vertical, 2)
+                        .onGeometryChange(for: CGFloat.self) { geometry in
+                            geometry.size.height
+                        } action: { height in
+                            if height > 0 { carouselHeight = height }
+                        }
                     }
                     .scrollTargetBehavior(.viewAligned)
                     .onAppear {
@@ -300,7 +309,8 @@ struct ClinicMapView: View {
                     }
                 }
             }
-            .frame(height: viewModel.isUrgentMode ? 208 : 164)
+            .frame(height: carouselHeight)
+            .appMotion(value: carouselHeight)
             .appReveal()
         }
     }

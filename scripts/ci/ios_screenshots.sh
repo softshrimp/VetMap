@@ -37,6 +37,13 @@ for mode in light dark; do
 done
 xcrun simctl ui "$device" appearance light
 shot "en-01-map" 10 "${en[@]}" -screenshotScreen 01-Map
+shot "en-02-clinics" 6 "${en[@]}" -screenshotScreen 02-Clinics
+shot "en-06-profile" 6 "${en[@]}" -screenshotScreen 05-Profile
 shot "en-03-detail" 8 "${en[@]}" -screenshotScreen 03-ClinicDetail
-shot "ax-02-clinics" 6 "${zh[@]}" -UITestAccessibilityText -screenshotScreen 02-Clinics
-shot "ax-03-detail" 8 "${zh[@]}" -UITestAccessibilityText -screenshotScreen 03-ClinicDetail
+# The system setting also reaches sheets, unlike the app's own test override.
+xcrun simctl ui "$device" content_size accessibility-extra-extra-extra-large
+shot "ax-01-map" 10 "${zh[@]}" -screenshotScreen 01-Map
+shot "ax-02-clinics" 6 "${zh[@]}" -screenshotScreen 02-Clinics
+shot "ax-03-detail" 8 "${zh[@]}" -screenshotScreen 03-ClinicDetail
+shot "ax-06-profile" 6 "${zh[@]}" -screenshotScreen 05-Profile
+xcrun simctl ui "$device" content_size large
