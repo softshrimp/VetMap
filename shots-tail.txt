@@ -1,0 +1,90 @@
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-01-map.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-02-clinics.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-03-detail.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-04-services.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-05-messages.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-06-profile.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-08-urgent.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/light-07-onboarding.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-01-map.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-02-clinics.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-03-detail.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-04-services.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-05-messages.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-06-profile.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-08-urgent.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/dark-07-onboarding.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-01-map.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-02-clinics.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-06-profile.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-03-detail.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-04-services.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-05-messages.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/en-07-onboarding.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/hans-02-clinics.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-01-map.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-08-urgent.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-02-clinics.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-03-detail.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-06-profile.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Wrote screenshot to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.UQt1YYNCpL/ax-05-messages.png

@@ -1,0 +1,150 @@
+  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 3.6.0
+  Kingfisher: https://github.com/onevcat/Kingfisher.git @ 8.9.0
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.0
+  Promises: https://github.com/google/promises.git @ 2.4.0
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 5.3.0
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 12.14.0
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.0
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0
+  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1
+  AppCheck: https://github.com/google/app-check.git @ 11.2.0
+  Firebase: https://github.com/firebase/firebase-ios-sdk.git @ 12.14.0
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.0
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+
+2026-12-24 13:56:14.535917+0000 VetMapScreenshotUITests-Runner[81944:210553] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 13:56:32.824.
+Test Suite 'VetMapScreenshotUITests.xctest' started at 2026-12-24 13:56:32.826.
+Test Suite 'VetMapScreenshotUITests' started at 2026-12-24 13:56:32.827.
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testOnboardingLargestTextAndReducedMotion]' started.
+    t =     0.00s Start Test at 2026-12-24 13:56:32.832
+    t =     0.80s Set Up
+    t =     0.82s Open com.vetmap.app
+    t =     0.82s     Launch com.vetmap.app
+    t =     0.83s         Terminate com.vetmap.app:78403
+2026-12-24 13:56:38.254 xcodebuild[79162:203796] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:56:38.255 xcodebuild[79162:203796] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    27.42s         Setting up automation session
+    t =    34.55s         Wait for com.vetmap.app to idle
+    t =    47.49s Waiting 15.0s for "onboarding-start" Button to exist
+    t =    48.52s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding-start" Button`
+    t =    48.52s         Checking existence of `"onboarding-start" Button`
+    t =    50.10s Find the "onboarding-page-2" Button
+    t =    53.68s Tap "onboarding-page-2" Button
+    t =    53.68s     Wait for com.vetmap.app to idle
+    t =    53.69s     Find the "onboarding-page-2" Button
+    t =    53.98s     Check for interrupting elements affecting "onboarding-page-2" Button
+    t =    54.40s     Synthesize event
+    t =    55.15s     Wait for com.vetmap.app to idle
+    t =    56.56s Find the "onboarding-start" Button
+    t =    57.03s Find the "onboarding-page-0" Button
+    t =    57.43s Tap "onboarding-page-0" Button
+    t =    57.43s     Wait for com.vetmap.app to idle
+    t =    57.45s     Find the "onboarding-page-0" Button
+    t =    57.81s     Check for interrupting elements affecting "onboarding-page-0" Button
+    t =    58.26s     Synthesize event
+    t =    58.61s     Wait for com.vetmap.app to idle
+    t =    59.58s Find the "onboarding-start" Button
+    t =    59.93s Find the "onboarding-page-1" Button
+    t =    60.26s Tap "onboarding-page-1" Button
+    t =    60.26s     Wait for com.vetmap.app to idle
+    t =    60.27s     Find the "onboarding-page-1" Button
+    t =    60.53s     Check for interrupting elements affecting "onboarding-page-1" Button
+    t =    61.07s     Synthesize event
+    t =    61.44s     Wait for com.vetmap.app to idle
+    t =    62.60s Find the "onboarding-start" Button
+    t =    63.08s Find the "onboarding-page-2" Button
+    t =    63.32s Tap "onboarding-page-2" Button
+    t =    63.32s     Wait for com.vetmap.app to idle
+    t =    63.33s     Find the "onboarding-page-2" Button
+    t =    63.63s     Check for interrupting elements affecting "onboarding-page-2" Button
+    t =    63.89s     Synthesize event
+    t =    64.26s     Wait for com.vetmap.app to idle
+    t =    65.20s Find the "onboarding-start" Button
+    t =    66.68s Added attachment named 'Motion-Onboarding-AX5-Reduced'
+    t =    66.73s Tap "onboarding-start" Button
+    t =    66.73s     Wait for com.vetmap.app to idle
+    t =    66.74s     Find the "onboarding-start" Button
+    t =    67.23s     Check for interrupting elements affecting "onboarding-start" Button
+    t =    67.67s     Synthesize event
+    t =    68.18s     Wait for com.vetmap.app to idle
+    t =    69.13s Waiting 5.0s for "onboarding-start" Button to not exist
+    t =    70.17s     Checking `Expect predicate `existsNoRetry == 0` for object "onboarding-start" Button`
+    t =    70.17s         Checking existence of `"onboarding-start" Button`
+    t =    70.36s Terminate com.vetmap.app:82753
+    t =    75.38s Tear Down
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testOnboardingLargestTextAndReducedMotion]' passed (93.238 seconds).
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testOnboardingPagingKeepsActionsAvailable]' started.
+    t =     0.00s Start Test at 2026-12-24 13:58:06.073
+    t =     0.07s Set Up
+    t =     0.07s Open com.vetmap.app
+    t =     0.07s     Launch com.vetmap.app
+2026-12-24 13:58:06.257 xcodebuild[79162:203796] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 13:58:06.257 xcodebuild[79162:203796] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.48s         Setting up automation session
+    t =     8.68s         Wait for com.vetmap.app to idle
+    t =    18.27s Waiting 15.0s for "onboarding-start" Button to exist
+    t =    19.37s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding-start" Button`
+    t =    19.39s         Checking existence of `"onboarding-start" Button`
+    t =    21.36s Find the "onboarding-page-2" Button
+    t =    23.86s Tap "onboarding-page-2" Button
+    t =    23.86s     Wait for com.vetmap.app to idle
+    t =    23.88s     Find the "onboarding-page-2" Button
+    t =    24.41s     Check for interrupting elements affecting "onboarding-page-2" Button
+    t =    24.68s     Synthesize event
+    t =    25.07s     Wait for com.vetmap.app to idle
+    t =    26.05s Find the "onboarding-start" Button
+    t =    28.55s Find the "onboarding-page-0" Button
+    t =    29.15s Tap "onboarding-page-0" Button
+    t =    29.16s     Wait for com.vetmap.app to idle
+    t =    29.20s     Find the "onboarding-page-0" Button
+    t =    29.75s     Check for interrupting elements affecting "onboarding-page-0" Button
+    t =    30.23s     Synthesize event
+    t =    30.67s     Wait for com.vetmap.app to idle
+    t =    32.16s Find the "onboarding-start" Button
+    t =    33.29s Find the "onboarding-page-1" Button
+    t =    33.64s Tap "onboarding-page-1" Button
+    t =    33.65s     Wait for com.vetmap.app to idle
+    t =    33.73s     Find the "onboarding-page-1" Button
+    t =    34.02s     Check for interrupting elements affecting "onboarding-page-1" Button
+    t =    34.32s     Synthesize event
+    t =    34.76s     Wait for com.vetmap.app to idle
+    t =    35.57s Find the "onboarding-start" Button
+    t =    36.82s Find the "onboarding-page-2" Button
+    t =    37.28s Tap "onboarding-page-2" Button
+    t =    37.28s     Wait for com.vetmap.app to idle
+    t =    37.31s     Find the "onboarding-page-2" Button
+    t =    37.59s     Check for interrupting elements affecting "onboarding-page-2" Button
+    t =    37.87s     Synthesize event
+    t =    38.39s     Wait for com.vetmap.app to idle
+    t =    39.23s Find the "onboarding-start" Button
+    t =    44.93s Added attachment named 'Motion-Onboarding'
+    t =    44.95s Tap "onboarding-start" Button
+    t =    44.95s     Wait for com.vetmap.app to idle
+    t =    44.96s     Find the "onboarding-start" Button
+    t =    45.22s     Check for interrupting elements affecting "onboarding-start" Button
+    t =    45.50s     Synthesize event
+    t =    45.86s     Wait for com.vetmap.app to idle
+    t =    46.95s Waiting 5.0s for "onboarding-start" Button to not exist
+    t =    47.99s     Checking `Expect predicate `existsNoRetry == 0` for object "onboarding-start" Button`
+    t =    47.99s         Checking existence of `"onboarding-start" Button`
+    t =    48.20s Terminate com.vetmap.app:84123
+    t =    49.26s Tear Down
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testOnboardingPagingKeepsActionsAvailable]' passed (52.185 seconds).
+Test Suite 'VetMapScreenshotUITests' passed at 2026-12-24 13:58:58.258.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 145.422 (145.430) seconds
+Test Suite 'VetMapScreenshotUITests.xctest' passed at 2026-12-24 13:58:58.260.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 145.422 (145.434) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 13:58:58.262.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 145.422 (145.438) seconds
+2026-12-24 13:59:01.351 xcodebuild[79162:203796] [MT] IDETestOperationsObserverDebug: 176.346 elapsed -- Testing started completed.
+2026-12-24 13:59:01.351 xcodebuild[79162:203796] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 13:59:01.351 xcodebuild[79162:203796] [MT] IDETestOperationsObserverDebug: 176.346 sec, +176.346 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/VetMap/VetMap/dd/Logs/Test/Test-VetMap-2026.12.24_13-55-58-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

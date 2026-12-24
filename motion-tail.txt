@@ -1,0 +1,256 @@
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Recording started
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project VetMap.xcodeproj -scheme VetMap -destination id=F7222595-927A-4B7C-87BD-49F76A922A16 -derivedDataPath dd -clonedSourcePackagesDirPath spm "-only-testing:VetMapScreenshotUITests/VetMapScreenshotUITests/testMotionTour"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.0
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.0
+  Kingfisher: https://github.com/onevcat/Kingfisher.git @ 8.9.0
+  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 3.6.0
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 5.3.0
+  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 101.0.0
+  AppCheck: https://github.com/google/app-check.git @ 11.2.0
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.0
+  Firebase: https://github.com/firebase/firebase-ios-sdk.git @ 12.14.0
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 12.14.0
+  Promises: https://github.com/google/promises.git @ 2.4.0
+  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1
+
+2026-12-24 13:59:59.521553+0000 VetMapScreenshotUITests-Runner[87533:225646] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 14:00:03.414.
+Test Suite 'VetMapScreenshotUITests.xctest' started at 2026-12-24 14:00:03.416.
+Test Suite 'VetMapScreenshotUITests' started at 2026-12-24 14:00:03.416.
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testMotionTour]' started.
+    t =     0.00s Start Test at 2026-12-24 14:00:03.420
+    t =     0.03s Set Up
+    t =     0.19s Open com.vetmap.app
+    t =     0.20s     Launch com.vetmap.app
+2026-12-24 14:00:03.896 xcodebuild[85436:220148] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:00:03.896 xcodebuild[85436:220148] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    46.18s         Setting up automation session
+    t =    53.51s         Wait for com.vetmap.app to idle
+    t =    61.76s Waiting 60.0s for "急需睇獸醫" Button to exist
+    t =    62.82s     Checking `Expect predicate `existsNoRetry == 1` for object "急需睇獸醫" Button`
+    t =    62.83s         Checking existence of `"急需睇獸醫" Button`
+    t =    67.59s Tap "急需睇獸醫" Button
+    t =    67.59s     Wait for com.vetmap.app to idle
+    t =    67.60s     Find the "急需睇獸醫" Button
+    t =    69.91s     Check for interrupting elements affecting "急需睇獸醫" Button
+    t =    70.35s     Synthesize event
+    t =    71.14s     Wait for com.vetmap.app to idle
+    t =    73.05s Waiting 15.0s for "急需模式已啟用，按兩下結束" Button to exist
+    t =    74.09s     Checking `Expect predicate `existsNoRetry == 1` for object "急需模式已啟用，按兩下結束" Button`
+    t =    74.09s         Checking existence of `"急需模式已啟用，按兩下結束" Button`
+    t =    79.09s Tap "急需模式已啟用，按兩下結束" Button
+    t =    79.09s     Wait for com.vetmap.app to idle
+    t =    79.10s     Find the "急需模式已啟用，按兩下結束" Button
+    t =    79.80s     Check for interrupting elements affecting "急需模式已啟用，按兩下結束" Button
+    t =    81.61s     Synthesize event
+    t =    82.36s     Wait for com.vetmap.app to idle
+    t =    84.41s Waiting 15.0s for "急需睇獸醫" Button to exist
+    t =    85.43s     Checking `Expect predicate `existsNoRetry == 1` for object "急需睇獸醫" Button`
+    t =    85.43s         Checking existence of `"急需睇獸醫" Button`
+    t =    86.30s Tap "診所" Button
+    t =    86.30s     Wait for com.vetmap.app to idle
+    t =    86.32s     Find the "診所" Button
+    t =    88.32s     Check for interrupting elements affecting "診所" Button
+    t =    90.07s     Synthesize event
+    t =    91.20s     Wait for com.vetmap.app to idle
+    t =    99.30s Waiting 30.0s for Button (First Match) to exist
+    t =   100.36s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   100.36s         Checking existence of `Button (First Match)`
+    t =   103.63s Tap Button (First Match)
+    t =   103.66s     Wait for com.vetmap.app to idle
+    t =   103.70s     Find the Button (First Match)
+    t =   105.44s     Check for interrupting elements affecting "示範診所乙, 24 小時, 示範區示範道 1 號" Button
+    t =   106.46s     Synthesize event
+    t =   106.92s     Wait for com.vetmap.app to idle
+    t =   111.89s Waiting 20.0s for "致電診所" Button to exist
+    t =   112.89s     Checking `Expect predicate `existsNoRetry == 1` for object "致電診所" Button`
+    t =   112.90s         Checking existence of `"致電診所" Button`
+    t =   117.54s Swipe up Target Application 'com.vetmap.app'
+    t =   117.54s     Wait for com.vetmap.app to idle
+    t =   117.68s     Find the Target Application 'com.vetmap.app'
+    t =   118.92s     Check for interrupting elements affecting "VetMap" Application
+    t =   120.29s     Synthesize event
+    t =   120.83s     Wait for com.vetmap.app to idle
+    t =   125.15s Tap "完成" Button
+    t =   125.15s     Wait for com.vetmap.app to idle
+    t =   125.20s     Find the "完成" Button
+    t =   126.00s     Check for interrupting elements affecting "完成" Button
+    t =   128.57s     Synthesize event
+    t =   129.42s     Wait for com.vetmap.app to idle
+    t =   131.43s Tap "服務" Button
+    t =   131.43s     Wait for com.vetmap.app to idle
+    t =   131.97s     Find the "服務" Button
+    t =   132.94s     Check for interrupting elements affecting "storefront.fill" Button
+    t =   134.05s     Synthesize event
+    t =   134.68s     Wait for com.vetmap.app to idle
+    t =   140.79s Waiting 30.0s for "美容" Button to exist
+    t =   141.80s     Checking `Expect predicate `existsNoRetry == 1` for object "美容" Button`
+    t =   141.80s         Checking existence of `"美容" Button`
+    t =   144.48s Tap "美容" Button
+    t =   144.49s     Wait for com.vetmap.app to idle
+    t =   144.50s     Find the "美容" Button
+    t =   145.11s     Check for interrupting elements affecting "美容" Button
+    t =   145.41s     Synthesize event
+    t =   145.89s     Wait for com.vetmap.app to idle
+    t =   148.13s Terminate com.vetmap.app:87908
+    t =   149.22s Tear Down
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testMotionTour]' passed (151.301 seconds).
+Test Suite 'VetMapScreenshotUITests' passed at 2026-12-24 14:02:34.735.
+	 Executed 1 test, with 0 failures (0 unexpected) in 151.301 (151.319) seconds
+Test Suite 'VetMapScreenshotUITests.xctest' passed at 2026-12-24 14:02:34.747.
+	 Executed 1 test, with 0 failures (0 unexpected) in 151.301 (151.331) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 14:02:34.751.
+	 Executed 1 test, with 0 failures (0 unexpected) in 151.301 (151.337) seconds
+2026-12-24 14:02:35.655 xcodebuild[85436:220148] [MT] IDETestOperationsObserverDebug: 163.806 elapsed -- Testing started completed.
+2026-12-24 14:02:35.655 xcodebuild[85436:220148] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 14:02:35.655 xcodebuild[85436:220148] [MT] IDETestOperationsObserverDebug: 163.806 sec, +163.806 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/VetMap/VetMap/dd/Logs/Test/Test-VetMap-2026.12.24_13-59-48-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+Recording completed. Writing to disk.
+
+Wrote video to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.XdBeEJAofR/testMotionTour.mp4
+avconvert completed with error:0.
+
+Note: No display specified. Defaulting to display: 0E0FAF91-44EF-4692-AAD9-49F0BF5EC7C8 (screenID: 1, name: LCD)
+Recording started
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project VetMap.xcodeproj -scheme VetMap -destination id=F7222595-927A-4B7C-87BD-49F76A922A16 -derivedDataPath dd -clonedSourcePackagesDirPath spm "-only-testing:VetMapScreenshotUITests/VetMapScreenshotUITests/testMotionTourReduced"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Kingfisher: https://github.com/onevcat/Kingfisher.git @ 8.9.0
+  GoogleAdsOnDeviceConversion: https://github.com/googleads/google-ads-on-device-conversion-ios-sdk @ 3.6.0
+  AppCheck: https://github.com/google/app-check.git @ 11.2.0
+  gRPC: https://github.com/google/grpc-binary.git @ 1.69.1
+  InteropForGoogle: https://github.com/google/interop-ios-for-google-sdks.git @ 101.0.0
+  GoogleUtilities: https://github.com/google/GoogleUtilities.git @ 8.1.0
+  GoogleAppMeasurement: https://github.com/google/GoogleAppMeasurement.git @ 12.14.0
+  GoogleDataTransport: https://github.com/google/GoogleDataTransport.git @ 10.1.0
+  leveldb: https://github.com/firebase/leveldb.git @ 1.22.5
+  abseil: https://github.com/google/abseil-cpp-binary.git @ 1.2024072200.0
+  nanopb: https://github.com/firebase/nanopb.git @ 2.30910.0
+  GTMSessionFetcher: https://github.com/google/gtm-session-fetcher.git @ 5.3.0
+  Promises: https://github.com/google/promises.git @ 2.4.0
+  Firebase: https://github.com/firebase/firebase-ios-sdk.git @ 12.14.0
+
+2026-12-24 14:03:39.886917+0000 VetMapScreenshotUITests-Runner[91980:237364] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-24 14:03:45.388.
+Test Suite 'VetMapScreenshotUITests.xctest' started at 2026-12-24 14:03:45.398.
+Test Suite 'VetMapScreenshotUITests' started at 2026-12-24 14:03:45.401.
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testMotionTourReduced]' started.
+    t =     0.01s Start Test at 2026-12-24 14:03:45.422
+    t =     0.11s Set Up
+    t =     0.27s Open com.vetmap.app
+    t =     0.28s     Launch com.vetmap.app
+2026-12-24 14:03:46.073 xcodebuild[90827:234445] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-24 14:03:46.073 xcodebuild[90827:234445] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    17.70s         Setting up automation session
+    t =    24.17s         Wait for com.vetmap.app to idle
+    t =    33.59s Waiting 60.0s for "急需睇獸醫" Button to exist
+    t =    34.61s     Checking `Expect predicate `existsNoRetry == 1` for object "急需睇獸醫" Button`
+    t =    34.62s         Checking existence of `"急需睇獸醫" Button`
+    t =    44.16s Tap "急需睇獸醫" Button
+    t =    44.16s     Wait for com.vetmap.app to idle
+    t =    44.17s     Find the "急需睇獸醫" Button
+    t =    44.54s     Check for interrupting elements affecting "急需睇獸醫" Button
+    t =    44.79s     Synthesize event
+    t =    45.22s     Wait for com.vetmap.app to idle
+    t =    50.32s Waiting 15.0s for "急需模式已啟用，按兩下結束" Button to exist
+    t =    51.33s     Checking `Expect predicate `existsNoRetry == 1` for object "急需模式已啟用，按兩下結束" Button`
+    t =    51.34s         Checking existence of `"急需模式已啟用，按兩下結束" Button`
+    t =    56.03s Tap "急需模式已啟用，按兩下結束" Button
+    t =    56.12s     Wait for com.vetmap.app to idle
+    t =    56.78s     Find the "急需模式已啟用，按兩下結束" Button
+    t =    59.12s     Check for interrupting elements affecting "急需模式已啟用，按兩下結束" Button
+    t =    59.36s     Synthesize event
+    t =    59.79s     Wait for com.vetmap.app to idle
+    t =    61.62s Waiting 15.0s for "急需睇獸醫" Button to exist
+    t =    62.64s     Checking `Expect predicate `existsNoRetry == 1` for object "急需睇獸醫" Button`
+    t =    62.64s         Checking existence of `"急需睇獸醫" Button`
+    t =    63.07s Tap "診所" Button
+    t =    63.07s     Wait for com.vetmap.app to idle
+    t =    63.09s     Find the "診所" Button
+    t =    64.32s     Check for interrupting elements affecting "診所" Button
+    t =    64.93s     Synthesize event
+    t =    65.31s     Wait for com.vetmap.app to idle
+    t =    73.00s Waiting 30.0s for Button (First Match) to exist
+    t =    74.71s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    74.71s         Checking existence of `Button (First Match)`
+    t =    83.56s Tap Button (First Match)
+    t =    83.56s     Wait for com.vetmap.app to idle
+    t =    83.58s     Find the Button (First Match)
+    t =    84.64s     Check for interrupting elements affecting "示範診所乙, 24 小時, 示範區示範道 1 號" Button
+    t =    85.07s     Synthesize event
+    t =    85.46s     Wait for com.vetmap.app to idle
+    t =    90.69s Waiting 20.0s for "致電診所" Button to exist
+    t =    91.78s     Checking `Expect predicate `existsNoRetry == 1` for object "致電診所" Button`
+    t =    91.78s         Checking existence of `"致電診所" Button`
+    t =    96.39s Swipe up Target Application 'com.vetmap.app'
+    t =    96.39s     Wait for com.vetmap.app to idle
+    t =    96.41s     Find the Target Application 'com.vetmap.app'
+    t =    97.41s     Check for interrupting elements affecting "VetMap" Application
+    t =    98.66s     Synthesize event
+    t =    99.32s     Wait for com.vetmap.app to idle
+    t =   103.67s Tap "完成" Button
+    t =   103.67s     Wait for com.vetmap.app to idle
+    t =   103.70s     Find the "完成" Button
+    t =   104.37s     Check for interrupting elements affecting "完成" Button
+    t =   105.40s     Synthesize event
+    t =   105.93s     Wait for com.vetmap.app to idle
+    t =   108.28s Tap "服務" Button
+    t =   108.28s     Wait for com.vetmap.app to idle
+    t =   109.23s     Find the "服務" Button
+    t =   109.92s     Check for interrupting elements affecting "storefront.fill" Button
+    t =   110.17s     Synthesize event
+    t =   110.70s     Wait for com.vetmap.app to idle
+    t =   114.61s Waiting 30.0s for "美容" Button to exist
+    t =   115.62s     Checking `Expect predicate `existsNoRetry == 1` for object "美容" Button`
+    t =   115.62s         Checking existence of `"美容" Button`
+    t =   118.75s Tap "美容" Button
+    t =   118.75s     Wait for com.vetmap.app to idle
+    t =   118.77s     Find the "美容" Button
+    t =   119.69s     Check for interrupting elements affecting "美容" Button
+    t =   120.04s     Synthesize event
+    t =   120.62s     Wait for com.vetmap.app to idle
+    t =   122.65s Terminate com.vetmap.app:92672
+    t =   123.66s Tear Down
+Test Case '-[VetMapScreenshotUITests.VetMapScreenshotUITests testMotionTourReduced]' passed (124.717 seconds).
+Test Suite 'VetMapScreenshotUITests' passed at 2026-12-24 14:05:50.135.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.717 (124.734) seconds
+Test Suite 'VetMapScreenshotUITests.xctest' passed at 2026-12-24 14:05:50.137.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.717 (124.739) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 14:05:50.139.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.717 (124.751) seconds
+2026-12-24 14:05:50.822 xcodebuild[90827:234445] [MT] IDETestOperationsObserverDebug: 144.152 elapsed -- Testing started completed.
+2026-12-24 14:05:50.822 xcodebuild[90827:234445] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 14:05:50.822 xcodebuild[90827:234445] [MT] IDETestOperationsObserverDebug: 144.152 sec, +144.152 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/VetMap/VetMap/dd/Logs/Test/Test-VetMap-2026.12.24_14-03-22-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
+Recording completed. Writing to disk.
+
+Wrote video to: /var/folders/sc/k_jj0cw97xl3c58x9snpn7480000gn/T/tmp.XdBeEJAofR/testMotionTourReduced.mp4
+avconvert completed with error:0.
+

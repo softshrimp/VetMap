@@ -1,0 +1,150 @@
+Test Case '-[VetMapTests.VetMapModelTests testInsuranceViewModelUsesHongKongCurrency]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testInvalidAvailabilityMutationMatrixIsUnavailableAndExcludedFromFilters]' started.
+Test Case '-[VetMapTests.VetMapModelTests testInvalidAvailabilityMutationMatrixIsUnavailableAndExcludedFromFilters]' passed (0.027 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testLocationButtonPolicyOnlyPromptsFromUndeterminedState]' started.
+Test Case '-[VetMapTests.VetMapModelTests testLocationButtonPolicyOnlyPromptsFromUndeterminedState]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testMapRegionFitsEveryClinicWithRoomForOverlays]' started.
+Test Case '-[VetMapTests.VetMapModelTests testMapRegionFitsEveryClinicWithRoomForOverlays]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testMapRegionHandlesNoClinicsAndASingleClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testMapRegionHandlesNoClinicsAndASingleClinic]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testMapViewModelClearsSelectionWhenFiltersHaveNoResults]' started.
+Test Case '-[VetMapTests.VetMapModelTests testMapViewModelClearsSelectionWhenFiltersHaveNoResults]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testNextOpeningHandlesCrossWeekOvernightEmptyAndExpiry]' started.
+Test Case '-[VetMapTests.VetMapModelTests testNextOpeningHandlesCrossWeekOvernightEmptyAndExpiry]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testNextOpeningHandlesSplitDaysAndStrictFutureStarts]' started.
+Test Case '-[VetMapTests.VetMapModelTests testNextOpeningHandlesSplitDaysAndStrictFutureStarts]' passed (0.008 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testOvernightHoursUsePreviousDaySchedule]' started.
+Test Case '-[VetMapTests.VetMapModelTests testOvernightHoursUsePreviousDaySchedule]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountNeverReturnsNegative]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountNeverReturnsNegative]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountReturnsDirectoryMinusMarkers]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountReturnsDirectoryMinusMarkers]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountReturnsZeroWhenAllClinicsAreMappable]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPendingMapLocationCountReturnsZeroWhenAllClinicsAreMappable]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelInitialState]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelInitialState]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelProductForPlanReturnsNilWithEmptyProducts]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelProductForPlanReturnsNilWithEmptyProducts]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseFailsWithoutLoadedProducts]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseFailsWithoutLoadedProducts]' passed (0.025 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseResetsErrorBeforeAttempt]' started.
+[Crashlytics][ModerationStore.refreshPublicState] Error: Firebase 尚未設定，無法連接雲端服務。
+[Crashlytics][ModerationStore.refreshPublicState] Error: Firebase 尚未設定，無法連接雲端服務。
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseResetsErrorBeforeAttempt]' passed (0.042 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseYearlyFailsWithoutLoadedProducts]' started.
+[Crashlytics][MapViewModel.loadClinics] Error: Firebase 尚未設定，無法連接雲端服務。
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelPurchaseYearlyFailsWithoutLoadedProducts]' passed (0.236 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelRestoreFindsNoPurchases]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelRestoreFindsNoPurchases]' passed (0.295 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelRestoreResetsFlagsOnCompletion]' started.
+Test Case '-[VetMapTests.VetMapModelTests testPremiumViewModelRestoreResetsFlagsOnCompletion]' passed (0.183 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelAllCategoryReturnsUnfilteredProducts]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelAllCategoryReturnsUnfilteredProducts]' passed (0.005 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelCategoriesListContainsExpectedValues]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelCategoriesListContainsExpectedValues]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelEachProductHasValidCategory]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelEachProductHasValidCategory]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilterByNonExistentCategoryReturnsEmpty]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilterByNonExistentCategoryReturnsEmpty]' passed (0.138 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilteredByFoodCategory]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilteredByFoodCategory]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilteredByMedicineCategory]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFilteredByMedicineCategory]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFiltersByCategory]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelFiltersByCategory]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelHasNoBundledProductionCatalog]' started.
+Test Case '-[VetMapTests.VetMapModelTests testProductViewModelHasNoBundledProductionCatalog]' passed (1.778 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteDraftSnapshotPreservesExactSubmissionValues]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteDraftSnapshotPreservesExactSubmissionValues]' passed (0.008 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelEmptyQuotesForUnknownClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelEmptyQuotesForUnknownClinic]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelLoadsQuotesForClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelLoadsQuotesForClinic]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelPreservesOrderedCloudSnapshot]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelPreservesOrderedCloudSnapshot]' passed (0.276 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsEmptyTreatmentType]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsEmptyTreatmentType]' passed (0.008 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsNegativeEstimatedCost]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsNegativeEstimatedCost]' passed (0.108 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsZeroEstimatedCost]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRejectsZeroEstimatedCost]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelReloadsOnNotification]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelReloadsOnNotification]' passed (0.033 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRequiresAuthenticationForValidQuote]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelRequiresAuthenticationForValidQuote]' passed (0.005 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelWhitespaceNotesDraftRequiresAuthentication]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelWhitespaceNotesDraftRequiresAuthentication]' passed (0.013 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelWhitespaceTreatmentDraftRequiresAuthentication]' started.
+Test Case '-[VetMapTests.VetMapModelTests testQuoteViewModelWhitespaceTreatmentDraftRequiresAuthentication]' passed (0.008 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionKeepsCurrentVisibleClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionKeepsCurrentVisibleClinic]' passed (0.010 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionReturnsNilWithoutVisibleClinics]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionReturnsNilWithoutVisibleClinics]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionUsesFirstVisibleClinicWhenCurrentIsInvalid]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionUsesFirstVisibleClinicWhenCurrentIsInvalid]' passed (0.819 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionUsesFirstVisibleClinicWithoutCurrentSelection]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReconciledClinicSelectionUsesFirstVisibleClinicWithoutCurrentSelection]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testRegularHoursComputeOpenNowInHongKongTime]' started.
+Test Case '-[VetMapTests.VetMapModelTests testRegularHoursComputeOpenNowInHongKongTime]' passed (0.005 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewDraftRequiresRatingInRange]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewDraftRequiresRatingInRange]' passed (0.010 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewDraftTrimsWhitespace]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewDraftTrimsWhitespace]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelIgnoresNotificationForOtherClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelIgnoresNotificationForOtherClinic]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelLoadsReviewsForClinic]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelLoadsReviewsForClinic]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulOnNonExistentReviewIsNoop]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulOnNonExistentReviewIsNoop]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulUsesTestingSeamAndUpdatesHelpfulOrdering]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulUsesTestingSeamAndUpdatesHelpfulOrdering]' passed (0.005 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulWithoutLoadedReviewDoesNotFabricateReview]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelMarkHelpfulWithoutLoadedReviewDoesNotFabricateReview]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelReloadsOnMatchingRepositoryNotification]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelReloadsOnMatchingRepositoryNotification]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByHighestRating]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByHighestRating]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByMostHelpful]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByMostHelpful]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByNewest]' started.
+Test Case '-[VetMapTests.VetMapModelTests testReviewViewModelSortsByNewest]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsClassifiesAndNormalizesCanonicalIDs]' started.
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsClassifiesAndNormalizesCanonicalIDs]' passed (0.014 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsRejectsStaleAccountSnapshots]' started.
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsRejectsStaleAccountSnapshots]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsSettingIsStableAndReversible]' started.
+Test Case '-[VetMapTests.VetMapModelTests testSavedCatalogItemsSettingIsStableAndReversible]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testSupportDeveloperViewModelUnavailableAndCancellationStates]' started.
+Test Case '-[VetMapTests.VetMapModelTests testSupportDeveloperViewModelUnavailableAndCancellationStates]' passed (0.006 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testSupportDeveloperViewModelUsesDeterministicPriceAndPurchaseSeam]' started.
+Test Case '-[VetMapTests.VetMapModelTests testSupportDeveloperViewModelUsesDeterministicPriceAndPurchaseSeam]' passed (0.003 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testTodayHoursBarSplitsOvernightHoursAcrossDays]' started.
+Test Case '-[VetMapTests.VetMapModelTests testTodayHoursBarSplitsOvernightHoursAcrossDays]' passed (0.004 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testUrgentActivationSelectsFirstRankedClinicInsteadOfOldSelection]' started.
+Test Case '-[VetMapTests.VetMapModelTests testUrgentActivationSelectsFirstRankedClinicInsteadOfOldSelection]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testUrgentClinicOrderingExcludesClosedAndUnknownThenUsesKnownDistance]' started.
+Test Case '-[VetMapTests.VetMapModelTests testUrgentClinicOrderingExcludesClosedAndUnknownThenUsesKnownDistance]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testUrgentLocationRerankingSelectsFirstClinicOnlyWhenItChanges]' started.
+Test Case '-[VetMapTests.VetMapModelTests testUrgentLocationRerankingSelectsFirstClinicOnlyWhenItChanges]' passed (0.002 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testUrgentModeAtNightRemovesClosedUnknownAndExpiredClinicsFromMapPins]' started.
+Test Case '-[VetMapTests.VetMapModelTests testUrgentModeAtNightRemovesClosedUnknownAndExpiredClinicsFromMapPins]' passed (0.022 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testUrgentModeCanDeactivateAndPreservesVisibleSelection]' started.
+Test Case '-[VetMapTests.VetMapModelTests testUrgentModeCanDeactivateAndPreservesVisibleSelection]' passed (0.005 seconds).
+Test Case '-[VetMapTests.VetMapModelTests testWidgetLinksOpenOnlyKnownDestinations]' started.
+Test Case '-[VetMapTests.VetMapModelTests testWidgetLinksOpenOnlyKnownDestinations]' passed (0.003 seconds).
+Test Suite 'VetMapModelTests' passed at 2026-12-24 13:42:28.721.
+	 Executed 142 tests, with 0 failures (0 unexpected) in 7.939 (10.926) seconds
+Test Suite 'VetMapTests.xctest' passed at 2026-12-24 13:42:28.723.
+	 Executed 142 tests, with 0 failures (0 unexpected) in 7.939 (10.928) seconds
+Test Suite 'All tests' passed at 2026-12-24 13:42:28.728.
+	 Executed 142 tests, with 0 failures (0 unexpected) in 7.939 (10.937) seconds
+2026-12-24 13:42:31.295 xcodebuild[47939:127663] [MT] IDETestOperationsObserverDebug: 114.766 elapsed -- Testing started completed.
+2026-12-24 13:42:31.299 xcodebuild[47939:127663] [MT] IDETestOperationsObserverDebug: 0.023 sec, +0.023 sec -- start
+2026-12-24 13:42:31.299 xcodebuild[47939:127663] [MT] IDETestOperationsObserverDebug: 114.766 sec, +114.743 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/VetMap/VetMap/dd/Logs/Test/Test-VetMap-2026.12.24_13-40-31-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
