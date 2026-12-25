@@ -35,7 +35,7 @@ final class SupportDeveloperViewModel {
         )
     ]
 
-    private let loadSupportPrices: () async -> [String: String]
+    private let loadSupportPrices: () async throws -> [String: String]
     private let purchaseSupport: (String) async throws -> Void
 
     private(set) var displayPrices: [String: String] = [:]
@@ -61,11 +61,11 @@ final class SupportDeveloperViewModel {
         let service = service ?? IAPService()
         loadSupportPrices = {
             Dictionary(
-                uniqueKeysWithValues: await service.loadSupportProducts().map { ($0.id, $0.displayPrice) }
+                uniqueKeysWithValues: try await service.loadSupportProducts().map { ($0.id, $0.displayPrice) }
             )
         }
         purchaseSupport = { productID in
-            guard let product = await service.loadSupportProducts().first(where: { $0.id == productID }) else {
+            guard let product = try await service.loadSupportProducts().first(where: { $0.id == productID }) else {
                 throw SupportDeveloperError.productUnavailable
             }
             try await service.purchaseSupport(product)
@@ -76,9 +76,15 @@ final class SupportDeveloperViewModel {
     /// StoreKit's product metadata and verified transaction path above.
     init(
         testingDisplayPrices: [String: String],
+        testingLoadError: Error? = nil,
         testingPurchase: @escaping (String) async throws -> Void = { _ in }
     ) {
-        loadSupportPrices = { testingDisplayPrices }
+        loadSupportPrices = {
+            if let testingLoadError {
+                throw testingLoadError
+            }
+            return testingDisplayPrices
+        }
         purchaseSupport = testingPurchase
     }
 
@@ -86,10 +92,16 @@ final class SupportDeveloperViewModel {
         isLoading = true
         errorMessage = nil
         purchaseSucceeded = false
-        displayPrices = await loadSupportPrices()
-        isLoading = false
-        if displayPrices.isEmpty {
-            errorMessage = "暫時未能載入支持選項，請稍後重試。"
+        do {
+            displayPrices = try await loadSupportPrices()
+            isLoading = false
+            if displayPrices.isEmpty {
+                errorMessage = "暫時未能載入支持選項，請稍後重試。"
+            }
+        } catch {
+            displayPrices = [:]
+            isLoading = false
+            errorMessage = "連線 App Store 失敗，請檢查網絡後重試。"
         }
     }
 

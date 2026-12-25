@@ -1,0 +1,202 @@
+{
+  "我的毛孩與投稿": {
+    "zh-Hant-HK": "我的毛孩與投稿",
+    "zh-Hans": "我的毛孩与投稿",
+    "en": "My pets and contributions"
+  },
+  "我的投稿與更正": {
+    "zh-Hant-HK": "我的投稿與更正",
+    "zh-Hans": "我的投稿与更正",
+    "en": "My submissions and corrections"
+  },
+  "離線診所聯絡卡": {
+    "zh-Hant-HK": "離線診所聯絡卡",
+    "zh-Hans": "离线诊所联系卡",
+    "en": "Offline clinic contacts"
+  },
+  "帳戶已刪除，但本機草稿未能完全清理。請重新開啟 App，並聯絡支援。": {
+    "zh-Hant-HK": "帳戶已刪除，但本機草稿未能完全清理。請重新開啟 App，並聯絡支援。",
+    "zh-Hans": "账户已删除，但本机草稿未能完全清理。请重新打开 App，并联系支持。",
+    "en": "Your account was deleted, but some device drafts could not be cleared. Reopen the app and contact support."
+  },
+  "未有核實營業時間": {
+    "zh-Hant-HK": "未有核實營業時間",
+    "zh-Hans": "暂无已核实营业时间",
+    "en": "No verified opening hours"
+  },
+  "已過期或資料不完整": {
+    "zh-Hant-HK": "已過期或資料不完整",
+    "zh-Hans": "已过期或资料不完整",
+    "en": "Expired or incomplete"
+  },
+  "14 日內需要再核實": {
+    "zh-Hant-HK": "14 日內需要再核實",
+    "zh-Hans": "14 天内需要重新核实",
+    "en": "Recheck within 14 days"
+  },
+  "資料仍有效": {
+    "zh-Hant-HK": "資料仍有效",
+    "zh-Hans": "资料仍有效",
+    "en": "Information is still current"
+  },
+  "未能載入維護草稿，請確認管理權限及網絡。": {
+    "zh-Hant-HK": "未能載入維護草稿，請確認管理權限及網絡。",
+    "zh-Hans": "无法加载维护草稿，请确认管理权限及网络。",
+    "en": "Maintenance drafts could not be loaded. Check your admin access and connection."
+  },
+  "此版本未能連接資料維護服務。": {
+    "zh-Hant-HK": "此版本未能連接資料維護服務。",
+    "zh-Hans": "此版本无法连接资料维护服务。",
+    "en": "This version cannot connect to the maintenance service."
+  },
+  "請填寫核實依據，並縮短過長的草稿。": {
+    "zh-Hant-HK": "請填寫核實依據，並縮短過長的草稿。",
+    "zh-Hans": "请填写核实依据，并缩短过长的草稿。",
+    "en": "Add verification evidence and shorten any oversized draft."
+  },
+  "營業時間草稿格式或核實日期無效，不能儲存。": {
+    "zh-Hant-HK": "營業時間草稿格式或核實日期無效，不能儲存。",
+    "zh-Hans": "营业时间草稿格式或核实日期无效，无法保存。",
+    "en": "The hours draft has an invalid format or verification date and cannot be saved."
+  },
+  "未能儲存維護草稿，正式診所資料未有更改。": {
+    "zh-Hant-HK": "未能儲存維護草稿，正式診所資料未有更改。",
+    "zh-Hans": "无法保存维护草稿，正式诊所资料没有更改。",
+    "en": "The maintenance draft could not be saved. Live clinic information is unchanged."
+  },
+  "這個清單只檢查已儲存資料的完整性及有效期，並不代表重新核實官方網站。": {
+    "zh-Hant-HK": "這個清單只檢查已儲存資料的完整性及有效期，並不代表重新核實官方網站。",
+    "zh-Hans": "此列表仅检查已存储资料的完整性及有效期，并不代表已重新核实官方网站。",
+    "en": "This list checks stored completeness and expiry only. It does not reverify official websites."
+  },
+  "維護狀態": {
+    "zh-Hant-HK": "維護狀態",
+    "zh-Hans": "维护状态",
+    "en": "Maintenance status"
+  },
+  "需要檢視：%lld 間": {
+    "zh-Hant-HK": "需要檢視：%lld 間",
+    "zh-Hans": "需要查看：%lld 间",
+    "en": "Clinics to check: %lld"
+  },
+  "沒有符合的診所": {
+    "zh-Hant-HK": "沒有符合的診所",
+    "zh-Hans": "没有符合条件的诊所",
+    "en": "No matching clinics"
+  },
+  "可切換維護狀態或清除搜尋。": {
+    "zh-Hant-HK": "可切換維護狀態或清除搜尋。",
+    "zh-Hans": "可切换维护状态或清除搜索。",
+    "en": "Change the maintenance status or clear your search."
+  },
+  "診所資料維護": {
+    "zh-Hant-HK": "診所資料維護",
+    "zh-Hans": "诊所资料维护",
+    "en": "Clinic data maintenance"
+  },
+  "搜尋診所或地址": {
+    "zh-Hant-HK": "搜尋診所或地址",
+    "zh-Hans": "搜索诊所或地址",
+    "en": "Search clinic or address"
+  },
+  "正式資料": {
+    "zh-Hant-HK": "正式資料",
+    "zh-Hans": "正式资料",
+    "en": "Live information"
+  },
+  "來源": {
+    "zh-Hant-HK": "來源",
+    "zh-Hans": "来源",
+    "en": "Source"
+  },
+  "開啟官方來源": {
+    "zh-Hant-HK": "開啟官方來源",
+    "zh-Hans": "打开官方来源",
+    "en": "Open official source"
+  },
+  "上次核實": {
+    "zh-Hant-HK": "上次核實",
+    "zh-Hans": "上次核实",
+    "en": "Last verified"
+  },
+  "有效期至": {
+    "zh-Hant-HK": "有效期至",
+    "zh-Hans": "有效期至",
+    "en": "Valid until"
+  },
+  "開啟診所網站": {
+    "zh-Hant-HK": "開啟診所網站",
+    "zh-Hans": "打开诊所网站",
+    "en": "Open clinic website"
+  },
+  "建立核實草稿": {
+    "zh-Hant-HK": "建立核實草稿",
+    "zh-Hans": "建立核实草稿",
+    "en": "Create verification draft"
+  },
+  "檢視用戶更正及舉報": {
+    "zh-Hant-HK": "檢視用戶更正及舉報",
+    "zh-Hans": "查看用户更正及举报",
+    "en": "View user corrections and reports"
+  },
+  "請核對分店、日期、午休、夜診及公眾假期安排；沒有來源的資料請維持未知。": {
+    "zh-Hant-HK": "請核對分店、日期、午休、夜診及公眾假期安排；沒有來源的資料請維持未知。",
+    "zh-Hans": "请核对分店、日期、午休、夜诊及公众假期安排；没有来源的资料请保持未知。",
+    "en": "Check the branch, dates, breaks, night service and public holiday arrangements. Keep unsourced information unknown."
+  },
+  "最近 30 份維護草稿": {
+    "zh-Hant-HK": "最近 30 份維護草稿",
+    "zh-Hans": "最近 30 份维护草稿",
+    "en": "Latest 30 maintenance drafts"
+  },
+  "以此草稿建立修訂": {
+    "zh-Hant-HK": "以此草稿建立修訂",
+    "zh-Hans": "以此草稿建立修订",
+    "en": "Create a revision from this draft"
+  },
+  "儲存草稿不會改動正式診所。發布、回復正式版本及假期例外套用，仍須獨立核實及授權。": {
+    "zh-Hant-HK": "儲存草稿不會改動正式診所。發布、回復正式版本及假期例外套用，仍須獨立核實及授權。",
+    "zh-Hans": "保存草稿不会改动正式诊所。发布、恢复正式版本及应用假期例外，仍须独立核实及授权。",
+    "en": "Saving a draft does not change live clinics. Publishing, restoring live versions and applying holiday exceptions need separate verification and authorization."
+  },
+  "核實紀錄": {
+    "zh-Hant-HK": "核實紀錄",
+    "zh-Hans": "核实记录",
+    "en": "Verification records"
+  },
+  "核實依據": {
+    "zh-Hant-HK": "核實依據",
+    "zh-Hans": "核实依据",
+    "en": "Verification evidence"
+  },
+  "官方來源、核實日期及更改原因": {
+    "zh-Hant-HK": "官方來源、核實日期及更改原因",
+    "zh-Hans": "官方来源、核实日期及更改原因",
+    "en": "Official source, verification date and reason"
+  },
+  "營業時間 JSON": {
+    "zh-Hant-HK": "營業時間 JSON",
+    "zh-Hans": "营业时间 JSON",
+    "en": "Opening hours JSON"
+  },
+  "只接受現有 ClinicAvailability 格式及有效核實期。不會自動延長資料有效期，亦不會直接發布。": {
+    "zh-Hant-HK": "只接受現有 ClinicAvailability 格式及有效核實期。不會自動延長資料有效期，亦不會直接發布。",
+    "zh-Hans": "仅接受现有 ClinicAvailability 格式及有效核实期。不会自动延长资料有效期，也不会直接发布。",
+    "en": "Use the current ClinicAvailability format and a valid verification period. Expiry dates are not extended automatically and drafts are not published."
+  },
+  "維護草稿": {
+    "zh-Hant-HK": "維護草稿",
+    "zh-Hans": "维护草稿",
+    "en": "Maintenance draft"
+  },
+  "儲存草稿": {
+    "zh-Hant-HK": "儲存草稿",
+    "zh-Hans": "保存草稿",
+    "en": "Save draft"
+  },
+  "檢視缺漏、過期資料及核實草稿": {
+    "zh-Hant-HK": "檢視缺漏、過期資料及核實草稿",
+    "zh-Hans": "查看缺失、过期资料及核实草稿",
+    "en": "Review gaps, expired information and verification drafts"
+  }
+}

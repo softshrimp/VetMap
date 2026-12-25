@@ -2,6 +2,7 @@ import SwiftUI
 import StoreKit
 
 struct PremiumView: View {
+    @Environment(\.appReduceMotion) private var reduceMotion
     @State private var viewModel = PremiumViewModel()
     @State private var featureVisibility: [Bool] = Array(repeating: false, count: 6)
     @State private var crownBounce = false
@@ -66,10 +67,16 @@ struct PremiumView: View {
                     .frame(width: 84, height: 84)
                     .shadow(color: warmAmber.opacity(0.5), radius: 16, y: 8)
 
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 38, weight: .medium))
-                    .foregroundStyle(.white)
-                    .symbolEffect(.bounce, options: .speed(0.6), value: crownBounce)
+                if reduceMotion {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 38, weight: .medium))
+                        .foregroundStyle(.white)
+                } else {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 38, weight: .medium))
+                        .foregroundStyle(.white)
+                        .symbolEffect(.bounce, options: .speed(0.6), value: crownBounce)
+                }
             }
             .padding(.top, 20)
 

@@ -4,19 +4,31 @@ struct EmptyStateView: View {
     let icon: String
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
+    var actionIcon: String = "arrow.clockwise"
     var action: (label: LocalizedStringKey, action: () -> Void)?
 
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.title)
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 56, height: 56)
-                .background(
-                    AppTheme.primary.opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                )
-                .accessibilityHidden(true)
+        VStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [AppTheme.primary.opacity(0.16), AppTheme.primary.opacity(0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 64, height: 64)
+
+                Circle()
+                    .stroke(AppTheme.primary.opacity(0.24), lineWidth: 1.25)
+                    .frame(width: 64, height: 64)
+
+                Image(systemName: icon)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(AppTheme.primary)
+            }
+            .accessibilityHidden(true)
 
             Text(title)
                 .font(.headline)
@@ -25,15 +37,25 @@ struct EmptyStateView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .lineSpacing(2)
 
             if let action {
-                Button(action: action.action) {
-                    Label(action.label, systemImage: "arrow.clockwise")
+                Button {
+                    Haptics.light()
+                    action.action()
+                } label: {
+                    Label(action.label, systemImage: actionIcon)
                         .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 20)
+                        .frame(minHeight: 44)
+                        .background(
+                            AppTheme.primary,
+                            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+                        )
+                        .shadow(color: AppTheme.primary.opacity(0.20), radius: 6, y: 2)
                 }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-                .tint(AppTheme.primary)
+                .buttonStyle(.appCard)
                 .padding(.top, 4)
             }
         }
@@ -56,7 +78,7 @@ extension EmptyStateView {
         EmptyStateView(
             icon: "text.bubble",
             title: "尚無評價",
-            subtitle: "成為第一個分享的吧！"
+            subtitle: "成為第一位分享的主人"
         )
     }
 
@@ -64,7 +86,7 @@ extension EmptyStateView {
         EmptyStateView(
             icon: "doc.text",
             title: "尚無報價記錄",
-            subtitle: "成為第一個分享的吧！"
+            subtitle: "分享實際收費，幫其他主人更有預算"
         )
     }
 
@@ -72,7 +94,7 @@ extension EmptyStateView {
         EmptyStateView(
             icon: "heart",
             title: "尚未收藏任何內容",
-            subtitle: "瀏覽診所與好物，將喜愛的內容收藏於此"
+            subtitle: "收藏常用診所同服務，隨時快速查看"
         )
     }
 

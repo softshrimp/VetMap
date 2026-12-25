@@ -1,12 +1,14 @@
 "use strict";
 
 const {HttpsError} = require("firebase-functions/v2/https");
+const {FieldValue} = require("firebase-admin/firestore");
 
 const OWNED_COLLECTIONS = [
   ["submissions", "authorId"],
   ["quotes", "userId"],
   ["clinics", "reportedBy"],
   ["reports", "reporterId"],
+  ["clinicAvailabilityDrafts", "createdBy"],
 ];
 
 const STORAGE_PREFIXES = [
@@ -56,6 +58,43 @@ async function deleteMatchingDocuments(db, collectionName, field, uid) {
 
 async function purgeUserDataForUID({db, bucket, uid}) {
   const deletionCounts = {};
+
+  // Private pet profiles must be purged before the Auth account disappears.
+  // Owners delete the complete pet space; family members only relinquish access.
+  const ownedPets = await db.collection("petProfiles")
+      .where("ownerId", "==", uid).get();
+  for (const pet of ownedPets.docs) {
+    await pet.ref.update({deletionRequestedAt: FieldValue.serverTimestamp()});
+    await db.collection("petShareInvites").doc(pet.id).delete();
+    await bucket.deleteFiles({prefix: `petProfiles/${pet.id}/`, force: true});
+    await db.recursiveDelete(pet.ref);
+  }
+  deletionCounts.ownedPets = ownedPets.size;
+  const sharedPets = await db.collection("petProfiles")
+      .where("memberIds", "array-contains", uid).get();
+  for (const pet of sharedPets.docs) {
+    await db.runTransaction(async (transaction) => {
+      const current = await transaction.get(pet.ref);
+      if (!current.exists) return;
+      transaction.update(pet.ref, {
+        memberIds: FieldValue.arrayRemove(uid),
+        editorIds: FieldValue.arrayRemove(uid),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+    });
+    // Preserve the remaining family's shared records, but remove the deleted
+    // account identifier from authorship/completion metadata.
+    for (const collection of ["visits", "expenses", "reminders", "attachments"]) {
+      for (const field of ["createdBy", "updatedBy", "completedBy"]) {
+        const records = await pet.ref.collection(collection)
+            .where(field, "==", uid).get();
+        for (const record of records.docs) {
+          await record.ref.update({[field]: "deleted-account"});
+        }
+      }
+    }
+  }
+  deletionCounts.sharedPetMemberships = sharedPets.size;
 
   for (const [collectionName, ownerField] of OWNED_COLLECTIONS) {
     const deletedCount = await deleteMatchingDocuments(

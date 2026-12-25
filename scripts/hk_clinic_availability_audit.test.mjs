@@ -40,8 +40,12 @@ function buildDocuments(values, expectation) {
   }));
 }
 
-function expectation(values, availabilityState) {
-  return buildAvailabilityExpectation({...values, availabilityState});
+function expectation(
+  values,
+  availabilityState,
+  now = new Date("2026-09-15T12:00:00+08:00"),
+) {
+  return buildAvailabilityExpectation({...values, availabilityState, now});
 }
 
 test("CLI defaults fail-closed to deployed-v1", () => {
@@ -130,6 +134,19 @@ test("post-apply-v3 rejects an expired v3 verification window", async () => {
   assert.throws(
     () => expectation(values, "post-apply-v3"),
     /verification window is stale or overlong/,
+  );
+});
+
+test("fail-closed stale guard rejects expired deployed-v1 and post-apply-v2 plans", async () => {
+  const values = await fixtures();
+  const staleNow = new Date("2026-11-27T00:00:00+08:00");
+  assert.throws(
+    () => expectation(values, "deployed-v1", staleNow),
+    /deployed-v1: selected availability plan is stale\./,
+  );
+  assert.throws(
+    () => expectation(values, "post-apply-v2", staleNow),
+    /post-apply-v2: selected availability plan is stale\./,
   );
 });
 

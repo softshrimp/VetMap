@@ -3,43 +3,67 @@ import SwiftUI
 struct ClinicSearchField: View {
     @Binding var text: String
     var placeholder: String
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
+    @FocusState private var isFocused: Bool
 
     var body: some View {
+        let isDark = colorScheme == .dark
+        let focusTint = isDark ? AppTheme.primaryDarkText : AppTheme.primary
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(isFocused ? focusTint : .secondary)
                 .accessibilityHidden(true)
 
             TextField(placeholder, text: $text)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
+                .focused($isFocused)
 
             if !text.isEmpty {
                 Button {
-                    text = ""
+                    Haptics.light()
+                    withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
+                        text = ""
+                    }
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.secondary)
-                        .frame(width: 28, height: 28)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("清除搜尋")
+                .appPop()
             }
         }
         .font(.subheadline)
+        .appSnappyMotion(value: text.isEmpty)
+        .appSnappyMotion(value: isFocused)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
-        .background(Color(.systemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+        .background(AppTheme.cardFill(for: colorScheme).opacity(0.95), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
+                .stroke(isFocused ? focusTint.opacity(0.55) : AppTheme.hairline, lineWidth: isFocused ? 1.5 : 1)
         )
+        .shadow(
+            color: isFocused ? AppTheme.primary.opacity(0.12) : .black.opacity(0.03),
+            radius: isFocused ? 6 : 3,
+            y: 1
+        )
+        .contentShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+        .onTapGesture {
+            isFocused = true
+        }
     }
 }
 
 struct ClinicFilterControls: View {
     @Binding var filter: ClinicSearchFilter
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -50,19 +74,21 @@ struct ClinicFilterControls: View {
 
                     if filter.isActive {
                         clearButton
+                            .appPop()
                     }
                 }
                 .padding(.vertical, 1)
             }
             .scrollClipDisabled()
-
-            if let limitationMessage = filter.availability.limitationMessage {
-                Label(limitationMessage, systemImage: "info.circle")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityLabel(limitationMessage)
-            }
+        }
+        .appSnappyMotion(value: filter.isActive)
+        .appSnappyMotion(value: filter.availability)
+        .appSnappyMotion(value: filter.region)
+        .onChange(of: filter.availability) { _, _ in
+            Haptics.selection()
+        }
+        .onChange(of: filter.region) { _, _ in
+            Haptics.selection()
         }
     }
 
@@ -106,41 +132,52 @@ struct ClinicFilterControls: View {
 
     private var clearButton: some View {
         Button {
-            filter = ClinicSearchFilter()
+            Haptics.light()
+            withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
+                filter = ClinicSearchFilter()
+            }
         } label: {
             Image(systemName: "xmark")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: 44, height: 44)
-                .background(Color(.systemBackground).opacity(0.94), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+                .background(AppTheme.cardFill(for: colorScheme).opacity(0.95), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
                         .stroke(AppTheme.hairline, lineWidth: 1)
                 )
+                .shadow(color: .black.opacity(0.04), radius: 4, y: 2)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.appCard)
         .accessibilityLabel("清除篩選")
     }
 }
 
 struct ClinicAvailabilityBadge: View {
+    @Environment(\.colorScheme) private var colorScheme
     let clinic: VetClinic
     var compact = false
 
     var body: some View {
+        let isDark = colorScheme == .dark
         TimelineView(.periodic(from: .now, by: 60)) { context in
             if let label = clinic.availabilityLabel(at: context.date) {
+                let tint = foregroundStyle(at: context.date)
                 Label(label, systemImage: systemImage(at: context.date))
+                    .contentTransition(.symbolEffect(.replace))
                     .font(compact ? .caption2.weight(.semibold) : .caption.weight(.semibold))
-                    .foregroundStyle(foregroundStyle(at: context.date))
+                    .foregroundStyle(tint)
                     .padding(.horizontal, compact ? 7 : 9)
                     .padding(.vertical, compact ? 4 : 5)
                     .background(
-                        foregroundStyle(at: context.date).opacity(0.12),
+                        tint.opacity(isDark ? 0.22 : 0.12),
                         in: Capsule()
                     )
                     .lineLimit(1)
+                    .minimumScaleFactor(0.9)
                     .accessibilityLabel(label)
+                    .appPop()
+                    .appMotion(value: label)
             }
         }
     }
@@ -161,24 +198,27 @@ struct ClinicAvailabilityBadge: View {
     private func foregroundStyle(at date: Date) -> Color {
         switch clinic.operatingStatus(at: date) {
         case .open24Hours, .open:
-            return AppTheme.primary
+            return .green
         case .closed where clinic.hasCurrentNightService(at: date):
-            return AppTheme.accent
+            return AppTheme.chipForeground(for: AppTheme.accent, colorScheme: colorScheme)
         case .closed, .unavailable:
-            return .gray
+            return colorScheme == .dark ? Color.white.opacity(0.68) : Color.gray
         }
     }
 }
 
 private struct ClinicFilterChip: View {
+    @Environment(\.colorScheme) private var colorScheme
     let title: String
     let systemImage: String
     let isActive: Bool
     let showsChevron: Bool
 
     var body: some View {
+        let iconTint = colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary
         HStack(spacing: 6) {
             Image(systemName: systemImage)
+                .foregroundStyle(isActive ? .white : iconTint)
                 .accessibilityHidden(true)
 
             Text(title)
@@ -187,21 +227,29 @@ private struct ClinicFilterChip: View {
             if showsChevron {
                 Image(systemName: "chevron.down")
                     .font(.caption2.weight(.bold))
+                    .foregroundStyle(isActive ? .white.opacity(0.9) : .secondary)
                     .accessibilityHidden(true)
             }
         }
         .font(.subheadline)
         .lineLimit(1)
+        .minimumScaleFactor(0.9)
         .foregroundStyle(isActive ? .white : .primary)
         .padding(.horizontal, 12)
         .frame(minHeight: 44)
         .background(
-            isActive ? AppTheme.primary : Color(.systemBackground).opacity(0.94),
+            isActive ? AppTheme.primary : AppTheme.cardFill(for: colorScheme).opacity(0.96),
             in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
         )
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
                 .stroke(isActive ? AppTheme.primary.opacity(0.35) : AppTheme.hairline, lineWidth: 1)
         )
+        .shadow(
+            color: isActive ? AppTheme.primary.opacity(0.22) : .black.opacity(0.04),
+            radius: isActive ? 6 : 4,
+            y: 2
+        )
+        .appSnappyMotion(value: isActive)
     }
 }

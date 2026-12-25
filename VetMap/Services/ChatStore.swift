@@ -18,6 +18,10 @@ final class ChatStore: ObservableObject {
     @Published private(set) var errorMessage: String?
     @Published private(set) var conversationLoadError: String?
     @Published private(set) var messageLoadError: String?
+    @Published private(set) var deviceStates: [String: ChatConversationDeviceState] = [:]
+    @Published private(set) var deviceStateError: String?
+
+    private let devicePreferences = ChatDevicePreferencesStore.shared
 
     private var conversationsListener: ListenerRegistration?
     private var messagesListener: ListenerRegistration?
@@ -50,6 +54,7 @@ final class ChatStore: ObservableObject {
             stopObservingMessages()
         }
         conversationsOwnerUserID = uid
+        prepareDevicePreferences(userID: uid)
         observedConversationsUserID = uid
         conversationLoadError = nil
         conversationsAreLoading = true
@@ -165,6 +170,83 @@ final class ChatStore: ObservableObject {
         conversationsAreLoading = false
         messagesAreLoading = false
         isSending = false
+        devicePreferences.clearSession()
+        deviceStates = [:]
+        deviceStateError = nil
+    }
+
+    func prepareDevicePreferences(userID: String) {
+        guard currentUser?.uid == userID else { return }
+        do {
+            try devicePreferences.activate(userID: userID)
+            deviceStates = devicePreferences.conversations
+            deviceStateError = nil
+        } catch {
+            deviceStates = [:]
+            deviceStateError = String(localized: "未能讀取本機對話設定；草稿暫時不會儲存。")
+            recordForDiagnostics(error, domain: "ChatStore.loadDevicePreferences")
+        }
+    }
+
+    func deviceState(for conversationID: String) -> ChatConversationDeviceState {
+        guard currentUser?.uid == devicePreferences.ownerUserID else {
+            return ChatConversationDeviceState()
+        }
+        return deviceStates[conversationID] ?? ChatConversationDeviceState()
+    }
+
+    func saveDraft(_ draft: String, retryBody: String?, conversationID: String, userID: String) {
+        updateDeviceState(conversationID: conversationID, userID: userID) { state in
+            state.draft = draft
+            state.retryBody = retryBody
+        }
+    }
+
+    func setMuted(_ muted: Bool, conversationID: String, userID: String) {
+        updateDeviceState(conversationID: conversationID, userID: userID) { $0.isMuted = muted }
+    }
+
+    func isUnread(_ conversation: ChatConversation, userID: String) -> Bool {
+        guard currentUser?.uid == userID,
+              devicePreferences.ownerUserID == userID,
+              conversation.lastSenderId != userID else { return false }
+        let state = deviceState(for: conversation.id)
+        return state.lastReadMessageID != conversation.lastMessageId
+            && conversation.lastMessageAt >= (state.lastReadAt ?? .distantPast)
+    }
+
+    func markVisibleMessagesRead(conversationID: String, userID: String) {
+        guard observedMessagesUserID == userID,
+              observedConversationID == conversationID,
+              let latestMessage = messages.last else { return }
+        let previous = deviceState(for: conversationID)
+        guard previous.lastReadMessageID != latestMessage.id,
+              latestMessage.sentAt >= (previous.lastReadAt ?? .distantPast) else { return }
+        updateDeviceState(conversationID: conversationID, userID: userID) { state in
+            state.lastReadMessageID = latestMessage.id
+            state.lastReadAt = latestMessage.sentAt
+        }
+    }
+
+    private func updateDeviceState(
+        conversationID: String,
+        userID: String,
+        update: (inout ChatConversationDeviceState) -> Void
+    ) {
+        guard currentUser?.uid == userID,
+              devicePreferences.ownerUserID == userID,
+              ChatConversationID.isSafeDocumentID(conversationID) else { return }
+        var state = devicePreferences.state(for: conversationID)
+        update(&state)
+        guard state != devicePreferences.state(for: conversationID) else { return }
+        do {
+            try devicePreferences.update(state, conversationID: conversationID, userID: userID)
+            deviceStates = devicePreferences.conversations
+            deviceStateError = nil
+        } catch {
+            deviceStateError = String(localized: "未能儲存本機草稿或對話設定，請稍後再試。")
+            recordForDiagnostics(error, domain: "ChatStore.saveDevicePreferences")
+        }
     }
 
     func send(
@@ -183,7 +265,9 @@ final class ChatStore: ObservableObject {
         }
 
         isSending = true
-        defer { isSending = false }
+        defer {
+            if currentUser?.uid == user.uid { isSending = false }
+        }
 
         let now = Date()
         let messageID = db.collection("conversations")
@@ -203,6 +287,7 @@ final class ChatStore: ObservableObject {
         let existingConversations = try await db.collection("conversations")
             .whereField("participantIds", arrayContains: user.uid)
             .getDocuments()
+        guard currentUser?.uid == user.uid else { throw FirebaseError.authenticationRequired }
         let conversationExists = existingConversations.documents.contains {
             $0.documentID == canonicalID
         }
@@ -246,10 +331,11 @@ final class ChatStore: ObservableObject {
 
         do {
             try await batch.commit()
+            guard currentUser?.uid == user.uid else { throw FirebaseError.authenticationRequired }
             errorMessage = nil
             return canonicalID
         } catch {
-            record(error, domain: "ChatStore.send")
+            if currentUser?.uid == user.uid { record(error, domain: "ChatStore.send") }
             throw error
         }
     }
@@ -328,6 +414,8 @@ final class ChatStore: ObservableObject {
     @Published private(set) var errorMessage: String?
     @Published private(set) var conversationLoadError: String?
     @Published private(set) var messageLoadError: String?
+    @Published private(set) var deviceStates: [String: ChatConversationDeviceState] = [:]
+    @Published private(set) var deviceStateError: String?
 
     func observeConversations() {}
     func stopObservingConversations() {}
@@ -348,6 +436,12 @@ final class ChatStore: ObservableObject {
     func deleteMessage(_ message: ChatMessage) async throws { throw FirebaseError.notConfigured }
     func reportMessage(_ message: ChatMessage, reason: String) async throws { throw FirebaseError.notConfigured }
     func block(_ userID: String) async throws { throw FirebaseError.notConfigured }
+    func prepareDevicePreferences(userID: String) {}
+    func deviceState(for conversationID: String) -> ChatConversationDeviceState { ChatConversationDeviceState() }
+    func saveDraft(_ draft: String, retryBody: String?, conversationID: String, userID: String) {}
+    func setMuted(_ muted: Bool, conversationID: String, userID: String) {}
+    func isUnread(_ conversation: ChatConversation, userID: String) -> Bool { false }
+    func markVisibleMessagesRead(conversationID: String, userID: String) {}
 }
 #endif
 

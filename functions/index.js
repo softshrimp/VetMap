@@ -8,6 +8,7 @@ const {
   authenticatedUserID,
   purgeUserDataForUID,
 } = require("./purge-user-data");
+const petSharing = require("./pet-sharing");
 
 initializeApp();
 
@@ -21,3 +22,13 @@ exports.purgeUserData = onCall({region: REGION}, async (request) => {
     uid,
   });
 });
+
+// Source-only next-release endpoints. Deployment is a separate approval gate.
+for (const name of [
+  "createPetInvite", "inspectPetInvite", "acceptPetInvite", "revokePetInvite",
+  "changePetMember", "deletePetProfile",
+]) {
+  exports[name] = onCall({region: REGION, maxInstances: 10}, async (request) => {
+    return petSharing[name]({db: getFirestore(), bucket: getStorage().bucket(), request});
+  });
+}

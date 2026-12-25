@@ -4,6 +4,8 @@ struct ReviewListView: View {
     let clinic: VetClinic
 
     @ObservedObject private var auth = AuthViewModel.shared
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Namespace private var sortNamespace
     @State private var viewModel: ReviewViewModel
     @State private var chatTarget: ChatTarget?
     @State private var showLogin = false
@@ -45,15 +47,17 @@ struct ReviewListView: View {
                             fill: AppTheme.warning.opacity(0.12),
                             stroke: AppTheme.warning.opacity(0.22)
                         )
+                        .appBanner()
                 }
 
                 if viewModel.sortedReviews.isEmpty {
                     emptyState
+                        .appReveal()
                 } else {
                     reviewCountSummary
 
                     LazyVStack(spacing: 10) {
-                        ForEach(viewModel.sortedReviews) { review in
+                        ForEach(Array(viewModel.sortedReviews.enumerated()), id: \.element.id) { index, review in
                             ReviewRowView(
                                 review: review,
                                 currency: currency,
@@ -82,15 +86,26 @@ struct ReviewListView: View {
                                     )
                                 } : nil
                             )
+                            .appStaggeredEntrance(index: index)
+                            .transition(publicRowTransition)
                         }
                     }
+                    // The final blocked/removed row must not linger when the
+                    // entire results branch is replaced by the empty state.
+                    .transition(.identity)
                 }
+            }
+            .appMotion(value: viewModel.storageError)
+            .appSnappyMotion(value: viewModel.sortOrder)
+            .appMotion(value: viewModel.sortedReviews.map(\.id))
+            .onChange(of: viewModel.sortOrder) { _, _ in
+                Haptics.selection()
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .padding(.bottom, 24)
         }
-        .background(AppTheme.screenBackground)
+        .organicBackground()
         .refreshable {
             await viewModel.loadReviews()
         }
@@ -135,28 +150,61 @@ struct ReviewListView: View {
             && !ModerationStore.shared.blockedUserIDs.contains(review.userId)
     }
 
-    private var sortPicker: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("排序方式")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
+    private var publicRowTransition: AnyTransition {
+        .asymmetric(
+            insertion: reduceMotion
+                ? .opacity
+                : .opacity.combined(with: .offset(y: 8)),
+            removal: .identity
+        )
+    }
 
-            Picker("排序", selection: $viewModel.sortOrder) {
+    private var sortPicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
                 ForEach(ReviewSortOrder.allCases, id: \.self) { order in
-                    Text(order.rawValue).tag(order)
+                    let isSelected = viewModel.sortOrder == order
+                    Button {
+                        Haptics.selection()
+                        withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
+                            viewModel.sortOrder = order
+                        }
+                    } label: {
+                        Text(order.rawValue)
+                            .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                            .lineLimit(1)
+                            .foregroundStyle(isSelected ? .white : AppTheme.accent)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .background {
+                                if isSelected {
+                                    Capsule()
+                                        .fill(AppTheme.primary)
+                                        .matchedGeometryEffect(id: "activeReviewSortPill", in: sortNamespace)
+                                        .shadow(color: AppTheme.primary.opacity(0.24), radius: 5, y: 2)
+                                } else {
+                                    Capsule()
+                                        .fill(AppTheme.accent.opacity(0.11))
+                                }
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
-            .pickerStyle(.segmented)
         }
-        .padding(12)
-        .appCard()
     }
 
     private var reviewCountSummary: some View {
         HStack {
             Label("共 \(viewModel.sortedReviews.count) 則評價", systemImage: "text.bubble.fill")
-                .font(.footnote.weight(.medium))
+                .font(.caption.weight(.medium))
+                .monospacedDigit()
                 .foregroundStyle(.secondary)
+                .contentTransition(.numericText())
+                .appSnappyMotion(value: viewModel.sortedReviews.count)
 
             Spacer()
         }
@@ -164,26 +212,7 @@ struct ReviewListView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "text.bubble")
-                .font(.title)
-                .foregroundStyle(AppTheme.primary)
-                .frame(width: 56, height: 56)
-                .background(
-                    AppTheme.primary.opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                )
-
-            Text("暫無評價")
-                .font(.headline)
-
-            Text("成為第一位分享經驗的寵物主人")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity)
-        .appCard()
+        EmptyStateView.noReviews
     }
 
     private var authenticationPhase: CommunityAuthenticationPhase {

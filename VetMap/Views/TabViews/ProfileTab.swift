@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// App-wide feature flags. Premium/IAP is hidden for the free v1 launch because
 /// no subscription products are configured in App Store Connect yet. Flip to
@@ -11,12 +12,14 @@ enum FeatureFlags {
 }
 
 struct ProfileTab: View {
+    @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var authViewModel = AuthViewModel.shared
     @ObservedObject private var admin = AdminViewModel.shared
     @ObservedObject private var favorites = ClinicFavoritesStore.shared
     @ObservedObject private var catalogFavorites = CatalogFavoritesStore.shared
     @State private var showLogin = false
     @State private var showSignOutAlert = false
+    @State private var showOfflineContacts = false
 
     var body: some View {
         NavigationStack {
@@ -31,10 +34,13 @@ struct ProfileTab: View {
                 }
             }
             .navigationTitle("我的")
-            .background(AppTheme.screenBackground)
+            .organicBackground()
         }
         .fullScreenCover(isPresented: $showLogin) {
             LoginView(authViewModel: authViewModel)
+        }
+        .sheet(isPresented: $showOfflineContacts) {
+            EmergencyContactsView()
         }
         .onChange(of: authViewModel.authState) { _, newState in
             if newState == .signedIn {
@@ -76,63 +82,132 @@ struct ProfileTab: View {
     // MARK: - Signed Out
 
     private var signedOutView: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        ScrollView {
+            VStack(spacing: 16) {
+                VStack(spacing: 16) {
+                    ZStack {
+                        Circle()
+                            .fill(AppTheme.primary.opacity(colorScheme == .dark ? 0.24 : 0.12))
+                            .frame(width: 72, height: 72)
 
-            Image(systemName: "pawprint.circle")
-                .font(.system(size: 64))
-                .foregroundStyle(AppTheme.primary.opacity(0.6))
+                        Circle()
+                            .stroke((colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary).opacity(0.32), lineWidth: 1.25)
+                            .frame(width: 72, height: 72)
 
-            VStack(spacing: 8) {
-                Text("登入以解鎖完整功能")
-                    .font(.title3.weight(.semibold))
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 30, weight: .semibold))
+                            .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+                    }
+                    .accessibilityHidden(true)
 
-                Text("收藏診所同服務、投稿評論、分享報價")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+                    VStack(spacing: 6) {
+                        Text("登入以解鎖完整功能")
+                            .font(.title3.weight(.bold))
 
-            Button {
-                showLogin = true
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "person.fill")
-                    Text("登入 / 註冊")
-                        .fontWeight(.semibold)
+                        Text("收藏診所同服務、投稿評論、分享報價")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+
+                    Button {
+                        Haptics.light()
+                        showLogin = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "person.fill")
+                            Text("登入 / 註冊")
+                                .fontWeight(.semibold)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .foregroundStyle(.white)
+                        .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+                    }
+                    .buttonStyle(.appCard)
+                    .accessibilityLabel("登入或註冊")
+                    .accessibilityHint("開啟登入頁面")
                 }
+                .padding(20)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
-            }
-            .foregroundStyle(.white)
-            .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .padding(.horizontal, 40)
-            .accessibilityLabel("登入或註冊")
-            .accessibilityHint("開啟登入頁面")
+                .background(
+                    LinearGradient(
+                        colors: [AppTheme.primary.opacity(0.08), .clear],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ),
+                    in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+                )
+                .appCard()
 
-            NavigationLink {
-                SupportContactView()
-            } label: {
-                Label("支援與聯絡", systemImage: "questionmark.circle")
-                    .font(.subheadline.weight(.semibold))
-            }
+                VStack(spacing: 0) {
+                    Button {
+                        Haptics.light()
+                        showOfflineContacts = true
+                    } label: {
+                        signedOutMenuRow("離線診所聯絡卡", systemImage: "phone.arrow.up.right")
+                    }
+                    .buttonStyle(.plain)
 
-            NavigationLink {
-                SupportDeveloperView()
-            } label: {
-                Label("支持開發", systemImage: "cup.and.saucer.fill")
-                    .font(.subheadline.weight(.semibold))
-            }
+                    Divider().padding(.leading, 48)
 
-            NavigationLink {
-                AboutVetMapView()
-            } label: {
-                Label("關於 VetMap", systemImage: "info.circle")
-                    .font(.subheadline.weight(.semibold))
+                    NavigationLink {
+                        SupportContactView()
+                    } label: {
+                        signedOutMenuRow("支援與聯絡", systemImage: "questionmark.circle")
+                    }
+                    .buttonStyle(.plain)
+
+                    Divider().padding(.leading, 48)
+
+                    NavigationLink {
+                        SupportDeveloperView()
+                    } label: {
+                        signedOutMenuRow("支持開發", systemImage: "cup.and.saucer.fill")
+                    }
+                    .buttonStyle(.plain)
+
+                    Divider().padding(.leading, 48)
+
+                    NavigationLink {
+                        AboutVetMapView()
+                    } label: {
+                        signedOutMenuRow("關於 VetMap", systemImage: "info.circle")
+                    }
+                    .buttonStyle(.plain)
+                }
+                .appCard()
             }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 40)
+        }
+        .organicBackground()
+    }
+
+    private func signedOutMenuRow(_ title: LocalizedStringKey, systemImage: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
 
             Spacer()
+
+            Image(systemName: "chevron.forward")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
         }
-        .padding(.bottom, 40)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 50)
+        .contentShape(Rectangle())
     }
 
     // MARK: - Signed In
@@ -141,6 +216,25 @@ struct ProfileTab: View {
         List {
             Section {
                 userHeader
+            }
+
+            Section("我的毛孩與投稿") {
+                NavigationLink {
+                    PetCareHomeView()
+                } label: {
+                    Label("寵物照顧", systemImage: "pawprint.fill")
+                }
+                NavigationLink {
+                    MyContributionsView()
+                } label: {
+                    Label("我的投稿與更正", systemImage: "text.badge.checkmark")
+                }
+                Button {
+                    Haptics.light()
+                    showOfflineContacts = true
+                } label: {
+                    Label("離線診所聯絡卡", systemImage: "phone.arrow.up.right")
+                }
             }
 
             Section("我的收藏") {
@@ -155,8 +249,12 @@ struct ProfileTab: View {
                                 Text("\(favorites.clinicIDs.count)")
                                     .font(.caption.weight(.semibold))
                                     .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                                    .contentTransition(.numericText())
+                                    .appPop()
                             }
                         }
+                        .appMotion(value: favorites.clinicIDs.count)
                     } icon: {
                         Image(systemName: "building.2.fill")
                     }
@@ -174,8 +272,12 @@ struct ProfileTab: View {
                                     Text("\(catalogFavorites.itemIDs.count)")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(.secondary)
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
+                                        .appPop()
                                 }
                             }
+                            .appMotion(value: catalogFavorites.itemIDs.count)
                         } icon: {
                             Image(systemName: "shippingbox.fill")
                         }
@@ -195,12 +297,16 @@ struct ProfileTab: View {
                                     Spacer()
                                     Text("\(ModerationStore.shared.totalPendingCount)")
                                         .font(.caption.weight(.bold))
+                                        .monospacedDigit()
+                                        .contentTransition(.numericText())
                                         .foregroundStyle(.white)
                                         .padding(.horizontal, 7)
                                         .padding(.vertical, 2)
                                         .background(AppTheme.warning, in: Capsule())
+                                        .appPop()
                                 }
                             }
+                            .appSnappyMotion(value: ModerationStore.shared.totalPendingCount)
                         } icon: {
                             Image(systemName: "shield.lefthalf.filled")
                         }
@@ -271,6 +377,7 @@ struct ProfileTab: View {
 
             Section {
                 Button(role: .destructive) {
+                    Haptics.warning()
                     showSignOutAlert = true
                 } label: {
                     HStack {
@@ -285,9 +392,12 @@ struct ProfileTab: View {
             }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .organicBackground()
         .alert("確認登出", isPresented: $showSignOutAlert) {
             Button("取消", role: .cancel) {}
             Button("登出", role: .destructive) {
+                Haptics.medium()
                 authViewModel.signOut()
             }
         } message: {
@@ -301,7 +411,7 @@ struct ProfileTab: View {
         HStack(spacing: 14) {
             Image(systemName: "person.crop.circle.fill")
                 .font(.system(size: 52))
-                .foregroundStyle(AppTheme.primary)
+                .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
                 .frame(width: 60, height: 60)
 
             VStack(alignment: .leading, spacing: 4) {
@@ -420,6 +530,8 @@ private struct ClinicFavoritesView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .organicBackground()
         .navigationTitle("收藏診所")
         .toolbar {
             if !favoriteClinics.isEmpty {
@@ -436,6 +548,7 @@ private struct ClinicFavoritesView: View {
     }
 
     private func removeFavorites(at offsets: IndexSet) {
+        Haptics.medium()
         let clinicIDs = offsets.compactMap { index in
             favoriteClinics.indices.contains(index) ? favoriteClinics[index].id : nil
         }
@@ -451,6 +564,7 @@ private struct CatalogFavoritesView: View {
     @ObservedObject private var favorites = CatalogFavoritesStore.shared
     @State private var productViewModel = ProductViewModel()
     @State private var insuranceViewModel = InsuranceViewModel()
+    @State private var showRemoveUnavailableAlert = false
 
     private var savedServices: [PetProduct] {
         let productsByID = Dictionary(
@@ -557,7 +671,8 @@ private struct CatalogFavoritesView: View {
                     .foregroundStyle(.secondary)
 
                     Button("移除無法顯示的收藏", role: .destructive) {
-                        removeUnavailableItems()
+                        Haptics.warning()
+                        showRemoveUnavailableAlert = true
                     }
                 } footer: {
                     Text("目錄項目可能因資料到期、下架或識別碼更新而暫時不可用。")
@@ -570,6 +685,17 @@ private struct CatalogFavoritesView: View {
             if hasVisibleItems {
                 EditButton()
             }
+        }
+        .confirmationDialog(
+            "確定要移除 \(unavailableItemIDs.count) 項目前無法顯示的收藏嗎？",
+            isPresented: $showRemoveUnavailableAlert,
+            titleVisibility: .visible
+        ) {
+            Button("移除收藏", role: .destructive) {
+                Haptics.medium()
+                removeUnavailableItems()
+            }
+            Button("取消", role: .cancel) {}
         }
         .refreshable { await refresh() }
         .task { await refresh() }
@@ -658,6 +784,7 @@ private struct CatalogFavoritesView: View {
         offsets: IndexSet,
         from items: [Item]
     ) where Item.ID == String {
+        Haptics.medium()
         let itemIDs = offsets.compactMap { index in
             items.indices.contains(index) ? items[index].id : nil
         }
@@ -680,7 +807,9 @@ private struct CatalogFavoritesView: View {
 
 private struct SupportContactView: View {
     private let supportURL = URL(string: "https://vetmap-app.web.app/support")!
+    private let supportEmail = "vetmap.app@gmail.com"
     private let supportEmailURL = URL(string: "mailto:vetmap.app@gmail.com")!
+    @State private var copiedEmail = false
 
     var body: some View {
         List {
@@ -694,8 +823,26 @@ private struct SupportContactView: View {
             }
 
             Section("聯絡 VetMap") {
-                Text("vetmap.app@gmail.com")
-                    .textSelection(.enabled)
+                HStack {
+                    Text("vetmap.app@gmail.com")
+                        .textSelection(.enabled)
+                    Spacer()
+                    Button {
+                        UIPasteboard.general.string = supportEmail
+                        Haptics.success()
+                        copiedEmail = true
+                    } label: {
+                        Label(
+                            copiedEmail ? "已複製" : "複製",
+                            systemImage: copiedEmail ? "checkmark.circle.fill" : "doc.on.doc"
+                        )
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(copiedEmail ? .green : AppTheme.primary)
+                        .contentTransition(.symbolEffect(.replace))
+                    }
+                    .buttonStyle(.borderless)
+                    .appSnappyMotion(value: copiedEmail)
+                }
 
                 Link(destination: supportEmailURL) {
                     Label("電郵支援", systemImage: "envelope.fill")

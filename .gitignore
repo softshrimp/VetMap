@@ -14,3 +14,6 @@ build/
 data_sources/
 .firebase/
 aso-screenshots/
+tmp/
+.playwright-mcp/
+__pycache__/

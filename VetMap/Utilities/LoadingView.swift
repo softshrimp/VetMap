@@ -18,8 +18,9 @@ struct LoadingOverlay: View {
                     .foregroundStyle(.white)
             }
             .padding(24)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         }
+        .appReveal()
     }
 }
 
@@ -36,15 +37,12 @@ struct ShimmerCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            AppTheme.surface,
-            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-        )
+        .appCard()
     }
 
     private func shimmerBlock(width: CGFloat, height: CGFloat) -> some View {
         Rectangle()
-            .fill(Color.gray.opacity(0.18))
+            .fill(Color(.tertiarySystemFill))
             .frame(maxWidth: width == .infinity ? .infinity : width, minHeight: height)
             .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous))
@@ -55,22 +53,22 @@ struct ShimmerCard: View {
 struct ShimmerRow: View {
     var body: some View {
         HStack(spacing: 12) {
-            Rectangle()
-                .fill(Color.gray.opacity(0.18))
-                .frame(width: 46, height: 46)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous))
+            Circle()
+                .fill(Color(.tertiarySystemFill))
+                .frame(width: 44, height: 44)
                 .shimmering()
 
             VStack(alignment: .leading, spacing: 6) {
                 Rectangle()
-                    .fill(Color.gray.opacity(0.18))
+                    .fill(Color(.tertiarySystemFill))
                     .frame(width: 160, height: 14)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous))
                     .shimmering()
 
                 Rectangle()
-                    .fill(Color.gray.opacity(0.18))
-                    .frame(width: 240, height: 12)
+                    .fill(Color(.tertiarySystemFill))
+                    .frame(maxWidth: 220)
+                    .frame(height: 12)
                     .clipShape(RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous))
                     .shimmering()
             }
@@ -78,7 +76,7 @@ struct ShimmerRow: View {
             Spacer()
 
             Rectangle()
-                .fill(Color.gray.opacity(0.18))
+                .fill(Color(.tertiarySystemFill))
                 .frame(width: 40, height: 16)
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous))
                 .shimmering()
@@ -89,34 +87,40 @@ struct ShimmerRow: View {
 }
 
 private struct ShimmerModifier: ViewModifier {
-    @State private var phase: CGFloat = -1
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
-        content
+        let peakOpacity = colorScheme == .dark ? 0.16 : 0.55
+        let midOpacity = colorScheme == .dark ? 0.09 : 0.35
+        return content
             .overlay {
-                GeometryReader { geometry in
-                    LinearGradient(
-                        stops: [
-                            .init(color: .clear, location: 0),
-                            .init(color: .white.opacity(0.35), location: 0.35),
-                            .init(color: .white.opacity(0.55), location: 0.5),
-                            .init(color: .white.opacity(0.35), location: 0.65),
-                            .init(color: .clear, location: 1)
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .scaleEffect(x: 1.6, y: 1, anchor: .center)
-                    .offset(x: phase * geometry.size.width)
-                    .mask(content)
+                if !reduceMotion {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { timeline in
+                        GeometryReader { geometry in
+                            let phase = timeline.date.timeIntervalSinceReferenceDate
+                                .truncatingRemainder(dividingBy: 1.5) / 1.5 * 2 - 1
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .clear, location: 0),
+                                    .init(color: .white.opacity(midOpacity), location: 0.35),
+                                    .init(color: .white.opacity(peakOpacity), location: 0.5),
+                                    .init(color: .white.opacity(midOpacity), location: 0.65),
+                                    .init(color: .clear, location: 1)
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                            .scaleEffect(x: 1.6, y: 1, anchor: .center)
+                            .offset(x: phase * geometry.size.width)
+                            .mask(content)
+                        }
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
             }
             .clipped()
-            .onAppear {
-                withAnimation(.linear(duration: 1.5).repeatForever(autoreverses: false)) {
-                    phase = 1
-                }
-            }
     }
 }
 

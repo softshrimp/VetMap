@@ -129,3 +129,21 @@ enum ChatConversationID {
         value.count <= 100 && isSafeDocumentID(value)
     }
 }
+
+struct ChatConversationDeviceState: Codable, Equatable {
+    var draft = ""
+    var retryBody: String?
+    var lastReadMessageID: String?
+    var lastReadAt: Date?
+    var isMuted = false
+}
+
+enum ChatClinicCard {
+    static func body(for clinic: VetClinic) -> String {
+        let title = String(localized: "診所名片")
+        let reminder = String(localized: "營業及接診安排請直接向診所確認。")
+        return [title, clinic.name, clinic.address, clinic.phone, reminder]
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+    }
+}

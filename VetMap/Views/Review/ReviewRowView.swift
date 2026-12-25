@@ -7,22 +7,27 @@ struct ReviewRowView: View {
     var onReport: ((String) -> Void)?
     var onBlockAuthor: (() -> Void)?
     var onMessageAuthor: (() -> Void)?
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     private static let reportReasons = ["不實內容", "冒犯性言論", "廣告或垃圾訊息", "其他"]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 10) {
+                ClinicAvatar(name: review.userName, size: 34, font: .caption)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
                     Text(review.title)
                         .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
 
                     Text(review.userName)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
 
-                Spacer()
+                Spacer(minLength: 4)
 
                 starRatingView
             }
@@ -44,6 +49,7 @@ struct ReviewRowView: View {
                                 showsCardBorder: true
                             )
                             .frame(width: 100, height: 100)
+                            .accessibilityLabel("評價相片 \(index + 1)")
                         }
                     }
                 }
@@ -57,23 +63,31 @@ struct ReviewRowView: View {
 
                 if let cost = review.cost {
                     Text(formattedCost(cost))
+                        .monospacedDigit()
                         .appChip(tint: AppTheme.primary)
                 }
 
                 if let onMarkHelpful {
                     Button {
+                        Haptics.light()
                         onMarkHelpful()
                     } label: {
                         Label("有用 (\(review.helpfulCount))", systemImage: "hand.thumbsup")
                             .font(.caption.weight(.medium))
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
                     .controlSize(.small)
                     .tint(AppTheme.warning)
+                    .appSnappyMotion(value: review.helpfulCount)
                 } else {
                     Label("\(review.helpfulCount)", systemImage: "hand.thumbsup.fill")
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
                         .appChip(tint: AppTheme.warning)
+                        .appSnappyMotion(value: review.helpfulCount)
                 }
             }
 
@@ -86,6 +100,7 @@ struct ReviewRowView: View {
 
                 Text("評分 \(review.rating)/5")
                     .font(.caption)
+                    .monospacedDigit()
                     .foregroundStyle(.tertiary)
 
                 if onReport != nil || onBlockAuthor != nil || onMessageAuthor != nil {
@@ -115,7 +130,9 @@ struct ReviewRowView: View {
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
-                            .font(.caption)
+                            .font(.subheadline)
+                            .frame(minWidth: 36, minHeight: 36)
+                            .contentShape(Circle())
                     }
                     .foregroundStyle(.tertiary)
                     .accessibilityLabel("評價操作")
@@ -132,8 +149,9 @@ struct ReviewRowView: View {
                 Image(systemName: value <= review.rating ? "star.fill" : "star")
                     .font(.caption2)
                     .foregroundStyle(AppTheme.warning)
-                    .scaleEffect(value <= review.rating ? 1.0 : 0.8)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.6).delay(Double(value) * 0.1), value: review.rating)
+                    .contentTransition(.symbolEffect(.replace))
+                    .scaleEffect(value <= review.rating || reduceMotion ? 1.0 : 0.85)
+                    .appSnappyMotion(value: review.rating)
             }
         }
         .accessibilityLabel("評分 \(review.rating) 分")

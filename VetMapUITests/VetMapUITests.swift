@@ -81,6 +81,68 @@ final class VetMapUITests: XCTestCase {
         XCTAssertTrue(result.waitForExistence(timeout: 5), "安心動物醫院 should appear in filtered results")
     }
 
+    // MARK: - ASO Screenshots
+
+    /// 自動導航各重點畫面並截圖（俾 App Store / ASO 用）。
+    /// 用 `-hasSeenOnboarding YES` 繞過 onboarding，`-UITestSuppressPrompts` 抑制權限彈窗。
+    /// 截圖以 XCTAttachment(keepAlways) 形式保存，再由 xcresulttool 匯出。
+    func testCaptureASOScreenshots() {
+        continueAfterFailure = true
+        app = XCUIApplication()
+        app.launchArguments += ["-hasSeenOnboarding", "YES", "-UITestSuppressPrompts"]
+        app.launch()
+
+        let isPhone = app.tabBars.firstMatch.waitForExistence(timeout: 8)
+
+        // 1) 地圖首頁 — 等地圖磚載入
+        sleep(4)
+        snap("01-Map")
+
+        // 2) 診所列表
+        selectSection("診所", phone: isPhone)
+        _ = app.buttons["安心動物醫院"].waitForExistence(timeout: 8)
+        sleep(1)
+        snap("02-Clinics")
+
+        // 3) 診所詳情
+        let clinic = app.buttons["安心動物醫院"]
+        if clinic.waitForExistence(timeout: 5) {
+            clinic.tap()
+            sleep(3)
+            snap("03-ClinicDetail")
+            // 關閉詳情（iPhone 用「完成」；iPad detail pane 唔使關）
+            let done = app.buttons["完成"]
+            if done.waitForExistence(timeout: 3) { done.tap() }
+            sleep(1)
+        }
+
+        // 4) 好物商店
+        selectSection("好物", phone: isPhone)
+        sleep(2)
+        snap("04-Products")
+
+        // 5) 我的 / 會員賣點
+        selectSection("我的", phone: isPhone)
+        sleep(2)
+        snap("05-Profile")
+    }
+
+    private func selectSection(_ name: String, phone: Bool) {
+        if phone {
+            let tab = app.tabBars.buttons[name]
+            if tab.waitForExistence(timeout: 5) { tab.tap() }
+        } else {
+            // iPad：sidebar 入面嘅項目
+            let item = app.buttons[name].firstMatch
+            if item.waitForExistence(timeout: 5) {
+                item.tap()
+            } else {
+                app.cells[name].firstMatch.tap()
+            }
+        }
+        sleep(1)
+    }
+
     func testAddClinicFormValidation() {
         app.tabBars.buttons["診所"].tap()
 

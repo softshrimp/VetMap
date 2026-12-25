@@ -1,0 +1,67 @@
+{
+  "appID": "6777361219",
+  "bundleID": "com.vetmap.app",
+  "version": "1.2.2",
+  "build": "57",
+  "sourceCommit": "8f696f16d98bcdb8daa08fbbacfc418223abec99",
+  "baseCommit": "0c2bfca089a0e07b80b83cdf1aabe6a4432608ca",
+  "versionID": "35fe7b88-9576-45c7-a025-41060df9dc3e",
+  "buildID": "ea4c4c2e-4e59-4c50-a01e-8d2980420dd3",
+  "buildProcessingState": "VALID",
+  "submissionID": "dc1a259a-ce1f-4153-8dea-fe4eebd7c667",
+  "submittedDate": "2026-11-07T16:03:33.894Z",
+  "submittedHongKongTime": "2026-11-08 00:03:33 HKT",
+  "independentlyReadBackAt": "2026-11-07T16:03:36.337Z",
+  "submissionState": "WAITING_FOR_REVIEW",
+  "appStoreVersionState": "WAITING_FOR_REVIEW",
+  "releaseType": "MANUAL",
+  "items": [
+    {
+      "id": "ZGMxYTI1OWEtY2UxZi00MTUzLThkZWEtZmU0ZWViZDdjNjY3fDZ8ODk0Nzc3OTY4",
+      "state": "READY_FOR_REVIEW",
+      "versionID": "35fe7b88-9576-45c7-a025-41060df9dc3e"
+    }
+  ],
+  "ipaSHA256": "6fe553a15672f24ac2edc1da0d1667d606b1f1bdab8195acac9aea06fd81de58",
+  "ipaBytes": 24808079,
+  "fix": "Remove detail-card pressScale zero-distance drag; preserve native tap-to-open and list/grid layouts.",
+  "validation": {
+    "newSourceContractTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "fullNodeSuite": {
+      "passed": 109,
+      "failed": 10,
+      "total": 119
+    },
+    "unchangedBaselineNodeSuite": {
+      "passed": 105,
+      "failed": 10,
+      "total": 115
+    },
+    "samePreexistingFailureNames": true,
+    "preexistingFailureCause": "Nine expired availability fixtures; one hard-coded MARKETING_VERSION=1.2 assumption.",
+    "swiftParse": "passed",
+    "projectPlist": "passed",
+    "archive": "succeeded",
+    "export": "succeeded",
+    "codeSignature": "passed",
+    "appleValidate": "VERIFY SUCCEEDED with no errors",
+    "upload": "UPLOAD SUCCEEDED with no errors",
+    "firebaseProject": "vetmap-app",
+    "inheritedScreenshotAssetsComplete": 12
+  },
+  "constraints": {
+    "physicalDeviceReinstall": false,
+    "physicalDeviceRetest": false,
+    "physicalDeviceTestingWaivedByUser": true,
+    "runtimeUITestingClaimed": false,
+    "firebaseDataWrites": 0,
+    "cloudBuildUsed": false,
+    "publicReleasePerformed": false,
+    "iconChanged": false,
+    "iapOrPricingChanged": false,
+    "unrelatedWorktreeChangesPreserved": true
+  }
+}

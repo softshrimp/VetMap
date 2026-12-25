@@ -26,8 +26,14 @@ private enum ClinicBrowseMode: String, CaseIterable {
 }
 
 struct ClinicListView: View {
+    @Environment(\.appReduceMotion) private var reduceMotion
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(TabBarCollapseController.self) private var tabBarController: TabBarCollapseController?
     @ObservedObject private var authViewModel = AuthViewModel.shared
     @State private var viewModel = ClinicsViewModel()
+    @State private var discovery = ClinicDiscoveryStore.shared
+    @State private var showComparison = false
+    @State private var showEmergencyContacts = false
     @State private var clinicForDetail: VetClinic?
     @State private var isAddingClinic = false
     @State private var showLogin = false
@@ -41,10 +47,20 @@ struct ClinicListView: View {
     }
 
     var body: some View {
-        if horizontalSizeClass == .regular {
-            ipadLayout
-        } else {
-            iphoneLayout
+        Group {
+            if horizontalSizeClass == .regular {
+                ipadLayout
+            } else {
+                iphoneLayout
+            }
+        }
+        .sheet(isPresented: $showComparison) { ClinicComparisonView() }
+        .sheet(isPresented: $showEmergencyContacts) { EmergencyContactsView() }
+        .onChange(of: viewModel.clinics) { _, clinics in
+            discovery.refreshComparisons(from: clinics.filter { !viewModel.removedIDs.contains($0.id) })
+        }
+        .onChange(of: viewModel.removedIDs) { _, removedIDs in
+            discovery.removeComparisons(clinicIDs: removedIDs)
         }
     }
 
@@ -60,35 +76,25 @@ struct ClinicListView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            Haptics.selection()
+                            withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
                                 rawViewMode = viewMode.next.rawValue
                             }
                         } label: {
                             Image(systemName: viewMode.next.icon)
+                                .contentTransition(.symbolEffect(.replace))
                         }
                         .accessibilityLabel("切換為\(viewMode.next.label)模式")
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button { requestAddClinic() } label: {
+                        Button {
+                            Haptics.light()
+                            requestAddClinic()
+                        } label: {
                             Image(systemName: "plus")
                         }
                         .accessibilityLabel("新增診所")
                     }
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    Button { requestAddClinic() } label: {
-                        Image(systemName: "plus")
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 56, height: 56)
-                            .background(AppTheme.primary, in: Circle())
-                            .clipShape(Circle())
-                            .liquidGlassCapsule(tint: AppTheme.primary)
-                            .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
-                    }
-                    .padding(.trailing, 20)
-                    .padding(.bottom, 20)
-                    .accessibilityLabel("新增診所")
                 }
                 .sheet(item: $clinicForDetail) { clinic in
                     ClinicDetailView(clinic: clinic)
@@ -126,16 +132,21 @@ struct ClinicListView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button {
-                            withAnimation(.easeInOut(duration: 0.2)) {
+                            Haptics.selection()
+                            withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
                                 rawViewMode = viewMode.next.rawValue
                             }
                         } label: {
                             Image(systemName: viewMode.next.icon)
+                                .contentTransition(.symbolEffect(.replace))
                         }
                         .accessibilityLabel("切換為\(viewMode.next.label)模式")
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button { requestAddClinic() } label: {
+                        Button {
+                            Haptics.light()
+                            requestAddClinic()
+                        } label: {
                             Image(systemName: "plus")
                         }
                         .accessibilityLabel("新增診所")
@@ -179,24 +190,26 @@ struct ClinicListView: View {
     private var clinicListContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                header
+                ClinicDiscoveryShortcuts(
+                    comparisonCount: discovery.comparisonClinics.count,
+                    onCompare: { showComparison = true },
+                    onOfflineContacts: { showEmergencyContacts = true }
+                )
                 filterBar
                 storageErrorBanner
                 resultsSummary
                 clinicRows
+                    .appReveal()
             }
+            .appMotion(value: viewModel.isLoading)
+            .appMotion(value: viewModel.storageError)
+            .appMotion(value: viewModel.networkError)
+            .appMotion(value: viewModel.filteredClinics.map(\.id))
             .padding(.horizontal, 16)
             .padding(.top, 12)
-            .padding(.bottom, 24)
-
-            Text("診所目錄由 VetMap 建立或經授權使用，並由 VetMap 整理及審核。")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .padding(.top, 8)
+            .padding(.bottom, 96)
         }
+        .trackFloatingTabBarScroll(tabBarController)
         .refreshable { await viewModel.retryLoad() }
         .organicBackground()
         .onAppear {
@@ -211,47 +224,56 @@ struct ClinicListView: View {
 
     // MARK: - Subviews
 
-    private var header: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "cross.case.fill")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(width: 46, height: 46)
-                .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("香港獸醫診所目錄")
-                    .font(.headline.weight(.semibold))
-                Text("搜尋診所；有現行官方營業資料時會標示，社群投稿經審核後公開。")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .appCard()
-    }
-
     private var filterBar: some View {
         ClinicFilterControls(filter: $viewModel.filter)
-            .padding(10)
-            .appCard()
             .accessibilityLabel("診所篩選")
     }
 
     private var resultsSummary: some View {
-        HStack {
+        let isDark = colorScheme == .dark
+        let resetTint = isDark ? AppTheme.primaryDarkText : AppTheme.primary
+
+        return HStack(spacing: 8) {
             Text(resultCountText)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
-            Spacer()
-            Text(viewModel.filter.activeDescription)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .appSnappyMotion(value: viewModel.filteredClinics.count)
+
+            Spacer(minLength: 4)
+
+            if viewModel.filter.isActive {
+                Button {
+                    Haptics.light()
+                    withAnimation(AppMotion.snappy(reduceMotion: reduceMotion)) {
+                        viewModel.filter = ClinicSearchFilter()
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.caption2.weight(.bold))
+                        Text("重設")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .foregroundStyle(resetTint)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(AppTheme.primary.opacity(isDark ? 0.24 : 0.11), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("重設所有篩選")
+                .appPop()
+            } else {
+                Text(viewModel.filter.activeDescription)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .appSnappyMotion(value: viewModel.filter.activeDescription)
+            }
         }
         .padding(.horizontal, 2)
+        .appSnappyMotion(value: viewModel.filter.isActive)
     }
 
     private var resultCountText: String {
@@ -265,10 +287,11 @@ struct ClinicListView: View {
         if let err = viewModel.storageError {
             Label(err, systemImage: "externaldrive.badge.exclamationmark")
                 .font(.footnote.weight(.medium))
-                .foregroundStyle(AppTheme.warning)
+                .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.warning)
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
+                .appCard(fill: AppTheme.warning.opacity(colorScheme == .dark ? 0.20 : 0.12), stroke: AppTheme.warning.opacity(colorScheme == .dark ? 0.35 : 0.22))
+                .appBanner()
         }
     }
 
@@ -277,11 +300,14 @@ struct ClinicListView: View {
     @ViewBuilder
     private var clinicRows: some View {
         if viewModel.clinics.isEmpty && viewModel.isLoading {
-            ProgressView("正在載入診所資料")
-                .frame(maxWidth: .infinity)
-                .padding(32)
-                .appCard()
-                .padding(.top, 20)
+            VStack(spacing: 10) {
+                ForEach(0..<3, id: \.self) { _ in
+                    ShimmerRow()
+                }
+            }
+            .padding(.top, 8)
+            .accessibilityLabel("正在載入診所資料")
+            .appReveal()
         } else if viewModel.clinics.isEmpty {
             if let networkError = viewModel.networkError {
                 dataLoadErrorView(networkError)
@@ -316,7 +342,8 @@ struct ClinicListView: View {
                     }
                 }
             }
-            .animation(.default, value: viewModel.filteredClinics)
+            .appSnappyMotion(value: viewMode)
+            .appMotion(value: viewModel.filteredClinics.map(\.id))
         }
     }
 
@@ -324,6 +351,7 @@ struct ClinicListView: View {
     private func clinicButton<Label: View>(_ clinic: VetClinic, @ViewBuilder label: () -> Label) -> some View {
         Button { clinicForDetail = clinic } label: { label() }
             .buttonStyle(.plain)
+            .appListRow()
             .overlay(alignment: .topLeading) {
                 if viewModel.isPinned(clinic.id) {
                     Image(systemName: "pin.fill")
@@ -331,7 +359,9 @@ struct ClinicListView: View {
                         .foregroundStyle(.white)
                         .padding(5)
                         .background(AppTheme.primary, in: Circle())
+                        .overlay(Circle().stroke(Color.white.opacity(0.85), lineWidth: 1.5))
                         .offset(x: 6, y: 6)
+                        .appPop()
                         .accessibilityLabel("已置頂")
                 }
             }
@@ -340,6 +370,18 @@ struct ClinicListView: View {
             )
             .accessibilityHint("開啟診所詳情")
             .accessibilitySortPriority(1)
+            .contextMenu {
+                Button {
+                    Haptics.selection()
+                    discovery.toggleComparison(clinic)
+                } label: {
+                    SwiftUI.Label(
+                        discovery.isComparing(clinic.id) ? "移除比較" : "加入比較",
+                        systemImage: discovery.isComparing(clinic.id) ? "minus.circle" : "plus.rectangle.on.rectangle"
+                    )
+                }
+                .disabled(!discovery.canCompare(clinic.id))
+            }
     }
 
     private var noApprovedClinicsView: some View {
@@ -347,6 +389,7 @@ struct ClinicListView: View {
             icon: "cross.case.fill",
             title: "暫未有已審核診所",
             subtitle: "你可以提交診所資料，經管理員審核後會公開。",
+            actionIcon: "plus",
             action: ("新增診所", requestAddClinic)
         )
         .padding(.top, 20)
@@ -440,7 +483,7 @@ private struct ClinicSlimRow: View {
                 .foregroundStyle(.tertiary)
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
         .appCard()
     }
 }
@@ -461,10 +504,12 @@ private struct ClinicGridCard: View {
                 .lineLimit(2)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
+            Spacer(minLength: 0)
+
             ClinicAvailabilityBadge(clinic: clinic, compact: true)
         }
         .padding(10)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, minHeight: 132, alignment: .topLeading)
         .appCard()
     }
 }

@@ -44,11 +44,13 @@ struct ClinicListRowView: View {
         }
         .padding(14)
         .appCard()
-        .pressScale()
+        // The enclosing native Button owns taps. A zero-distance press drag
+        // on its label can prevent the clinic ScrollView from panning.
     }
 
     private var statusIcon: some View {
         ClinicAvatarSmall(name: clinic.name)
+            .padding(.top, 2)
     }
 }
 

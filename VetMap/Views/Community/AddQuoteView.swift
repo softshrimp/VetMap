@@ -13,11 +13,16 @@ struct AddQuoteView: View {
     @State private var notes = ""
     @State private var validationMessage: String?
     @State private var isSubmitting = false
+    @State private var showDiscardConfirmation = false
     @State private var showSubmittedNotice = false
     @State private var showLogin = false
     @State private var didAuthenticateDuringLogin = false
     @State private var submissionContinuation =
         AuthenticatedActionContinuation<QuoteDraft>()
+
+    private var hasUnsavedChanges: Bool {
+        !trimmed(estimatedCost).isEmpty || !trimmed(actualCost).isEmpty || !trimmed(notes).isEmpty
+    }
 
     private let treatmentTypes = [
         "疫苗接種", "一般診療", "外科手術", "牙科", "腫瘤諮詢",
@@ -41,7 +46,12 @@ struct AddQuoteView: View {
                         }
                     }
                 } header: {
-                    Label("治療類型", systemImage: "cross.case.fill")
+                    Label {
+                        Text("治療類型")
+                    } icon: {
+                        Image(systemName: "cross.case.fill")
+                            .foregroundStyle(AppTheme.primary)
+                    }
                 }
 
                 Section {
@@ -53,7 +63,17 @@ struct AddQuoteView: View {
                             .focused($focusedField, equals: .estimatedCost)
                     }
 
-                    Toggle("尚未治療", isOn: $isNotTreated.animation())
+                    if hasInvalidEstimatedCost {
+                        Label("請輸入大於 0 的預估金額。", systemImage: "exclamationmark.triangle.fill")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(AppTheme.warning)
+                            .appBanner()
+                    }
+
+                    Toggle("尚未治療", isOn: $isNotTreated)
+                        .onChange(of: isNotTreated) { _, _ in
+                            Haptics.selection()
+                        }
 
                     if !isNotTreated {
                         HStack {
@@ -63,14 +83,46 @@ struct AddQuoteView: View {
                                 .keyboardType(.decimalPad)
                                 .focused($focusedField, equals: .actualCost)
                         }
+                        .appReveal()
+
+                        if hasInvalidActualCost {
+                            Label("請輸入有效實際金額，或留空。", systemImage: "exclamationmark.triangle.fill")
+                                .font(.footnote.weight(.medium))
+                                .foregroundStyle(AppTheme.warning)
+                                .appBanner()
+                        }
+                    }
+
+                    if let preview = costPreviewText {
+                        HStack {
+                            Text("預覽")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Text(preview)
+                                .font(.subheadline.weight(.bold))
+                                .monospacedDigit()
+                                .contentTransition(.numericText())
+                                .foregroundStyle(AppTheme.primary)
+                        }
+                        .appReveal()
                     }
 
                     LabeledContent("幣別") {
                         Text("HKD (港幣)")
                     }
                 } header: {
-                    Label("費用明細", systemImage: "dollarsign.circle.fill")
+                    Label {
+                        Text("費用明細")
+                    } icon: {
+                        Image(systemName: "dollarsign.circle.fill")
+                            .foregroundStyle(AppTheme.primary)
+                    }
                 }
+                .appMotion(value: isNotTreated)
+                .appMotion(value: hasInvalidEstimatedCost)
+                .appMotion(value: hasInvalidActualCost)
+                .appMotion(value: costPreviewText)
 
                 Section {
                     ZStack(alignment: .topLeading) {
@@ -85,18 +137,29 @@ struct AddQuoteView: View {
                             .focused($focusedField, equals: .notes)
                     }
                 } header: {
-                    Label("備註", systemImage: "text.bubble.fill")
-                }
-
-                if let validationMessage {
-                    Section {
-                        Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.red)
+                    Label {
+                        Text("備註")
+                    } icon: {
+                        Image(systemName: "text.bubble.fill")
+                            .foregroundStyle(AppTheme.primary)
                     }
                 }
+
+                Group {
+                    if let validationMessage {
+                        Section {
+                            Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.red)
+                        }
+                        .appBanner()
+                    }
+                }
+                .appSnappyMotion(value: validationMessage != nil)
             }
             .scrollContentBackground(.hidden)
-            .background(AppTheme.screenBackground)
+            .organicBackground()
+            .scrollDismissesKeyboard(.immediately)
+            .interactiveDismissDisabled(hasUnsavedChanges || isSubmitting)
             .navigationTitle("新增報價")
             .navigationBarTitleDisplayMode(.inline)
             .alert("已送出", isPresented: $showSubmittedNotice) {
@@ -107,13 +170,19 @@ struct AddQuoteView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") {
-                        dismiss()
+                        if hasUnsavedChanges {
+                            Haptics.warning()
+                            showDiscardConfirmation = true
+                        } else {
+                            dismiss()
+                        }
                     }
                     .disabled(isSubmitting)
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
+                        Haptics.light()
                         Task { await submit() }
                     } label: {
                         if isSubmitting {
@@ -135,11 +204,26 @@ struct AddQuoteView: View {
                 }
             }
         }
+        .confirmationDialog(
+            "放棄尚未提交的報價草稿？",
+            isPresented: $showDiscardConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("放棄草稿", role: .destructive) {
+                dismiss()
+            }
+            Button("繼續填寫", role: .cancel) {}
+        }
         .fullScreenCover(isPresented: $showLogin, onDismiss: loginDidDismiss) {
             LoginView(authViewModel: auth)
         }
         .onChange(of: auth.authState) { _, _ in
             authenticationDidChange()
+        }
+        .onChange(of: isNotTreated) { _, notTreated in
+            if notTreated && focusedField == .actualCost {
+                focusedField = nil
+            }
         }
         .onChange(of: auth.user?.uid) { _, _ in
             authenticationDidChange()
@@ -147,7 +231,15 @@ struct AddQuoteView: View {
     }
 
     private var canSubmit: Bool {
-        !trimmed(treatmentType).isEmpty && parsedEstimatedCost != nil
+        !trimmed(treatmentType).isEmpty && parsedEstimatedCost != nil && !hasInvalidActualCost
+    }
+
+    private var hasInvalidEstimatedCost: Bool {
+        !trimmed(estimatedCost).isEmpty && parsedEstimatedCost == nil
+    }
+
+    private var hasInvalidActualCost: Bool {
+        !isNotTreated && !trimmed(actualCost).isEmpty && parsedActualCost == nil
     }
 
     private var parsedEstimatedCost: Decimal? {
@@ -162,6 +254,22 @@ struct AddQuoteView: View {
         let value = trimmed(actualCost).replacingOccurrences(of: ",", with: "")
         guard !value.isEmpty else { return nil }
         return Decimal(string: value)
+    }
+
+    private var costPreviewText: String? {
+        guard let est = parsedEstimatedCost else { return nil }
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.maximumFractionDigits = 0
+        let estText = "HK$\(formatter.string(from: NSDecimalNumber(decimal: est)) ?? "\(est)")"
+        if isNotTreated {
+            return "預估 \(estText) · 尚未治療"
+        }
+        if let act = parsedActualCost {
+            let actText = "HK$\(formatter.string(from: NSDecimalNumber(decimal: act)) ?? "\(act)")"
+            return act == est ? actText : "\(estText) → \(actText)"
+        }
+        return "預估 \(estText)"
     }
 
     private func submit() async {
@@ -204,6 +312,7 @@ struct AddQuoteView: View {
         switch result {
         case .submitted:
             submissionContinuation.cancel()
+            Haptics.success()
             showSubmittedNotice = true
         case .authenticationRequired:
             submissionContinuation.deferUntilAuthenticated(draft)
@@ -213,6 +322,7 @@ struct AddQuoteView: View {
             presentLogin()
         case .failed(let message):
             submissionContinuation.cancel()
+            Haptics.warning()
             validationMessage = message
         }
     }

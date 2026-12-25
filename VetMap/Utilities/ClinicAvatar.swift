@@ -7,8 +7,8 @@ struct ClinicAvatar: View {
     var size: CGFloat = 46
     var font: Font = .headline
 
-    /// 柔和診所配色：依名稱 hash 揀色，確保同一診所每次相同色
-    private var tintColor: Color {
+    /// 柔和診所配色：依名稱穩定 hash 揀色，確保同一診所跨重啟與畫面始終同色
+    static func tintColor(for name: String) -> Color {
         let colors: [Color] = [
             Color(red: 0.91, green: 0.66, blue: 0.22), // warm amber
             Color(red: 0.24, green: 0.48, blue: 0.36), // sage green
@@ -19,8 +19,16 @@ struct ClinicAvatar: View {
             Color(red: 0.85, green: 0.50, blue: 0.35), // rust
             Color(red: 0.40, green: 0.45, blue: 0.60), // slate blue
         ]
-        let hash = abs(name.hashValue)
-        return colors[hash % colors.count]
+        var hash: UInt64 = 14_695_981_039_346_656_037
+        for byte in name.utf8 {
+            hash ^= UInt64(byte)
+            hash &*= 1_099_511_628_211
+        }
+        return colors[Int(hash % UInt64(colors.count))]
+    }
+
+    private var tintColor: Color {
+        Self.tintColor(for: name)
     }
 
     /// 診所名首字（取第一個非空白字元）
@@ -33,13 +41,27 @@ struct ClinicAvatar: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(tintColor.opacity(0.13))
+                .fill(
+                    LinearGradient(
+                        colors: [tintColor.opacity(0.20), tintColor.opacity(0.08)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
 
             Circle()
-                .stroke(tintColor.opacity(0.30), lineWidth: 1.5)
+                .stroke(
+                    LinearGradient(
+                        colors: [tintColor.opacity(0.42), tintColor.opacity(0.18)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    lineWidth: 1.25
+                )
 
             Text(initial)
                 .font(font.weight(.bold))
+                .fontDesign(.rounded)
                 .foregroundStyle(tintColor)
         }
         .frame(width: size, height: size)

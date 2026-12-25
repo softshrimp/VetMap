@@ -13,6 +13,14 @@ import FirebaseCrashlytics
 struct VetMapApp: App {
     private let launchTime = Date()
     init() {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-UITestSuppressPrompts") && arguments.contains("-UITestShowOnboarding") {
+            // Set the persistent domain before AppStorage-backed views exist;
+            // unlike a launch-default argument, this can later be changed by Start.
+            UserDefaults.standard.set(false, forKey: "hasSeenOnboarding")
+        }
+        #endif
         configureFirebase()
         RatingPrompt.incrementLaunchCount()
         configureImageCache()

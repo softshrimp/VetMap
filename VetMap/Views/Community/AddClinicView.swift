@@ -7,10 +7,13 @@ struct AddClinicView: View {
 
     @ObservedObject private var auth = AuthViewModel.shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.appReduceMotion) private var reduceMotion
     @FocusState private var focusedField: Field?
     @State private var viewModel = AddClinicViewModel()
     @State private var showSuccess = false
     @State private var isSubmitting = false
+    @State private var showDiscardConfirmation = false
     @State private var duplicateGate = ClinicDuplicateSubmissionGate()
     @State private var duplicateMatch: ClinicDuplicateMatch?
     @State private var pendingDuplicateDraft: VetClinic?
@@ -19,6 +22,13 @@ struct AddClinicView: View {
     @State private var didAuthenticateDuringLogin = false
     @State private var submissionContinuation =
         AuthenticatedActionContinuation<VetClinic>()
+
+    private var hasUnsavedChanges: Bool {
+        !viewModel.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !viewModel.address.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !viewModel.phone.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !viewModel.website.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
     private enum Field: Hashable {
         case name
@@ -61,6 +71,7 @@ struct AddClinicView: View {
 
                 Section {
                     Button {
+                        Haptics.light()
                         focusedField = nil
                         Task {
                             await viewModel.lookupAddressLocation()
@@ -78,6 +89,7 @@ struct AddClinicView: View {
                                 .fontWeight(.semibold)
                         }
                         .frame(maxWidth: .infinity)
+                        .appSnappyMotion(value: viewModel.isResolvingLocation)
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
@@ -93,16 +105,20 @@ struct AddClinicView: View {
                         TextField("緯度", text: $viewModel.latitude)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .latitude)
+                            .appReveal()
 
                         TextField("經度", text: $viewModel.longitude)
                             .keyboardType(.decimalPad)
                             .focused($focusedField, equals: .longitude)
+                            .appReveal()
                     }
 
                     locationLookupFeedback
+                        .appMotion(value: viewModel.locationLookupState)
                 } header: {
                     Label("位置", systemImage: "mappin.and.ellipse")
                 }
+                .appMotion(value: viewModel.selectedRegion == .custom)
 
                 Section {
                     TextField("服務項目", text: $viewModel.services, axis: .vertical)
@@ -127,9 +143,14 @@ struct AddClinicView: View {
                             Text("價格等級")
                             Spacer()
                             Text(String(repeating: "$", count: viewModel.priceLevel))
-                                .foregroundStyle(.teal)
+                                .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
                                 .fontWeight(.semibold)
+                                .contentTransition(.numericText())
+                                .appSnappyMotion(value: viewModel.priceLevel)
                         }
+                    }
+                    .onChange(of: viewModel.priceLevel) { _, _ in
+                        Haptics.selection()
                     }
 
                     Label("提交後由管理員人工審核", systemImage: "person.badge.shield.checkmark")
@@ -139,16 +160,21 @@ struct AddClinicView: View {
                     Label("分類", systemImage: "slider.horizontal.3")
                 }
 
-                if let validationMessage = viewModel.validationMessage {
-                    Section {
-                        Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.red)
+                Group {
+                    if let validationMessage = viewModel.validationMessage {
+                        Section {
+                            Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.red)
+                        }
+                        .appReveal()
                     }
                 }
+                .appMotion(value: viewModel.validationMessage != nil)
             }
             .scrollContentBackground(.hidden)
-            .background(AppTheme.screenBackground)
+            .organicBackground()
             .scrollDismissesKeyboard(.immediately)
+            .interactiveDismissDisabled(hasUnsavedChanges || isSubmitting)
             .simultaneousGesture(
                 TapGesture().onEnded {
                     focusedField = nil
@@ -160,13 +186,19 @@ struct AddClinicView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") {
-                        dismiss()
+                        if hasUnsavedChanges {
+                            Haptics.warning()
+                            showDiscardConfirmation = true
+                        } else {
+                            dismiss()
+                        }
                     }
                     .disabled(isSubmitting)
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
+                        Haptics.light()
                         Task { await submit() }
                     } label: {
                         if isSubmitting {
@@ -189,9 +221,23 @@ struct AddClinicView: View {
                 }
             }
             .overlay {
-                if showSuccess {
-                    successOverlay
+                ZStack {
+                    if showSuccess {
+                        successOverlay
+                            .appPop()
+                    }
                 }
+                .appFluidMotion(value: showSuccess)
+            }
+            .confirmationDialog(
+                "放棄尚未提交的診所草稿？",
+                isPresented: $showDiscardConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("放棄草稿", role: .destructive) {
+                    dismiss()
+                }
+                Button("繼續填寫", role: .cancel) {}
             }
             .confirmationDialog(
                 "可能已收錄",
@@ -226,6 +272,11 @@ struct AddClinicView: View {
         .onChange(of: auth.authState) { _, _ in
             authenticationDidChange()
         }
+        .onChange(of: viewModel.selectedRegion) { _, region in
+            if region != .custom && (focusedField == .latitude || focusedField == .longitude) {
+                focusedField = nil
+            }
+        }
         .onChange(of: auth.user?.uid) { _, _ in
             authenticationDidChange()
         }
@@ -239,7 +290,8 @@ struct AddClinicView: View {
             VStack(spacing: 16) {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 56))
-                    .foregroundStyle(AppTheme.primary)
+                    .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+                    .symbolEffect(.bounce, value: reduceMotion ? false : showSuccess)
 
                 Text(successMessage)
                     .font(.title3.weight(.semibold))
@@ -247,8 +299,6 @@ struct AddClinicView: View {
             }
             .padding(32)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .scaleEffect(showSuccess ? 1 : 0.5)
-            .animation(.spring(response: 0.4, dampingFraction: 0.6), value: showSuccess)
         }
     }
 
@@ -316,6 +366,7 @@ struct AddClinicView: View {
         case .failed(let message):
             duplicateGate.finishSubmission(clinic, succeeded: false)
             submissionContinuation.cancel()
+            Haptics.warning()
             viewModel.validationMessage = message
         }
     }
@@ -391,11 +442,13 @@ struct AddClinicView: View {
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(AppTheme.primary)
                 .fixedSize(horizontal: false, vertical: true)
+                .appReveal()
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(AppTheme.warning)
                 .fixedSize(horizontal: false, vertical: true)
+                .appReveal()
         }
     }
 }

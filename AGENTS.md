@@ -6,7 +6,7 @@
 
 | Role | Agent | Responsibility |
 |------|-------|---------------|
-| **Tech Lead** | Claude (orchestrator) | Architecture decisions, code review, integration, deployment |
+| **Tech Lead** | Codex (orchestrator) | Architecture decisions, code review, integration, deployment |
 | **iOS Infra** | swift-coder agent | Firebase SDK, Auth, data layer, services |
 | **iOS Features** | swift-coder agent | Reviews, Quotes, Community features, Add Clinic |
 | **iOS Commerce** | swift-coder agent | Products, Insurance, IAP, Premium subscription |
@@ -86,7 +86,7 @@ VetMap/
 ├── Package.swift
 ├── PLAN.md                  # Full implementation plan (16 tasks, 6 phases)
 ├── README.md
-└── CLAUDE.md                # This file
+└── AGENTS.md                # This file
 ```
 
 ## Architecture Patterns

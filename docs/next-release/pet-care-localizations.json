@@ -1,0 +1,827 @@
+{
+  "狗": {
+    "zh-Hant-HK": "狗",
+    "zh-Hans": "狗",
+    "en": "Dog"
+  },
+  "貓": {
+    "zh-Hant-HK": "貓",
+    "zh-Hans": "猫",
+    "en": "Cat"
+  },
+  "兔": {
+    "zh-Hant-HK": "兔",
+    "zh-Hans": "兔",
+    "en": "Rabbit"
+  },
+  "鳥": {
+    "zh-Hant-HK": "鳥",
+    "zh-Hans": "鸟",
+    "en": "Bird"
+  },
+  "爬蟲類": {
+    "zh-Hant-HK": "爬蟲類",
+    "zh-Hans": "爬虫类",
+    "en": "Reptile"
+  },
+  "其他": {
+    "zh-Hant-HK": "其他",
+    "zh-Hans": "其他",
+    "en": "Other"
+  },
+  "看診前準備": {
+    "zh-Hant-HK": "看診前準備",
+    "zh-Hans": "看诊前准备",
+    "en": "Visit preparation"
+  },
+  "已完成看診": {
+    "zh-Hant-HK": "已完成看診",
+    "zh-Hans": "已完成看诊",
+    "en": "Visit completed"
+  },
+  "診症及治療": {
+    "zh-Hant-HK": "診症及治療",
+    "zh-Hans": "诊症及治疗",
+    "en": "Consultations and treatment"
+  },
+  "藥物": {
+    "zh-Hant-HK": "藥物",
+    "zh-Hans": "药物",
+    "en": "Medication"
+  },
+  "糧食": {
+    "zh-Hant-HK": "糧食",
+    "zh-Hans": "粮食",
+    "en": "Food"
+  },
+  "日常護理": {
+    "zh-Hant-HK": "日常護理",
+    "zh-Hans": "日常护理",
+    "en": "Daily care"
+  },
+  "保險": {
+    "zh-Hant-HK": "保險",
+    "zh-Hans": "保险",
+    "en": "Insurance"
+  },
+  "不重複": {
+    "zh-Hant-HK": "不重複",
+    "zh-Hans": "不重复",
+    "en": "Does not repeat"
+  },
+  "每日": {
+    "zh-Hant-HK": "每日",
+    "zh-Hans": "每日",
+    "en": "Daily"
+  },
+  "每星期": {
+    "zh-Hant-HK": "每星期",
+    "zh-Hans": "每星期",
+    "en": "Weekly"
+  },
+  "每月": {
+    "zh-Hant-HK": "每月",
+    "zh-Hans": "每月",
+    "en": "Monthly"
+  },
+  "待完成": {
+    "zh-Hant-HK": "待完成",
+    "zh-Hans": "待完成",
+    "en": "To do"
+  },
+  "已完成": {
+    "zh-Hant-HK": "已完成",
+    "zh-Hans": "已完成",
+    "en": "Completed"
+  },
+  "已取消": {
+    "zh-Hant-HK": "已取消",
+    "zh-Hans": "已取消",
+    "en": "Cancelled"
+  },
+  "請先登入，才可使用私人寵物照顧紀錄。": {
+    "zh-Hant-HK": "請先登入，才可使用私人寵物照顧紀錄。",
+    "zh-Hans": "请先登录，才可使用私人宠物照顾记录。",
+    "en": "Sign in to use private pet care records."
+  },
+  "暫時未能連接寵物照顧服務，請稍後再試。": {
+    "zh-Hant-HK": "暫時未能連接寵物照顧服務，請稍後再試。",
+    "zh-Hans": "暂时无法连接宠物照顾服务，请稍后再试。",
+    "en": "Pet care services are unavailable. Please try again later."
+  },
+  "你沒有編輯這隻寵物的權限，或分享權限已被撤回。": {
+    "zh-Hant-HK": "你沒有編輯這隻寵物的權限，或分享權限已被撤回。",
+    "zh-Hans": "你没有编辑这只宠物的权限，或分享权限已被撤回。",
+    "en": "You do not have permission to edit this pet, or sharing access has been revoked."
+  },
+  "登入帳戶已更改，請重新開啟這個頁面。": {
+    "zh-Hant-HK": "登入帳戶已更改，請重新開啟這個頁面。",
+    "zh-Hans": "登录账户已更改，请重新打开此页面。",
+    "en": "The signed-in account has changed. Please reopen this page."
+  },
+  "請檢查寵物名稱、出生日期及備註長度。": {
+    "zh-Hant-HK": "請檢查寵物名稱、出生日期及備註長度。",
+    "zh-Hans": "请检查宠物名称、出生日期及备注长度。",
+    "en": "Check the pet name, date of birth and note lengths."
+  },
+  "請輸入有效體重（公斤），或留空。": {
+    "zh-Hant-HK": "請輸入有效體重（公斤），或留空。",
+    "zh-Hans": "请输入有效体重（公斤），或留空。",
+    "en": "Enter a valid weight in kilograms, or leave it blank."
+  },
+  "請輸入有效港元金額，最多兩位小數。": {
+    "zh-Hant-HK": "請輸入有效港元金額，最多兩位小數。",
+    "zh-Hans": "请输入有效港元金额，最多两位小数。",
+    "en": "Enter a valid HKD amount with up to two decimal places."
+  },
+  "請填寫標題，並將每項備註限制在 4,000 字內。": {
+    "zh-Hant-HK": "請填寫標題，並將每項備註限制在 4,000 字內。",
+    "zh-Hans": "请填写标题，并将每项备注限制在 4,000 字内。",
+    "en": "Enter a title and keep each note within 4,000 characters."
+  },
+  "提醒時間必須在現在之後。": {
+    "zh-Hant-HK": "提醒時間必須在現在之後。",
+    "zh-Hans": "提醒时间必须在现在之后。",
+    "en": "The reminder must be scheduled for a future time."
+  },
+  "提醒已儲存，但通知未獲允許；可到系統設定開啟。": {
+    "zh-Hant-HK": "提醒已儲存，但通知未獲允許；可到系統設定開啟。",
+    "zh-Hans": "提醒已保存，但通知未获允许；可到系统设置打开。",
+    "en": "Reminders are saved, but notifications are not allowed. Enable them in Settings."
+  },
+  "未能啟用通知；照顧安排仍會保留在清單。": {
+    "zh-Hant-HK": "未能啟用通知；照顧安排仍會保留在清單。",
+    "zh-Hans": "无法启用通知；照顾安排仍会保留在列表。",
+    "en": "Notifications could not be enabled. Your care plans remain in the list."
+  },
+  "未能載入私人寵物資料，請檢查網絡及服務權限後重試。": {
+    "zh-Hant-HK": "未能載入私人寵物資料，請檢查網絡及服務權限後重試。",
+    "zh-Hans": "无法加载私人宠物资料，请检查网络及服务权限后重试。",
+    "en": "Private pet profiles could not be loaded. Check your connection and access, then retry."
+  },
+  "需要連線確認私人資料權限；暫不顯示離線快取。": {
+    "zh-Hant-HK": "需要連線確認私人資料權限；暫不顯示離線快取。",
+    "zh-Hans": "需要联网确认私人资料权限；暂不显示离线缓存。",
+    "en": "Connect to verify access to private records. Offline cached data is not shown."
+  },
+  "部分寵物資料未能讀取，請稍後重新載入。": {
+    "zh-Hant-HK": "部分寵物資料未能讀取，請稍後重新載入。",
+    "zh-Hans": "部分宠物资料无法读取，请稍后重新加载。",
+    "en": "Some pet profiles could not be read. Please reload later."
+  },
+  "未能載入照顧紀錄，請檢查網絡及分享權限後重試。": {
+    "zh-Hant-HK": "未能載入照顧紀錄，請檢查網絡及分享權限後重試。",
+    "zh-Hans": "无法加载照顾记录，请检查网络及分享权限后重试。",
+    "en": "Care records could not be loaded. Check your connection and sharing access, then retry."
+  },
+  "部分照顧紀錄未能讀取，請稍後重新載入。": {
+    "zh-Hant-HK": "部分照顧紀錄未能讀取，請稍後重新載入。",
+    "zh-Hans": "部分照顾记录无法读取，请稍后重新加载。",
+    "en": "Some care records could not be read. Please reload later."
+  },
+  "本機只安排這隻寵物最近 20 項通知；其餘安排仍保留在清單。": {
+    "zh-Hant-HK": "本機只安排這隻寵物最近 20 項通知；其餘安排仍保留在清單。",
+    "zh-Hans": "本机只安排这只宠物最近 20 项通知；其余安排仍保留在列表。",
+    "en": "Only this pet’s next 20 alerts are scheduled on this device. Other reminders remain in the list."
+  },
+  "紀錄已儲存，但部分本機通知未能安排；請重新開啟提醒頁重試。": {
+    "zh-Hant-HK": "紀錄已儲存，但部分本機通知未能安排；請重新開啟提醒頁重試。",
+    "zh-Hans": "记录已保存，但部分本机通知无法安排；请重新打开提醒页重试。",
+    "en": "Records are saved, but some device alerts could not be scheduled. Reopen Reminders to retry."
+  },
+  "寵物照顧提醒": {
+    "zh-Hant-HK": "寵物照顧提醒",
+    "zh-Hans": "宠物照顾提醒",
+    "en": "Pet care reminder"
+  },
+  "你有一項照顧安排到期，請開啟 VetMap 查看。": {
+    "zh-Hant-HK": "你有一項照顧安排到期，請開啟 VetMap 查看。",
+    "zh-Hans": "你有一项照顾安排到期，请打开 VetMap 查看。",
+    "en": "A care reminder is due. Open VetMap to view it."
+  },
+  "私人照顧紀錄只供你及獲邀家人使用，不會自動變成公開評論或報價。": {
+    "zh-Hant-HK": "私人照顧紀錄只供你及獲邀家人使用，不會自動變成公開評論或報價。",
+    "zh-Hans": "私人照顾记录只供你及获邀家人使用，不会自动变成公开评论或报价。",
+    "en": "Private care records are only for you and invited family members. They are never automatically published as reviews or quotes."
+  },
+  "正在載入寵物資料…": {
+    "zh-Hant-HK": "正在載入寵物資料…",
+    "zh-Hans": "正在加载宠物资料…",
+    "en": "Loading pet profiles…"
+  },
+  "我的寵物": {
+    "zh-Hant-HK": "我的寵物",
+    "zh-Hans": "我的宠物",
+    "en": "My pets"
+  },
+  "加入第一隻寵物，集中整理看診、支出及照顧安排。": {
+    "zh-Hant-HK": "加入第一隻寵物，集中整理看診、支出及照顧安排。",
+    "zh-Hans": "添加第一只宠物，集中整理看诊、支出及照顾安排。",
+    "en": "Add your first pet to organise visits, expenses and care plans."
+  },
+  "加入寵物": {
+    "zh-Hant-HK": "加入寵物",
+    "zh-Hans": "添加宠物",
+    "en": "Add pet"
+  },
+  "接受家人邀請": {
+    "zh-Hant-HK": "接受家人邀請",
+    "zh-Hans": "接受家人邀请",
+    "en": "Accept a family invitation"
+  },
+  "寵物照顧": {
+    "zh-Hant-HK": "寵物照顧",
+    "zh-Hans": "宠物照顾",
+    "en": "Pet care"
+  },
+  "已與家人分享": {
+    "zh-Hant-HK": "已與家人分享",
+    "zh-Hans": "已与家人分享",
+    "en": "Shared with family"
+  },
+  "家人共同照顧": {
+    "zh-Hant-HK": "家人共同照顧",
+    "zh-Hans": "家人共同照顾",
+    "en": "Family care"
+  },
+  "管理分享權限": {
+    "zh-Hant-HK": "管理分享權限",
+    "zh-Hans": "管理分享权限",
+    "en": "Manage sharing"
+  },
+  "以上健康資料由照顧者自行填寫，不代表獸醫診斷或醫療建議。": {
+    "zh-Hant-HK": "以上健康資料由照顧者自行填寫，不代表獸醫診斷或醫療建議。",
+    "zh-Hans": "以上健康资料由照顾者自行填写，不代表兽医诊断或医疗建议。",
+    "en": "Health information above is entered by a carer. It is not a veterinary diagnosis or medical advice."
+  },
+  "你目前只有檢視權限": {
+    "zh-Hant-HK": "你目前只有檢視權限",
+    "zh-Hans": "你目前只有查看权限",
+    "en": "You currently have view-only access"
+  },
+  "編輯寵物資料": {
+    "zh-Hant-HK": "編輯寵物資料",
+    "zh-Hans": "编辑宠物资料",
+    "en": "Edit pet profile"
+  },
+  "未能開啟寵物資料": {
+    "zh-Hant-HK": "未能開啟寵物資料",
+    "zh-Hans": "无法打开宠物资料",
+    "en": "Pet profile unavailable"
+  },
+  "請返回清單重新載入，或確認分享權限仍然有效。": {
+    "zh-Hant-HK": "請返回清單重新載入，或確認分享權限仍然有效。",
+    "zh-Hans": "请返回列表重新加载，或确认分享权限仍然有效。",
+    "en": "Return to the list and reload, or check that sharing access is still valid."
+  },
+  "寵物資料": {
+    "zh-Hant-HK": "寵物資料",
+    "zh-Hans": "宠物资料",
+    "en": "Pet profile"
+  },
+  "種類": {
+    "zh-Hant-HK": "種類",
+    "zh-Hans": "种类",
+    "en": "Species"
+  },
+  "估計出生日期": {
+    "zh-Hant-HK": "估計出生日期",
+    "zh-Hans": "估计出生日期",
+    "en": "Estimated date of birth"
+  },
+  "出生日期": {
+    "zh-Hant-HK": "出生日期",
+    "zh-Hans": "出生日期",
+    "en": "Date of birth"
+  },
+  "體重（公斤）": {
+    "zh-Hant-HK": "體重（公斤）",
+    "zh-Hans": "体重（公斤）",
+    "en": "Weight (kg)"
+  },
+  "常用診所": {
+    "zh-Hant-HK": "常用診所",
+    "zh-Hans": "常用诊所",
+    "en": "Usual clinic"
+  },
+  "照顧者填寫的過敏資料": {
+    "zh-Hant-HK": "照顧者填寫的過敏資料",
+    "zh-Hans": "照顾者填写的过敏资料",
+    "en": "Allergies entered by the carer"
+  },
+  "照顧者填寫的用藥資料": {
+    "zh-Hant-HK": "照顧者填寫的用藥資料",
+    "zh-Hans": "照顾者填写的用药资料",
+    "en": "Medication entered by the carer"
+  },
+  "照顧工具": {
+    "zh-Hant-HK": "照顧工具",
+    "zh-Hans": "照顾工具",
+    "en": "Care tools"
+  },
+  "看診準備及紀錄": {
+    "zh-Hant-HK": "看診準備及紀錄",
+    "zh-Hans": "看诊准备及记录",
+    "en": "Visit preparation and records"
+  },
+  "私人支出簿": {
+    "zh-Hant-HK": "私人支出簿",
+    "zh-Hans": "私人支出簿",
+    "en": "Private expense ledger"
+  },
+  "照顧提醒": {
+    "zh-Hant-HK": "照顧提醒",
+    "zh-Hans": "照顾提醒",
+    "en": "Care reminders"
+  },
+  "不清楚的資料可留空。請依照獸醫指示記錄用藥，不要用此處自行決定藥量。": {
+    "zh-Hant-HK": "不清楚的資料可留空。請依照獸醫指示記錄用藥，不要用此處自行決定藥量。",
+    "zh-Hans": "不清楚的资料可留空。请依照兽医指示记录用药，不要用此处自行决定药量。",
+    "en": "Leave unknown details blank. Record medication as directed by your vet; do not use this page to determine a dose."
+  },
+  "基本資料": {
+    "zh-Hant-HK": "基本資料",
+    "zh-Hans": "基本资料",
+    "en": "Basic information"
+  },
+  "寵物名稱": {
+    "zh-Hant-HK": "寵物名稱",
+    "zh-Hans": "宠物名称",
+    "en": "Pet name"
+  },
+  "填寫出生日期": {
+    "zh-Hant-HK": "填寫出生日期",
+    "zh-Hans": "填写出生日期",
+    "en": "Add date of birth"
+  },
+  "這是估計日期": {
+    "zh-Hant-HK": "這是估計日期",
+    "zh-Hans": "这是估计日期",
+    "en": "This is an estimated date"
+  },
+  "體重（公斤，選填）": {
+    "zh-Hant-HK": "體重（公斤，選填）",
+    "zh-Hans": "体重（公斤，选填）",
+    "en": "Weight (kg, optional)"
+  },
+  "常用診所（選填）": {
+    "zh-Hant-HK": "常用診所（選填）",
+    "zh-Hans": "常用诊所（选填）",
+    "en": "Usual clinic (optional)"
+  },
+  "照顧者自行記錄": {
+    "zh-Hant-HK": "照顧者自行記錄",
+    "zh-Hans": "照顾者自行记录",
+    "en": "Carer-entered information"
+  },
+  "過敏資料（選填）": {
+    "zh-Hant-HK": "過敏資料（選填）",
+    "zh-Hans": "过敏资料（选填）",
+    "en": "Allergies (optional)"
+  },
+  "獸醫指示的用藥及備註（選填）": {
+    "zh-Hant-HK": "獸醫指示的用藥及備註（選填）",
+    "zh-Hans": "兽医指示的用药及备注（选填）",
+    "en": "Vet-directed medication and notes (optional)"
+  },
+  "取消": {
+    "zh-Hant-HK": "取消",
+    "zh-Hans": "取消",
+    "en": "Cancel"
+  },
+  "儲存": {
+    "zh-Hant-HK": "儲存",
+    "zh-Hans": "保存",
+    "en": "Save"
+  },
+  "未能儲存，請檢查網絡及編輯權限後重試；未收到伺服器確認前不會當作成功。": {
+    "zh-Hant-HK": "未能儲存，請檢查網絡及編輯權限後重試；未收到伺服器確認前不會當作成功。",
+    "zh-Hans": "无法保存，请检查网络及编辑权限后重试；未收到服务器确认前不会视为成功。",
+    "en": "Could not save. Check your connection and edit access, then retry. A save is only successful after server confirmation."
+  },
+  "私人資料已關閉": {
+    "zh-Hant-HK": "私人資料已關閉",
+    "zh-Hans": "私人资料已关闭",
+    "en": "Private information closed"
+  },
+  "帳戶或分享權限已更改，請返回寵物清單。": {
+    "zh-Hant-HK": "帳戶或分享權限已更改，請返回寵物清單。",
+    "zh-Hans": "账户或分享权限已更改，请返回宠物列表。",
+    "en": "Your account or sharing access has changed. Return to the pet list."
+  },
+  "關閉": {
+    "zh-Hant-HK": "關閉",
+    "zh-Hans": "关闭",
+    "en": "Close"
+  },
+  "先記下觀察到的情況、開始時間及想問獸醫的問題；看診後再補充獸醫說明。": {
+    "zh-Hant-HK": "先記下觀察到的情況、開始時間及想問獸醫的問題；看診後再補充獸醫說明。",
+    "zh-Hans": "先记下观察到的情况、开始时间及想问兽医的问题；看诊后再补充兽医说明。",
+    "en": "Note what you observed, when it began and questions for your vet. Add the vet’s explanation after the visit."
+  },
+  "正在載入紀錄…": {
+    "zh-Hant-HK": "正在載入紀錄…",
+    "zh-Hans": "正在加载记录…",
+    "en": "Loading records…"
+  },
+  "暫時沒有看診紀錄": {
+    "zh-Hant-HK": "暫時沒有看診紀錄",
+    "zh-Hans": "暂时没有看诊记录",
+    "en": "No visit records yet"
+  },
+  "新增": {
+    "zh-Hant-HK": "新增",
+    "zh-Hans": "新增",
+    "en": "Add"
+  },
+  "選擇及分享看診摘要": {
+    "zh-Hant-HK": "選擇及分享看診摘要",
+    "zh-Hans": "选择及分享看诊摘要",
+    "en": "Choose and share a visit summary"
+  },
+  "編輯": {
+    "zh-Hant-HK": "編輯",
+    "zh-Hans": "编辑",
+    "en": "Edit"
+  },
+  "刪除此紀錄": {
+    "zh-Hant-HK": "刪除此紀錄",
+    "zh-Hans": "删除此记录",
+    "en": "Delete this record"
+  },
+  "紀錄已移除，或你已沒有檢視權限。": {
+    "zh-Hant-HK": "紀錄已移除，或你已沒有檢視權限。",
+    "zh-Hans": "记录已移除，或你已没有查看权限。",
+    "en": "This record has been removed, or you no longer have access."
+  },
+  "看診紀錄": {
+    "zh-Hant-HK": "看診紀錄",
+    "zh-Hans": "看诊记录",
+    "en": "Visit record"
+  },
+  "確定刪除此私人紀錄？": {
+    "zh-Hant-HK": "確定刪除此私人紀錄？",
+    "zh-Hans": "确定删除此私人记录？",
+    "en": "Delete this private record?"
+  },
+  "刪除": {
+    "zh-Hant-HK": "刪除",
+    "zh-Hans": "删除",
+    "en": "Delete"
+  },
+  "狀態": {
+    "zh-Hant-HK": "狀態",
+    "zh-Hans": "状态",
+    "en": "Status"
+  },
+  "看診日期": {
+    "zh-Hant-HK": "看診日期",
+    "zh-Hans": "看诊日期",
+    "en": "Visit date"
+  },
+  "看診原因": {
+    "zh-Hant-HK": "看診原因",
+    "zh-Hans": "看诊原因",
+    "en": "Reason for visit"
+  },
+  "診所": {
+    "zh-Hant-HK": "診所",
+    "zh-Hans": "诊所",
+    "en": "Clinic"
+  },
+  "想問獸醫的問題": {
+    "zh-Hant-HK": "想問獸醫的問題",
+    "zh-Hans": "想问兽医的问题",
+    "en": "Questions for the vet"
+  },
+  "看診後備註": {
+    "zh-Hant-HK": "看診後備註",
+    "zh-Hans": "看诊后备注",
+    "en": "Post-visit notes"
+  },
+  "看診安排": {
+    "zh-Hant-HK": "看診安排",
+    "zh-Hans": "看诊安排",
+    "en": "Visit plans"
+  },
+  "診所（選填）": {
+    "zh-Hant-HK": "診所（選填）",
+    "zh-Hans": "诊所（选填）",
+    "en": "Clinic (optional)"
+  },
+  "準備及備註": {
+    "zh-Hant-HK": "準備及備註",
+    "zh-Hans": "准备及备注",
+    "en": "Preparation and notes"
+  },
+  "此處是你的私人筆記，不是正式病歷；醫療安排請以獸醫指示為準。": {
+    "zh-Hant-HK": "此處是你的私人筆記，不是正式病歷；醫療安排請以獸醫指示為準。",
+    "zh-Hans": "此处是你的私人笔记，不是正式病历；医疗安排请以兽医指示为准。",
+    "en": "These are your private notes, not an official medical record. Follow your vet’s instructions for medical care."
+  },
+  "選擇分享內容": {
+    "zh-Hant-HK": "選擇分享內容",
+    "zh-Hans": "选择分享内容",
+    "en": "Choose what to share"
+  },
+  "包括想問獸醫的問題": {
+    "zh-Hant-HK": "包括想問獸醫的問題",
+    "zh-Hans": "包括想问兽医的问题",
+    "en": "Include questions for the vet"
+  },
+  "包括看診後備註": {
+    "zh-Hant-HK": "包括看診後備註",
+    "zh-Hans": "包括看诊后备注",
+    "en": "Include post-visit notes"
+  },
+  "包括過敏及用藥資料": {
+    "zh-Hant-HK": "包括過敏及用藥資料",
+    "zh-Hans": "包括过敏及用药资料",
+    "en": "Include allergies and medication"
+  },
+  "分享後，接收者可能保留或再傳送副本；請先檢查下方預覽。": {
+    "zh-Hant-HK": "分享後，接收者可能保留或再傳送副本；請先檢查下方預覽。",
+    "zh-Hans": "分享后，接收者可能保留或再发送副本；请先检查下方预览。",
+    "en": "Recipients may keep or forward a copy. Check the preview below before sharing."
+  },
+  "摘要預覽": {
+    "zh-Hant-HK": "摘要預覽",
+    "zh-Hans": "摘要预览",
+    "en": "Summary preview"
+  },
+  "分享這份摘要": {
+    "zh-Hant-HK": "分享這份摘要",
+    "zh-Hans": "分享这份摘要",
+    "en": "Share this summary"
+  },
+  "分享看診摘要": {
+    "zh-Hant-HK": "分享看診摘要",
+    "zh-Hans": "分享看诊摘要",
+    "en": "Share visit summary"
+  },
+  "VetMap 私人看診摘要": {
+    "zh-Hant-HK": "VetMap 私人看診摘要",
+    "zh-Hans": "VetMap 私人看诊摘要",
+    "en": "VetMap private visit summary"
+  },
+  "看診原因：%@": {
+    "zh-Hant-HK": "看診原因：%@",
+    "zh-Hans": "看诊原因：%@",
+    "en": "Reason for visit: %@"
+  },
+  "想問獸醫的問題：%@": {
+    "zh-Hant-HK": "想問獸醫的問題：%@",
+    "zh-Hans": "想问兽医的问题：%@",
+    "en": "Questions for the vet: %@"
+  },
+  "看診後備註：%@": {
+    "zh-Hant-HK": "看診後備註：%@",
+    "zh-Hans": "看诊后备注：%@",
+    "en": "Post-visit notes: %@"
+  },
+  "照顧者填寫的過敏資料：%@": {
+    "zh-Hant-HK": "照顧者填寫的過敏資料：%@",
+    "zh-Hans": "照顾者填写的过敏资料：%@",
+    "en": "Allergies entered by the carer: %@"
+  },
+  "照顧者填寫的用藥資料：%@": {
+    "zh-Hant-HK": "照顧者填寫的用藥資料：%@",
+    "zh-Hans": "照顾者填写的用药资料：%@",
+    "en": "Medication entered by the carer: %@"
+  },
+  "此摘要由照顧者自行整理，並非正式病歷。": {
+    "zh-Hant-HK": "此摘要由照顧者自行整理，並非正式病歷。",
+    "zh-Hans": "此摘要由照顾者自行整理，并非正式病历。",
+    "en": "This summary was prepared by the carer and is not an official medical record."
+  },
+  "私人支出不會發佈到診所公開報價。未填實付金額的紀錄不會計入實付總額。": {
+    "zh-Hant-HK": "私人支出不會發佈到診所公開報價。未填實付金額的紀錄不會計入實付總額。",
+    "zh-Hans": "私人支出不会发布到诊所公开报价。未填实付金额的记录不会计入实付总额。",
+    "en": "Private expenses are not published as clinic quotes. Entries without an actual amount are excluded from actual spending totals."
+  },
+  "全部支出": {
+    "zh-Hant-HK": "全部支出",
+    "zh-Hans": "全部支出",
+    "en": "All expenses"
+  },
+  "暫時沒有支出紀錄": {
+    "zh-Hant-HK": "暫時沒有支出紀錄",
+    "zh-Hans": "暂时没有支出记录",
+    "en": "No expense records yet"
+  },
+  "本月及本年（港元）": {
+    "zh-Hant-HK": "本月及本年（港元）",
+    "zh-Hans": "本月及本年（港元）",
+    "en": "This month and year (HKD)"
+  },
+  "本月預估": {
+    "zh-Hant-HK": "本月預估",
+    "zh-Hans": "本月预估",
+    "en": "Estimated this month"
+  },
+  "本月實付": {
+    "zh-Hant-HK": "本月實付",
+    "zh-Hans": "本月实付",
+    "en": "Actual this month"
+  },
+  "本年預估": {
+    "zh-Hant-HK": "本年預估",
+    "zh-Hans": "本年预估",
+    "en": "Estimated this year"
+  },
+  "本年實付": {
+    "zh-Hant-HK": "本年實付",
+    "zh-Hans": "本年实付",
+    "en": "Actual this year"
+  },
+  "本年有 %lld 項仍未填寫實付金額": {
+    "zh-Hant-HK": "本年有 %lld 項仍未填寫實付金額",
+    "zh-Hans": "本年有 %lld 项仍未填写实付金额",
+    "en": "%lld entries this year have no actual amount yet"
+  },
+  "未填實付": {
+    "zh-Hant-HK": "未填實付",
+    "zh-Hans": "未填实付",
+    "en": "Actual amount not entered"
+  },
+  "預估：%@": {
+    "zh-Hant-HK": "預估：%@",
+    "zh-Hans": "预估：%@",
+    "en": "Estimated: %@"
+  },
+  "支出資料": {
+    "zh-Hant-HK": "支出資料",
+    "zh-Hans": "支出资料",
+    "en": "Expense details"
+  },
+  "項目名稱": {
+    "zh-Hant-HK": "項目名稱",
+    "zh-Hans": "项目名称",
+    "en": "Item name"
+  },
+  "日期": {
+    "zh-Hant-HK": "日期",
+    "zh-Hans": "日期",
+    "en": "Date"
+  },
+  "分類": {
+    "zh-Hant-HK": "分類",
+    "zh-Hans": "分类",
+    "en": "Category"
+  },
+  "預估金額（HKD）": {
+    "zh-Hant-HK": "預估金額（HKD）",
+    "zh-Hans": "预估金额（HKD）",
+    "en": "Estimated amount (HKD)"
+  },
+  "實付金額（HKD，選填）": {
+    "zh-Hant-HK": "實付金額（HKD，選填）",
+    "zh-Hans": "实付金额（HKD，选填）",
+    "en": "Actual amount (HKD, optional)"
+  },
+  "備註（選填）": {
+    "zh-Hant-HK": "備註（選填）",
+    "zh-Hans": "备注（选填）",
+    "en": "Notes (optional)"
+  },
+  "支出紀錄": {
+    "zh-Hant-HK": "支出紀錄",
+    "zh-Hans": "支出记录",
+    "en": "Expense record"
+  },
+  "提醒時間及重複頻率由你設定，請依照獸醫指示安排。完成後才會建立下一次重複提醒，不會自行推算療程。": {
+    "zh-Hant-HK": "提醒時間及重複頻率由你設定，請依照獸醫指示安排。完成後才會建立下一次重複提醒，不會自行推算療程。",
+    "zh-Hans": "提醒时间及重复频率由你设置，请依照兽医指示安排。完成后才会建立下一次重复提醒，不会自行推算疗程。",
+    "en": "You choose the time and frequency. Follow your vet’s instructions. The next repeat is created only after you mark this one complete; treatment schedules are never inferred."
+  },
+  "本機通知只在這部裝置發出；開啟各寵物的提醒頁可同步其安排。請勿把通知視為醫療或緊急警報。": {
+    "zh-Hant-HK": "本機通知只在這部裝置發出；開啟各寵物的提醒頁可同步其安排。請勿把通知視為醫療或緊急警報。",
+    "zh-Hans": "本机通知只在这部装置发出；打开各宠物的提醒页可同步其安排。请勿把通知视为医疗或紧急警报。",
+    "en": "Local alerts are delivered only on this device. Open each pet’s reminders to sync its plans. Do not rely on these alerts for medical or emergency monitoring."
+  },
+  "暫時沒有照顧提醒": {
+    "zh-Hant-HK": "暫時沒有照顧提醒",
+    "zh-Hans": "暂时没有照顾提醒",
+    "en": "No care reminders yet"
+  },
+  "這部裝置的通知": {
+    "zh-Hant-HK": "這部裝置的通知",
+    "zh-Hans": "这部装置的通知",
+    "en": "Notifications on this device"
+  },
+  "本機提醒已開啟": {
+    "zh-Hant-HK": "本機提醒已開啟",
+    "zh-Hans": "本机提醒已打开",
+    "en": "Local reminders are on"
+  },
+  "本機提醒未開啟": {
+    "zh-Hant-HK": "本機提醒未開啟",
+    "zh-Hans": "本机提醒未打开",
+    "en": "Local reminders are off"
+  },
+  "允許本機提醒": {
+    "zh-Hant-HK": "允許本機提醒",
+    "zh-Hans": "允许本机提醒",
+    "en": "Allow local reminders"
+  },
+  "開啟系統通知設定": {
+    "zh-Hant-HK": "開啟系統通知設定",
+    "zh-Hans": "打开系统通知设置",
+    "en": "Open notification settings"
+  },
+  "關閉本機提醒": {
+    "zh-Hant-HK": "關閉本機提醒",
+    "zh-Hans": "关闭本机提醒",
+    "en": "Turn off local reminders"
+  },
+  "完成時間：%@": {
+    "zh-Hant-HK": "完成時間：%@",
+    "zh-Hans": "完成时间：%@",
+    "en": "Completed at: %@"
+  },
+  "完成者帳戶：%@": {
+    "zh-Hant-HK": "完成者帳戶：%@",
+    "zh-Hans": "完成者账户：%@",
+    "en": "Completed by account: %@"
+  },
+  "完成": {
+    "zh-Hant-HK": "完成",
+    "zh-Hans": "完成",
+    "en": "Complete"
+  },
+  "稍後提醒": {
+    "zh-Hant-HK": "稍後提醒",
+    "zh-Hans": "稍后提醒",
+    "en": "Remind me later"
+  },
+  "取消這項提醒": {
+    "zh-Hant-HK": "取消這項提醒",
+    "zh-Hans": "取消这项提醒",
+    "en": "Cancel this reminder"
+  },
+  "更多提醒選項": {
+    "zh-Hant-HK": "更多提醒選項",
+    "zh-Hans": "更多提醒选项",
+    "en": "More reminder options"
+  },
+  "照顧安排": {
+    "zh-Hant-HK": "照顧安排",
+    "zh-Hans": "照顾安排",
+    "en": "Care plan"
+  },
+  "提醒名稱": {
+    "zh-Hant-HK": "提醒名稱",
+    "zh-Hans": "提醒名称",
+    "en": "Reminder title"
+  },
+  "提醒時間": {
+    "zh-Hant-HK": "提醒時間",
+    "zh-Hans": "提醒时间",
+    "en": "Reminder time"
+  },
+  "重複": {
+    "zh-Hant-HK": "重複",
+    "zh-Hans": "重复",
+    "en": "Repeat"
+  },
+  "請自行輸入獸醫或你訂下的時間；VetMap 不會提供用藥劑量或治療建議。": {
+    "zh-Hant-HK": "請自行輸入獸醫或你訂下的時間；VetMap 不會提供用藥劑量或治療建議。",
+    "zh-Hans": "请自行输入兽医或你订下的时间；VetMap 不会提供用药剂量或治疗建议。",
+    "en": "Enter the time set by you or your vet. VetMap does not recommend medication doses or treatment."
+  },
+  "刪除寵物及全部照顧紀錄": {
+    "zh-Hant-HK": "刪除寵物及全部照顧紀錄",
+    "zh-Hans": "删除宠物及全部照顾记录",
+    "en": "Delete pet and all care records"
+  },
+  "正在刪除私人資料…": {
+    "zh-Hant-HK": "正在刪除私人資料…",
+    "zh-Hans": "正在删除私人资料…",
+    "en": "Deleting private data…"
+  },
+  "刪除這隻寵物及所有私人紀錄？": {
+    "zh-Hant-HK": "刪除這隻寵物及所有私人紀錄？",
+    "zh-Hans": "删除这只宠物及所有私人记录？",
+    "en": "Delete this pet and all private records?"
+  },
+  "永久刪除": {
+    "zh-Hant-HK": "永久刪除",
+    "zh-Hans": "永久删除",
+    "en": "Delete permanently"
+  },
+  "看診、支出、提醒及分享權限會一併刪除，家人亦無法再存取。此操作無法復原。": {
+    "zh-Hant-HK": "看診、支出、提醒及分享權限會一併刪除，家人亦無法再存取。此操作無法復原。",
+    "zh-Hans": "看诊、支出、提醒及分享权限会一并删除，家人也无法再访问。此操作无法恢复。",
+    "en": "Visits, expenses, reminders and sharing access will all be deleted. Family members will lose access. This cannot be undone."
+  },
+  "未能完成刪除，請檢查網絡及擁有者權限後重試。": {
+    "zh-Hant-HK": "未能完成刪除，請檢查網絡及擁有者權限後重試。",
+    "zh-Hans": "无法完成删除，请检查网络及所有者权限后重试。",
+    "en": "Could not complete deletion. Check your connection and owner access, then retry."
+  },
+  "再次提醒時間": {
+    "zh-Hant-HK": "再次提醒時間",
+    "zh-Hans": "再次提醒时间",
+    "en": "Remind again at"
+  }
+}

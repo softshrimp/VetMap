@@ -7,6 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D13000000000000000000021 /* PetAttachment.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000021 /* PetAttachment.swift */; };
+		D13000000000000000000022 /* PetAttachmentStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000022 /* PetAttachmentStore.swift */; };
+		D13000000000000000000023 /* PetAttachmentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000023 /* PetAttachmentsView.swift */; };
+		D13000000000000000000001 /* ClinicComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000001 /* ClinicComparison.swift */; };
+		D13000000000000000000002 /* ClinicDiscoveryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000002 /* ClinicDiscoveryStore.swift */; };
+		D13000000000000000000003 /* ClinicComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000003 /* ClinicComparisonView.swift */; };
+		D13000000000000000000004 /* EmergencyContactsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000004 /* EmergencyContactsView.swift */; };
+		D13000000000000000000005 /* PetCare.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000005 /* PetCare.swift */; };
+		D13000000000000000000006 /* PetCareStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000006 /* PetCareStore.swift */; };
+		D13000000000000000000007 /* PetCareNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000007 /* PetCareNotifications.swift */; };
+		D13000000000000000000008 /* PetCareHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000008 /* PetCareHomeView.swift */; };
+		D13000000000000000000009 /* PetVisitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000009 /* PetVisitsView.swift */; };
+		D13000000000000000000010 /* PetExpensesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000010 /* PetExpensesView.swift */; };
+		D13000000000000000000011 /* PetRemindersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000011 /* PetRemindersView.swift */; };
+		D13000000000000000000012 /* PetSharingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000012 /* PetSharingStore.swift */; };
+		D13000000000000000000013 /* PetCareSharingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000013 /* PetCareSharingView.swift */; };
+		D13000000000000000000014 /* ChatDevicePreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000014 /* ChatDevicePreferencesStore.swift */; };
+		D13000000000000000000015 /* MyContributionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000015 /* MyContributionsStore.swift */; };
+		D13000000000000000000016 /* ChatClinicPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000016 /* ChatClinicPicker.swift */; };
+		D13000000000000000000017 /* MyContributionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000017 /* MyContributionsView.swift */; };
+		D13000000000000000000018 /* ClinicMaintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000018 /* ClinicMaintenance.swift */; };
+		D13000000000000000000019 /* ClinicMaintenanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000019 /* ClinicMaintenanceStore.swift */; };
+		D13000000000000000000020 /* ClinicMaintenanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13100000000000000000020 /* ClinicMaintenanceView.swift */; };
 		01A1B1C2D3E4F5A6B7C8D9E0 /* VetMapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A1B1C2D3E4F5A6B7C8D9E0 /* VetMapApp.swift */; };
 		03A1B1C2D3E4F5A6B7C8D9E0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04A1B1C2D3E4F5A6B7C8D9E0 /* ContentView.swift */; };
 		06EE4CA45B454052BAD84CCA /* RatingPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FED1A632B7249B0A7DC20B7 /* RatingPrompt.swift */; };
@@ -151,6 +174,29 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D13100000000000000000021 /* PetAttachment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Models/PetAttachment.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000022 /* PetAttachmentStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/PetAttachmentStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000023 /* PetAttachmentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetAttachments/PetAttachmentsView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000001 /* ClinicComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Models/ClinicComparison.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000002 /* ClinicDiscoveryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/ClinicDiscoveryStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000003 /* ClinicComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/Clinics/ClinicComparisonView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000004 /* EmergencyContactsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/Clinics/EmergencyContactsView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000005 /* PetCare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Models/PetCare.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000006 /* PetCareStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/PetCareStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000007 /* PetCareNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/PetCareNotifications.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000008 /* PetCareHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetCare/PetCareHomeView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000009 /* PetVisitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetCare/PetVisitsView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000010 /* PetExpensesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetCare/PetExpensesView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000011 /* PetRemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetCare/PetRemindersView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000012 /* PetSharingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/PetSharingStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000013 /* PetCareSharingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/PetCare/PetCareSharingView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000014 /* ChatDevicePreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/ChatDevicePreferencesStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000015 /* MyContributionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/MyContributionsStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000016 /* ChatClinicPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/Chat/ChatClinicPicker.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000017 /* MyContributionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/Profile/MyContributionsView.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000018 /* ClinicMaintenance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Models/ClinicMaintenance.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000019 /* ClinicMaintenanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Services/ClinicMaintenanceStore.swift"; sourceTree = SOURCE_ROOT; };
+		D13100000000000000000020 /* ClinicMaintenanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VetMap/Views/Admin/ClinicMaintenanceView.swift"; sourceTree = SOURCE_ROOT; };
 		00534FDABECEC47FFBB7F277 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = EmptyStateView.swift; path = VetMap/Utilities/EmptyStateView.swift; sourceTree = SOURCE_ROOT; };
 		0067472989BAC4C8FC1C2C11 /* IAPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IAPService.swift; path = VetMap/Services/IAPService.swift; sourceTree = SOURCE_ROOT; };
 		SUPP0001D3E4F5A6B7C8D9E0 /* SupportDeveloperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportDeveloperViewModel.swift; sourceTree = "<group>"; };
@@ -319,6 +365,36 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		D13200000000000000000001 /* Next Release */ = {
+			isa = PBXGroup;
+			children = (
+				D13100000000000000000021 /* PetAttachment.swift */,
+				D13100000000000000000022 /* PetAttachmentStore.swift */,
+				D13100000000000000000023 /* PetAttachmentsView.swift */,
+				D13100000000000000000001 /* ClinicComparison.swift */,
+				D13100000000000000000002 /* ClinicDiscoveryStore.swift */,
+				D13100000000000000000003 /* ClinicComparisonView.swift */,
+				D13100000000000000000004 /* EmergencyContactsView.swift */,
+				D13100000000000000000005 /* PetCare.swift */,
+				D13100000000000000000006 /* PetCareStore.swift */,
+				D13100000000000000000007 /* PetCareNotifications.swift */,
+				D13100000000000000000008 /* PetCareHomeView.swift */,
+				D13100000000000000000009 /* PetVisitsView.swift */,
+				D13100000000000000000010 /* PetExpensesView.swift */,
+				D13100000000000000000011 /* PetRemindersView.swift */,
+				D13100000000000000000012 /* PetSharingStore.swift */,
+				D13100000000000000000013 /* PetCareSharingView.swift */,
+				D13100000000000000000014 /* ChatDevicePreferencesStore.swift */,
+				D13100000000000000000015 /* MyContributionsStore.swift */,
+				D13100000000000000000016 /* ChatClinicPicker.swift */,
+				D13100000000000000000017 /* MyContributionsView.swift */,
+				D13100000000000000000018 /* ClinicMaintenance.swift */,
+				D13100000000000000000019 /* ClinicMaintenanceStore.swift */,
+				D13100000000000000000020 /* ClinicMaintenanceView.swift */,
+			);
+			name = "Next Release";
+			sourceTree = "<group>";
+		};
 		186142839E7E79CCD3D53F48 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -349,6 +425,7 @@
 		21A1B1C2D3E4F5A6B7C8D9E0 /* VetMap */ = {
 			isa = PBXGroup;
 			children = (
+				D13200000000000000000001 /* Next Release */,
 				02A1B1C2D3E4F5A6B7C8D9E0 /* VetMapApp.swift */,
 				04A1B1C2D3E4F5A6B7C8D9E0 /* ContentView.swift */,
 				23A1B1C2D3E4F5A6B7C8D9E0 /* Models */,
@@ -731,6 +808,7 @@
 				Base,
 				"zh-Hans",
 				"zh-Hant",
+				"zh-Hant-HK",
 			);
 			mainGroup = 20A1B1C2D3E4F5A6B7C8D9E0;
 			packageReferences = (
@@ -791,6 +869,29 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D13000000000000000000021 /* PetAttachment.swift in Sources */,
+				D13000000000000000000022 /* PetAttachmentStore.swift in Sources */,
+				D13000000000000000000023 /* PetAttachmentsView.swift in Sources */,
+				D13000000000000000000001 /* ClinicComparison.swift in Sources */,
+				D13000000000000000000002 /* ClinicDiscoveryStore.swift in Sources */,
+				D13000000000000000000003 /* ClinicComparisonView.swift in Sources */,
+				D13000000000000000000004 /* EmergencyContactsView.swift in Sources */,
+				D13000000000000000000005 /* PetCare.swift in Sources */,
+				D13000000000000000000006 /* PetCareStore.swift in Sources */,
+				D13000000000000000000007 /* PetCareNotifications.swift in Sources */,
+				D13000000000000000000008 /* PetCareHomeView.swift in Sources */,
+				D13000000000000000000009 /* PetVisitsView.swift in Sources */,
+				D13000000000000000000010 /* PetExpensesView.swift in Sources */,
+				D13000000000000000000011 /* PetRemindersView.swift in Sources */,
+				D13000000000000000000012 /* PetSharingStore.swift in Sources */,
+				D13000000000000000000013 /* PetCareSharingView.swift in Sources */,
+				D13000000000000000000014 /* ChatDevicePreferencesStore.swift in Sources */,
+				D13000000000000000000015 /* MyContributionsStore.swift in Sources */,
+				D13000000000000000000016 /* ChatClinicPicker.swift in Sources */,
+				D13000000000000000000017 /* MyContributionsView.swift in Sources */,
+				D13000000000000000000018 /* ClinicMaintenance.swift in Sources */,
+				D13000000000000000000019 /* ClinicMaintenanceStore.swift in Sources */,
+				D13000000000000000000020 /* ClinicMaintenanceView.swift in Sources */,
 				AACC0002D3E4F5A6B7C8D9E0 /* AccountSettingsView.swift in Sources */,
 				AAAA0002D3E4F5A6B7C8D9E0 /* Moderation.swift in Sources */,
 				AAAA0004D3E4F5A6B7C8D9E0 /* ModerationStore.swift in Sources */,

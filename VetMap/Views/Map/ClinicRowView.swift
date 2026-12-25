@@ -3,6 +3,7 @@ import Foundation
 import SwiftUI
 
 struct ClinicRowView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let clinic: VetClinic
     let currentLocation: CLLocation?
     let availabilityDate: Date
@@ -14,7 +15,10 @@ struct ClinicRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 11) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .top, spacing: 10) {
+                ClinicAvatar(name: clinic.name, size: 38, font: .subheadline)
+                    .accessibilityHidden(true)
+
                 VStack(alignment: .leading, spacing: 4) {
                     Text(clinic.name)
                         .font(.subheadline.weight(.semibold))
@@ -30,13 +34,21 @@ struct ClinicRowView: View {
                     ClinicAvailabilityBadge(clinic: clinic, compact: true)
                 }
 
-                Spacer(minLength: 12)
+                Spacer(minLength: 8)
 
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(clinic.distanceText(from: currentLocation))
-                        .font(.caption)
+                        .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
+                        .contentTransition(.numericText())
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(AppTheme.nestedSurface(for: colorScheme), in: Capsule())
+                        .overlay(
+                            Capsule()
+                                .stroke(AppTheme.hairline, lineWidth: colorScheme == .dark ? 0.75 : 0)
+                        )
                 }
             }
 
@@ -51,19 +63,30 @@ struct ClinicRowView: View {
             }
 
             if isSelected, let onOpenDetails {
-                if isUrgentMode {
-                    urgentActions
-                } else {
-                    detailsButton(onOpenDetails)
+                Group {
+                    if isUrgentMode {
+                        urgentActions
+                    } else {
+                        detailsButton(onOpenDetails)
+                    }
                 }
+                .appReveal()
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .appCard(
-            fill: Color(.systemBackground),
-            stroke: isSelected ? AppTheme.primary.opacity(0.45) : AppTheme.hairline
+            stroke: isSelected
+                ? (colorScheme == .dark ? AppTheme.primaryDarkText.opacity(0.60) : AppTheme.primary.opacity(0.45))
+                : AppTheme.hairline
         )
+        .shadow(
+            color: isSelected ? AppTheme.primary.opacity(colorScheme == .dark ? 0.22 : 0.12) : .clear,
+            radius: isSelected ? 8 : 0,
+            y: isSelected ? 2 : 0
+        )
+        .appSnappyMotion(value: isSelected)
+        .appSnappyMotion(value: isUrgentMode)
         .contentShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityLabel)
@@ -110,7 +133,10 @@ struct ClinicRowView: View {
         systemImage: String,
         action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
+        Button {
+            Haptics.light()
+            action()
+        } label: {
             Label(title, systemImage: systemImage)
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
@@ -122,7 +148,10 @@ struct ClinicRowView: View {
     }
 
     private func detailsButton(_ action: @escaping () -> Void) -> some View {
-        Button(action: action) {
+        Button {
+            Haptics.light()
+            action()
+        } label: {
             Text("查看詳情")
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
