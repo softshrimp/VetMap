@@ -1,0 +1,147 @@
+{
+  "重新載入附件": {
+    "zh-Hant-HK": "重新載入附件",
+    "zh-Hans": "重新加载附件",
+    "en": "Reload Attachments"
+  },
+  "私人附件需要網絡連線，以確認最新分享權限。": {
+    "zh-Hant-HK": "私人附件需要網絡連線，以確認最新分享權限。",
+    "zh-Hans": "私人附件需要网络连接，以确认最新分享权限。",
+    "en": "Private attachments require an internet connection to confirm current sharing permissions."
+  },
+  "私人附件": {
+    "zh-Hant-HK": "私人附件",
+    "zh-Hans": "私人附件",
+    "en": "Private Attachments"
+  },
+  "相片及文件": {
+    "zh-Hant-HK": "相片及文件",
+    "zh-Hans": "照片及文件",
+    "en": "Photos and Documents"
+  },
+  "正在載入私人附件…": {
+    "zh-Hant-HK": "正在載入私人附件…",
+    "zh-Hans": "正在加载私人附件…",
+    "en": "Loading private attachments…"
+  },
+  "正在處理附件…": {
+    "zh-Hant-HK": "正在處理附件…",
+    "zh-Hans": "正在处理附件…",
+    "en": "Processing attachment…"
+  },
+  "未有附件。你可保存收據、報告副本或照顧相片。": {
+    "zh-Hant-HK": "未有附件。你可保存收據、報告副本或照顧相片。",
+    "zh-Hans": "暂无附件。你可以保存收据、报告副本或照顾照片。",
+    "en": "No attachments yet. Save receipts, report copies or care photos here."
+  },
+  "刪除這份私人附件？": {
+    "zh-Hant-HK": "刪除這份私人附件？",
+    "zh-Hans": "删除这份私人附件？",
+    "en": "Delete this private attachment?"
+  },
+  "刪除附件": {
+    "zh-Hant-HK": "刪除附件",
+    "zh-Hans": "删除附件",
+    "en": "Delete Attachment"
+  },
+  "取消": {
+    "zh-Hant-HK": "取消",
+    "zh-Hans": "取消",
+    "en": "Cancel"
+  },
+  "所有獲邀家人都將無法再存取這份附件。已另行分享的副本不會被刪除。": {
+    "zh-Hant-HK": "所有獲邀家人都將無法再存取這份附件。已另行分享的副本不會被刪除。",
+    "zh-Hans": "所有受邀家人都将无法再访问这份附件。已另行分享的副本不会被删除。",
+    "en": "Invited family members will also lose access to this attachment. Copies already shared elsewhere will not be deleted."
+  },
+  "附件由照顧者自行上載，未經 VetMap 核實，不代表正式病歷或醫療建議。": {
+    "zh-Hant-HK": "附件由照顧者自行上載，未經 VetMap 核實，不代表正式病歷或醫療建議。",
+    "zh-Hans": "附件由照顾者自行上传，未经 VetMap 核实，不代表正式病历或医疗建议。",
+    "en": "Attachments are uploaded by carers and are not verified by VetMap. They are not an official medical record or medical advice."
+  },
+  "只有你及獲邀家人可存取。使用預覽內的分享功能前，請確認收件人；分享出去的副本不受 VetMap 權限控制。": {
+    "zh-Hant-HK": "只有你及獲邀家人可存取。使用預覽內的分享功能前，請確認收件人；分享出去的副本不受 VetMap 權限控制。",
+    "zh-Hans": "只有你及受邀家人可以访问。使用预览内的分享功能前，请确认收件人；分享出去的副本不受 VetMap 权限控制。",
+    "en": "Only you and invited family members have access. Check the recipient before sharing from the preview. Copies shared elsewhere are no longer controlled by VetMap permissions."
+  },
+  "你目前只有檢視權限": {
+    "zh-Hant-HK": "你目前只有檢視權限",
+    "zh-Hans": "你目前只有查看权限",
+    "en": "You currently have view-only access"
+  },
+  "加入相片": {
+    "zh-Hant-HK": "加入相片",
+    "zh-Hans": "添加照片",
+    "en": "Add Photo"
+  },
+  "加入 PDF 文件": {
+    "zh-Hant-HK": "加入 PDF 文件",
+    "zh-Hans": "添加 PDF 文件",
+    "en": "Add PDF Document"
+  },
+  "每份最多 10 MiB；支援 JPEG、PNG、HEIC、HEIF、WebP 及 PDF。": {
+    "zh-Hant-HK": "每份最多 10 MiB；支援 JPEG、PNG、HEIC、HEIF、WebP 及 PDF。",
+    "zh-Hans": "每份最多 10 MiB；支持 JPEG、PNG、HEIC、HEIF、WebP 及 PDF。",
+    "en": "Up to 10 MiB per file. JPEG, PNG, HEIC, HEIF, WebP and PDF are supported."
+  },
+  "暫時未能連接私人附件服務，請稍後再試。": {
+    "zh-Hant-HK": "暫時未能連接私人附件服務，請稍後再試。",
+    "zh-Hans": "暂时无法连接私人附件服务，请稍后再试。",
+    "en": "The private attachment service is unavailable. Please try again later."
+  },
+  "請先登入，才可開啟私人附件。": {
+    "zh-Hant-HK": "請先登入，才可開啟私人附件。",
+    "zh-Hans": "请先登录，才可打开私人附件。",
+    "en": "Sign in to open private attachments."
+  },
+  "登入帳戶已更改，請返回寵物清單重新開啟附件。": {
+    "zh-Hant-HK": "登入帳戶已更改，請返回寵物清單重新開啟附件。",
+    "zh-Hans": "登录账户已更改，请返回宠物列表重新打开附件。",
+    "en": "Your signed-in account has changed. Return to your pet list and reopen attachments."
+  },
+  "沒有存取附件的權限，或家人分享權限已更改。": {
+    "zh-Hant-HK": "沒有存取附件的權限，或家人分享權限已更改。",
+    "zh-Hans": "没有访问附件的权限，或家人分享权限已更改。",
+    "en": "Attachment access is unavailable, or family sharing permissions have changed."
+  },
+  "附件資料不完整或格式不受支援，未有開啟檔案。": {
+    "zh-Hant-HK": "附件資料不完整或格式不受支援，未有開啟檔案。",
+    "zh-Hans": "附件资料不完整或格式不受支持，未打开文件。",
+    "en": "The attachment is incomplete or unsupported. The file was not opened."
+  },
+  "請選擇 JPEG、PNG、HEIC、HEIF 或 WebP 相片。": {
+    "zh-Hant-HK": "請選擇 JPEG、PNG、HEIC、HEIF 或 WebP 相片。",
+    "zh-Hans": "请选择 JPEG、PNG、HEIC、HEIF 或 WebP 照片。",
+    "en": "Choose a JPEG, PNG, HEIC, HEIF or WebP photo."
+  },
+  "這個檔案不是有效的 PDF，請重新選擇。": {
+    "zh-Hant-HK": "這個檔案不是有效的 PDF，請重新選擇。",
+    "zh-Hans": "这个文件不是有效的 PDF，请重新选择。",
+    "en": "This is not a valid PDF. Please choose another file."
+  },
+  "附件不可為空白，每份最多 10 MiB。": {
+    "zh-Hant-HK": "附件不可為空白，每份最多 10 MiB。",
+    "zh-Hans": "附件不能为空，每份最多 10 MiB。",
+    "en": "Attachments cannot be empty and must be no larger than 10 MiB each."
+  },
+  "未能完成附件儲存；部分上載內容可能需要稍後清理。請稍後再試。": {
+    "zh-Hant-HK": "未能完成附件儲存；部分上載內容可能需要稍後清理。請稍後再試。",
+    "zh-Hans": "未能完成附件保存；部分上传内容可能需要稍后清理。请稍后再试。",
+    "en": "The attachment could not be saved. Some uploaded data may need later cleanup. Please try again later."
+  },
+  "未能讀取所選檔案，請重新選擇。": {
+    "zh-Hant-HK": "未能讀取所選檔案，請重新選擇。",
+    "zh-Hans": "未能读取所选文件，请重新选择。",
+    "en": "The selected file could not be read. Please choose it again."
+  },
+  "未能清除私人預覽暫存檔；請關閉 VetMap 後重新開啟。": {
+    "zh-Hant-HK": "未能清除私人預覽暫存檔；請關閉 VetMap 後重新開啟。",
+    "zh-Hans": "未能清除私人预览临时文件；请关闭 VetMap 后重新打开。",
+    "en": "Private preview files could not be cleared. Close and reopen VetMap."
+  },
+  "未能完成附件操作。請確認網絡及分享權限後重試。": {
+    "zh-Hant-HK": "未能完成附件操作。請確認網絡及分享權限後重試。",
+    "zh-Hans": "未能完成附件操作。请确认网络及分享权限后重试。",
+    "en": "The attachment action could not be completed. Check your connection and sharing permissions, then try again."
+  }
+}

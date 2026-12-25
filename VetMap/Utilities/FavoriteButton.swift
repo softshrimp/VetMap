@@ -492,6 +492,7 @@ final class CatalogFavoritesStore: ObservableObject {
 
 struct FavoriteButton: View {
     let clinicID: String
+    @Environment(\.appReduceMotion) private var reduceMotion
     @ObservedObject private var auth = AuthViewModel.shared
     @ObservedObject private var favorites = ClinicFavoritesStore.shared
     @State private var showLogin = false
@@ -503,6 +504,7 @@ struct FavoriteButton: View {
 
     var body: some View {
         Button {
+            Haptics.light()
             let desiredValue = !isFavorite
             if auth.authState == .signedIn {
                 Task {
@@ -517,15 +519,20 @@ struct FavoriteButton: View {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .foregroundStyle(isFavorite ? Color.red : Color.secondary)
                     .font(.title3)
+                    .contentTransition(.symbolEffect(.replace))
+                    .symbolEffect(.bounce, value: reduceMotion ? false : isFavorite)
                     .opacity(favorites.isUpdating(clinicID) ? 0.25 : 1)
 
                 if favorites.isUpdating(clinicID) {
                     ProgressView()
                         .controlSize(.small)
+                        .transition(.opacity)
                 }
             }
             .frame(width: 44, height: 44)
             .contentShape(Circle())
+            .appSnappyMotion(value: favorites.isUpdating(clinicID))
+            .appSnappyMotion(value: isFavorite)
         }
         .buttonStyle(.plain)
         .disabled(favorites.isUpdating(clinicID))
@@ -580,6 +587,7 @@ struct CatalogFavoriteButton: View {
     let itemID: String
     let kind: SavedCatalogItemKind
 
+    @Environment(\.appReduceMotion) private var reduceMotion
     @ObservedObject private var auth = AuthViewModel.shared
     @ObservedObject private var favorites = CatalogFavoritesStore.shared
     @State private var showLogin = false
@@ -616,6 +624,7 @@ struct CatalogFavoriteButton: View {
 
     var body: some View {
         Button {
+            Haptics.light()
             let desiredValue = !isSaved
             if auth.authState == .signedIn {
                 Task {
@@ -630,15 +639,20 @@ struct CatalogFavoriteButton: View {
                 Image(systemName: isSaved ? "heart.fill" : "heart")
                     .foregroundStyle(isSaved ? Color.red : Color.secondary)
                     .font(.title3)
+                    .contentTransition(.symbolEffect(.replace))
+                    .symbolEffect(.bounce, value: reduceMotion ? false : isSaved)
                     .opacity(favorites.isUpdating(itemID) ? 0.25 : 1)
 
                 if favorites.isUpdating(itemID) {
                     ProgressView()
                         .controlSize(.small)
+                        .transition(.opacity)
                 }
             }
             .frame(width: 44, height: 44)
             .contentShape(Circle())
+            .appSnappyMotion(value: favorites.isUpdating(itemID))
+            .appSnappyMotion(value: isSaved)
         }
         .buttonStyle(.plain)
         .disabled(

@@ -23,6 +23,7 @@ struct ErrorBanner: View {
 
             if let onDismiss {
                 Button {
+                    Haptics.light()
                     withAnimation(AppMotion.animation(reduceMotion: reduceMotion)) {
                         onDismiss()
                     }
@@ -31,19 +32,13 @@ struct ErrorBanner: View {
                         .font(.caption.weight(.bold))
                         .foregroundStyle(.secondary)
                         .frame(width: 44, height: 44)
+                        .contentShape(Circle())
                 }
                 .accessibilityLabel("關閉")
             }
         }
         .padding(12)
-        .background(
-            tint.opacity(0.12),
-            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                .stroke(tint.opacity(0.22), lineWidth: 1)
-        )
+        .appCard(fill: tint.opacity(0.11), stroke: tint.opacity(0.24))
         .appReveal()
     }
 }
@@ -57,15 +52,26 @@ struct ErrorRetryView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Image(systemName: icon)
-                .font(.system(size: 40))
-                .foregroundStyle(AppTheme.warning)
-                .frame(width: 80, height: 80)
-                .background(
-                    AppTheme.warning.opacity(0.12),
-                    in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
-                )
-                .accessibilityHidden(true)
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [AppTheme.warning.opacity(0.18), AppTheme.warning.opacity(0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 80, height: 80)
+
+                Circle()
+                    .stroke(AppTheme.warning.opacity(0.26), lineWidth: 1.25)
+                    .frame(width: 80, height: 80)
+
+                Image(systemName: icon)
+                    .font(.system(size: 36, weight: .semibold))
+                    .foregroundStyle(AppTheme.warning)
+            }
+            .accessibilityHidden(true)
 
             VStack(spacing: 6) {
                 Text(title)
@@ -79,20 +85,25 @@ struct ErrorRetryView: View {
 
             if let onRetry {
                 Button {
+                    Haptics.light()
                     onRetry()
                 } label: {
                     Label(retryLabel, systemImage: "arrow.clockwise")
                         .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: 180)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: 180, minHeight: 44)
+                        .background(
+                            AppTheme.primary,
+                            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+                        )
+                        .shadow(color: AppTheme.primary.opacity(0.20), radius: 6, y: 2)
                 }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.roundedRectangle(radius: AppTheme.cardRadius))
-                .tint(AppTheme.primary)
+                .buttonStyle(.appCard)
             }
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppTheme.screenBackground)
+        .organicBackground()
     }
 }
 

@@ -22,6 +22,37 @@ service firebase.storage {
         && request.resource.contentType.matches('image/(jpeg|png|heic|heif|webp)');
     }
 
+    function petProfile(petId) {
+      return firestore.get(/databases/(default)/documents/petProfiles/$(petId)).data;
+    }
+
+    function petMember(petId) {
+      let pet = petProfile(petId);
+      return signedIn() && request.auth.uid in pet.memberIds
+        && !('deletionRequestedAt' in pet);
+    }
+
+    function petEditor(petId) {
+      return petMember(petId) && request.auth.uid in petProfile(petId).editorIds;
+    }
+
+    // New private files never use the public content path. Editors create
+    // immutable objects; the metadata record is created only after upload.
+    match /petProfiles/{petId}/attachments/{attachmentId}/{fileName} {
+      allow read: if petMember(petId)
+        && firestore.exists(/databases/(default)/documents/petProfiles/$(petId)/attachments/$(attachmentId))
+        && firestore.get(/databases/(default)/documents/petProfiles/$(petId)/attachments/$(attachmentId)).data.storagePath
+          == 'petProfiles/' + petId + '/attachments/' + attachmentId + '/' + fileName;
+      allow create: if petEditor(petId)
+        && request.resource.size > 0 && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType in [
+          'application/pdf', 'image/jpeg', 'image/png', 'image/heic', 'image/heif', 'image/webp'
+        ];
+      allow update: if false;
+      // Also permits cleanup if upload succeeded but metadata creation failed.
+      allow delete: if petEditor(petId);
+    }
+
     // Pending uploads are private to the author and moderators. A user cannot
     // overwrite another user's file or place a pending image in a public path.
     match /submissionUploads/{userId}/{submissionId}/{fileName} {

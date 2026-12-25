@@ -26,17 +26,20 @@ struct ProductsTab: View {
                     switch selectedSegment {
                     case .products:
                         productContent
-                            .appMotion(value: productContentState)
+                            .appSnappyMotion(value: productContentState)
                     case .insurance:
                         InsuranceListView(viewModel: insuranceViewModel)
                             .appReveal()
                     }
                 }
-                .appMotion(value: selectedSegment)
+                .appSnappyMotion(value: selectedSegment)
             }
             .organicBackground()
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.large)
+            .onChange(of: selectedSegment) { _, _ in
+                Haptics.selection()
+            }
             .task {
                 await productViewModel.loadProducts()
                 await insuranceViewModel.loadPlans()
@@ -47,28 +50,46 @@ struct ProductsTab: View {
     @ViewBuilder
     private var productContent: some View {
         if productViewModel.isLoading && productViewModel.products.isEmpty {
-            ProgressView("載入香港服務目錄…")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .appReveal()
+            ScrollView {
+                VStack(spacing: 12) {
+                    ForEach(0..<3, id: \.self) { _ in
+                        ShimmerRow()
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 32)
+            }
+            .accessibilityLabel("載入香港服務目錄…")
+            .appReveal()
         } else if let errorMessage = productViewModel.errorMessage,
                   productViewModel.products.isEmpty {
-            ContentUnavailableView {
-                Label("未能載入服務目錄", systemImage: "wifi.exclamationmark")
-            } description: {
-                Text(errorMessage)
-            } actions: {
-                Button("重試") {
-                    Task { await productViewModel.loadProducts() }
-                }
-                .buttonStyle(.borderedProminent)
+            ScrollView {
+                EmptyStateView(
+                    icon: "wifi.exclamationmark",
+                    title: "未能載入服務目錄",
+                    subtitle: LocalizedStringKey(errorMessage),
+                    action: (
+                        label: "重試",
+                        action: {
+                            Task { await productViewModel.loadProducts() }
+                        }
+                    )
+                )
+                .padding(16)
+                .padding(.bottom, 24)
             }
             .appReveal()
         } else if productViewModel.products.isEmpty {
-            ContentUnavailableView(
-                "暫未有服務資料",
-                systemImage: "storefront",
-                description: Text("經審核的香港寵物服務將會顯示在此。")
-            )
+            ScrollView {
+                EmptyStateView(
+                    icon: "storefront",
+                    title: "暫未有服務資料",
+                    subtitle: "經審核的香港寵物服務將會顯示在此。"
+                )
+                .padding(16)
+                .padding(.bottom, 24)
+            }
             .appReveal()
         } else {
             ProductListView(viewModel: productViewModel)
@@ -102,9 +123,13 @@ struct ProductsTab: View {
     private var navigationTitle: String {
         switch selectedSegment {
         case .products:
-            "寵物服務 (\(productViewModel.products.count))"
+            productViewModel.products.isEmpty
+                ? "寵物服務"
+                : "寵物服務 (\(productViewModel.products.count))"
         case .insurance:
-            "寵物保險 (\(insuranceViewModel.plans.count))"
+            insuranceViewModel.plans.isEmpty
+                ? "寵物保險"
+                : "寵物保險 (\(insuranceViewModel.plans.count))"
         }
     }
 }

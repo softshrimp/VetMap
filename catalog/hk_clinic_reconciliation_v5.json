@@ -1,0 +1,1069 @@
+{
+  "migrationId": "hk-clinics-v5-2026-12-13",
+  "verifiedAt": "2026-12-13T07:48:00.000Z",
+  "expiresAt": "2027-03-13T07:48:00.000Z",
+  "edits": [
+    {
+      "id": "clinic-hk-vetmap-vet-038",
+      "before": {
+        "name": "康迪亞獸醫",
+        "address": "香港跑馬地藍塘道5至7號低座地下及一樓",
+        "phone": "2679 1000",
+        "coordinate": null,
+        "updateTime": "2026-11-26T20:10:07.698508Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "藍塘道5-7號 The Ellipsis",
+        22.27012,
+        114.18553
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-041",
+      "before": {
+        "name": "葵涌動物診所",
+        "address": "香港新界葵涌葵豐街38至42號大鴻輝(葵涌)中心2期地下2號舖",
+        "phone": "2572 0977",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:45.377529Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf",
+        "https://hvoc.com.hk/en/contact-us/"
+      ],
+      "geo": null,
+      "change": {
+        "status": "needs_review",
+        "catalogHoldReason": "同址為豐盈急症室，電話屬跑馬地獸醫診所；實體資料錯配，暫停公開，並非確認結業。"
+      }
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-051",
+      "before": {
+        "name": "西區獸醫診所",
+        "address": "香港西營盤皇后大道西303號地下",
+        "phone": "2858 2211",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:46.558373Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "皇后大道西303號",
+        22.28702,
+        114.14212
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-052",
+      "before": {
+        "name": "方舟動物醫院",
+        "address": "香港西營盤水街25-35A號1號舖",
+        "phone": "2549 2330",
+        "coordinate": null,
+        "updateTime": "2026-11-26T20:10:07.698508Z"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-clinics/",
+        "https://petspace.group/en_hk/clinic-locations/"
+      ],
+      "geo": [
+        "ALS",
+        "25-35A Water Street / 水街35A號 樂新大廈",
+        22.28549,
+        114.13896
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-069",
+      "before": {
+        "name": "Dr.Shih獸醫診所",
+        "address": "香港九龍土瓜灣馬頭圍道418號地下3號舖",
+        "phone": "2383 8850",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:48.429640Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "馬頭圍道418號",
+        22.31901,
+        114.18733
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-070",
+      "before": {
+        "name": "街坊動物醫院",
+        "address": "香港九龍觀塘曉光街34-36號地下",
+        "phone": "2191 8993",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:48.543782Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "曉光街34號（34-38號曉光商業中心）",
+        22.31774,
+        114.23076
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-078",
+      "before": {
+        "name": "專寵獸醫診所",
+        "address": "香港九龍太子鴨寮街34號地舖",
+        "phone": "2368 1518",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:49.130300Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "鴨寮街34號",
+        22.32736,
+        114.16593
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-080",
+      "before": {
+        "name": "旺角動物診所",
+        "address": "香港九龍窩打老道66A地下",
+        "phone": "2323 4417",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:49.362461Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "窩打老道66號A舖（寶建大廈；Google Maps 同名、同電話、66A 地下同幢）",
+        22.31693,
+        114.1745
+      ],
+      "change": {
+        "phone": "2760 1026"
+      }
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-089",
+      "before": {
+        "name": "置樂動物診所",
+        "address": "香港新界屯門彩華花園地下13號舖",
+        "phone": "2430 1758",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:50.407171Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "GeoInfo",
+        "屯門彩華花園 816042 827427",
+        22.385953518,
+        113.980468479
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-096",
+      "before": {
+        "name": "馬鞍山動物醫療中心",
+        "address": "香港新界馬鞍山褔安花園地下2及17號舖",
+        "phone": "2633 8506",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:51.244928Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "馬鞍山福安花園 鞍駿街11號",
+        22.42496,
+        114.22878
+      ],
+      "change": {
+        "address": "香港新界馬鞍山福安花園地下2及17號舖"
+      }
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-102",
+      "before": {
+        "name": "聯邦動物診所",
+        "address": "香港新界大圍積存街46號葵偉樓地下",
+        "phone": "2698 2185 / 2687 0226",
+        "coordinate": {
+          "longitude": 114.17812,
+          "latitude": 22.3767
+        },
+        "updateTime": "2026-07-28T21:02:51.951847Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": null,
+      "change": {
+        "phone": "2698 2185"
+      }
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-106",
+      "before": {
+        "name": "SAA動物醫療中心",
+        "address": "香港新界元朗宏業西街21號雨後4至5號舖",
+        "phone": "2475 2231",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:52.413751Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "GeoInfo",
+        "雨後 宏業西街21號 820915 834525",
+        22.450102197,
+        114.027719507
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-115",
+      "before": {
+        "name": "元朗仁愛獸醫診所",
+        "address": "香港新界元朗福德街30A號地下",
+        "phone": "2394 7300",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:53.462123Z"
+      },
+      "sources": [
+        "https://petcore-vet.com/pages/%E5%85%83%E6%9C%97.html",
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "元朗福德街30號（仁愛官網30A店舖圖釘相距約3米，同幢）",
+        22.4457,
+        114.02834
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-124",
+      "before": {
+        "name": "N24社區動物醫院",
+        "address": "香港新界元朗洪水橋德興樓地下4-6號鋪",
+        "phone": "2956 5999",
+        "coordinate": null,
+        "updateTime": "2026-11-26T20:10:07.698508Z"
+      },
+      "sources": [
+        "https://n24.vet/",
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "洪水橋德興樓",
+        22.4325,
+        113.99539
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-127",
+      "before": {
+        "name": "荃灣獸醫寵物醫院",
+        "address": "香港新界荃灣沙咀道168號地下8號舖",
+        "phone": "2573 0028",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:54.777197Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "沙嘴道168號 友聯樓",
+        22.37185,
+        114.11224
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-128",
+      "before": {
+        "name": "沙咀道獸醫動物及珍禽異獸醫院",
+        "address": "香港新界荃灣沙咀道186號地下",
+        "phone": "2623 5500",
+        "coordinate": {
+          "latitude": 22.37202,
+          "longitude": 114.11333
+        },
+        "updateTime": "2026-07-28T21:02:54.894485Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "沙嘴道186號 友聯樓（非遊樂場）",
+        22.37174,
+        114.11248
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-129",
+      "before": {
+        "name": "享和動物醫療中心",
+        "address": "香港新界荃灣沙咀道136至138號地下",
+        "phone": "2490 3732",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:55.008752Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "沙嘴道136號及138號",
+        22.37217,
+        114.11173
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-135",
+      "before": {
+        "name": "西貢動物醫院",
+        "address": "香港新界西貢萬年街30號地下",
+        "phone": "2792 2206",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:02:55.702101Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "西貢萬年街30號",
+        22.38157,
+        114.27182
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-179",
+      "before": {
+        "name": "東方獸醫診所(元朗)",
+        "address": "香港新界元朗鳳攸北街昌威大廈26-27號地舖",
+        "phone": "2474 7680",
+        "coordinate": null,
+        "updateTime": "2026-07-28T21:03:00.394629Z"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "元朗昌威大廈 鳳攸北街9A號",
+        22.4442,
+        114.03354
+      ],
+      "change": {}
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-005",
+      "before": {
+        "name": "九龍貓醫院",
+        "address": "香港九龍深水埗鴨寮街22號地舖",
+        "phone": "2309 2011",
+        "coordinate": {
+          "longitude": 114.16611,
+          "latitude": 22.32721
+        },
+        "updateTime": "2026-07-28T21:02:41.340620Z"
+      },
+      "sources": [
+        "https://www.southerncrossvets.com/",
+        "https://www.hkvetspecialist.com/zh-hk"
+      ],
+      "geo": null,
+      "change": {
+        "name": "南十字獸醫醫療中心 Southern Cross Vets"
+      },
+      "hours": "09:30-19:30",
+      "note": "門診時間以院方公布為準，住院服務不等於24小時門診。"
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-010",
+      "before": {
+        "name": "香港獸醫中心",
+        "address": "香港九龍長沙灣道680號麗新商業中心1樓108B",
+        "phone": "2520 2373",
+        "coordinate": {
+          "longitude": 114.15201,
+          "latitude": 22.33908
+        },
+        "updateTime": "2026-07-28T21:02:41.973081Z"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-clinics/",
+        "https://petspace.group/en_hk/clinic-locations/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "金龍樓鳳琴街22號 821532 833745",
+        22.443063893,
+        114.033720895
+      ],
+      "change": {
+        "name": "香港獸醫中心－寵生堂",
+        "district": "元朗區",
+        "address": "香港新界元朗鳳琴街22號金龍樓地下13號舖"
+      },
+      "hours": "09:00-19:00",
+      "note": "與專一動物診所同址，寵生堂門診請致電2520 2373預約。"
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-112",
+      "before": {
+        "name": "專一動物診所",
+        "address": "香港新界元朗鳳琴街22號金龍樓地下13號",
+        "phone": "2470 6683",
+        "coordinate": {
+          "longitude": 114.03365,
+          "latitude": 22.44292
+        },
+        "updateTime": "2026-07-28T21:02:53.110470Z"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-services/24-hour-pet-hospital/",
+        "https://petspace.group/zh_hk/our-clinics/"
+      ],
+      "geo": null,
+      "change": {},
+      "hours": "24h",
+      "note": "24小時急症服務；普通門診及專科請先致電確認。"
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-141",
+      "before": {
+        "name": "將軍澳動物醫院",
+        "address": "香港新界將軍澳唐德街9號將軍澳中心B01A鋪",
+        "phone": "2244 6684",
+        "coordinate": {
+          "latitude": 22.3071,
+          "longitude": 114.25819
+        },
+        "updateTime": "2026-08-31T15:27:02.894414Z"
+      },
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://www.pets-central.com/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "藍塘滙 Brim28 844654 818090",
+        22.301733862,
+        114.258258353
+      ],
+      "change": {
+        "name": "Pets Central 將軍澳動物醫院",
+        "address": "香港新界將軍澳唐賢街29號Brim28藍塘滙地下3A號舖"
+      },
+      "hours": "08:30-20:30"
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-151",
+      "before": {
+        "name": "白石角動物醫院",
+        "address": "香港新界大埔9號科進路海鑽‧天賦海灣一號地舖",
+        "phone": "2638 2869",
+        "coordinate": {
+          "longitude": 114.20392,
+          "latitude": 22.43214
+        },
+        "updateTime": "2026-07-28T21:02:57.471303Z"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-clinics/",
+        "https://petspace.group/en_hk/clinic-locations/"
+      ],
+      "geo": null,
+      "change": {
+        "phone": "2368 9366",
+        "address": "香港新界大埔白石角科進路9號海鑽・天賦海灣地下1號舖"
+      },
+      "hours": "09:00-19:00"
+    },
+    {
+      "id": "clinic-hk-vetmap-vet-170",
+      "before": {
+        "name": "Discovery Bay Pet Space",
+        "address": "香港大嶼山愉景灣愉景北商場G38地下",
+        "phone": "2788 1599",
+        "coordinate": {
+          "longitude": 114.01256,
+          "latitude": 22.30604
+        },
+        "updateTime": "2026-07-28T21:02:59.572558Z"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-clinics/",
+        "https://petspace.group/en_hk/clinic-locations/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "愉景廣場 819774 817440",
+        22.295805502,
+        114.016811149
+      ],
+      "change": {
+        "address": "香港大嶼山愉景灣愉景廣場地下G51A號舖"
+      },
+      "hours": "09:00-19:00",
+      "note": "診所另設電話2987 9003，公眾假期請先查詢。"
+    }
+  ],
+  "add": [
+    {
+      "id": "hk-clinic-ntn",
+      "change": {
+        "name": "新界（北）動物醫療中心 NTN",
+        "district": "北區",
+        "address": "香港新界上水新豐路50至52號地下",
+        "phone": "2507 7411"
+      },
+      "sources": [
+        "https://www.ntnamc.vet/"
+      ],
+      "geo": [
+        "ALS",
+        "上水新豐路50-52號",
+        22.50614,
+        114.12682
+      ],
+      "hours": "09:00-00:00",
+      "note": "每日應診至午夜，大部分公眾假期營業，請先致電確認。",
+      "night": true
+    },
+    {
+      "id": "hk-clinic-pvh",
+      "change": {
+        "name": "護寵動物醫院 PVH",
+        "district": "西貢區",
+        "address": "香港新界將軍澳唐賢街33號Capri Place地庫1樓B03號舖",
+        "phone": "2988 8621"
+      },
+      "sources": [
+        "https://pvh-group.vet/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "Capri Place 844545 818247",
+        22.303152195,
+        114.257201347
+      ],
+      "hours": "10:00-22:00",
+      "note": "只在服務時間內提供急症，門診請先預約。",
+      "night": true
+    },
+    {
+      "id": "hk-clinic-lovely",
+      "change": {
+        "name": "可愛動物醫院",
+        "district": "油尖旺區",
+        "address": "香港九龍旺角塘尾道198號",
+        "phone": "3482 0313"
+      },
+      "sources": [
+        "https://www.1314pets.com/"
+      ],
+      "geo": [
+        "ALS",
+        "塘尾道198號",
+        22.32398,
+        114.16528
+      ],
+      "hours": "24h"
+    },
+    {
+      "id": "hk-clinic-pec-nt",
+      "change": {
+        "name": "新界動物急症醫院及影像診斷中心 PEC",
+        "district": "元朗區",
+        "address": "香港新界元朗水車館街28號萬金中心地下33至40號舖",
+        "phone": "2126 7440"
+      },
+      "sources": [
+        "https://pecvet.com/"
+      ],
+      "geo": [
+        "ALS",
+        "元朗水車館街28號",
+        22.44519,
+        114.03141
+      ],
+      "hours": "24h",
+      "note": "24小時急症，另設電話2126 7441。門診及影像檢查須預約；惡劣天氣安排請先查詢。"
+    },
+    {
+      "id": "hk-clinic-pets-r-us",
+      "change": {
+        "name": "長沙灣動物醫療中心 Pets R Us Veterinary",
+        "district": "深水埗區",
+        "address": "香港九龍長沙灣青山道124至126號Spark City 1樓全層",
+        "phone": "2338 3483"
+      },
+      "sources": [
+        "https://petsrushk.com/"
+      ],
+      "geo": [
+        "ALS",
+        "青山道124-126號（非長沙灣道）",
+        22.33541,
+        114.16054
+      ],
+      "hours": "10:00-20:00"
+    },
+    {
+      "id": "hk-clinic-nam-ao",
+      "change": {
+        "name": "藍澳動物醫院",
+        "district": "油尖旺區",
+        "address": "香港九龍大角咀大全街50號地下",
+        "phone": "2866 7083"
+      },
+      "sources": [
+        "https://namaoanimalhospital.com/"
+      ],
+      "geo": [
+        "ALS",
+        "大角咀大全街50號",
+        22.32209,
+        114.16068
+      ],
+      "hours": "10:00-19:00"
+    },
+    {
+      "id": "hk-clinic-royal-tin-hau",
+      "change": {
+        "name": "皇家寵物醫院",
+        "district": "灣仔區",
+        "address": "香港天后歌頓道9至11號",
+        "phone": "2111 1891"
+      },
+      "sources": [
+        "https://royalpethospital.com/zh/"
+      ],
+      "geo": [
+        "ALS",
+        "天后歌頓道9-11號",
+        22.28585,
+        114.19093
+      ]
+    },
+    {
+      "id": "hk-clinic-vetiva",
+      "change": {
+        "name": "VetiVa Center for Animal Wellness",
+        "district": "油尖旺區",
+        "address": "香港九龍尖沙咀梳士巴利道18號K11 Atelier 1906至1907室及2005至2006室",
+        "phone": "2592 1000"
+      },
+      "sources": [
+        "https://www.vetiva.org/emergency-medicine-and-urgent-care",
+        "https://www.vetiva.org/location",
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "GeoInfo",
+        "K11 Atelier 維港文化匯 836152 817330",
+        22.294891023,
+        114.175748657
+      ],
+      "hours": "24h",
+      "note": "急症部全年24小時，急症指引請致電6499 0999。一般查詢請致電2592 1000。"
+    },
+    {
+      "id": "hk-clinic-pets-central-sk",
+      "change": {
+        "name": "Pets Central 西貢動物醫院",
+        "district": "西貢區",
+        "address": "香港新界西貢宜春街66號地下8號舖",
+        "phone": "2792 0833"
+      },
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://pets-central.com/en/ContactHeadquarter",
+        "https://www.pets-central.com/"
+      ],
+      "geo": [
+        "Clinic",
+        "分院頁 Show Map 西貢醫院（8號舖，非仁愛2號舖）",
+        22.3805194,
+        114.2716075
+      ],
+      "hours": "24h"
+    },
+    {
+      "id": "hk-clinic-pets-central-np",
+      "change": {
+        "name": "Pets Central 北角急症醫院",
+        "district": "東區",
+        "address": "香港北角渣華道70號仁和大廈地下及1樓",
+        "phone": "2811 8907"
+      },
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://pets-central.com/en/ContactHeadquarter",
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "渣華道70號",
+        22.29177,
+        114.19847
+      ],
+      "hours": "24h"
+    },
+    {
+      "id": "hk-clinic-pets-central-ma-wan",
+      "change": {
+        "name": "Pets Central 珀麗灣動物流動診所",
+        "district": "荃灣區",
+        "address": "香港新界馬灣珀麗路8號（流動診所）",
+        "phone": "6223 0903"
+      },
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://www.pets-central.com/"
+      ],
+      "geo": [
+        "Clinic",
+        "分院頁 Show Map 珀麗灣動物流動診所",
+        22.3527633,
+        114.0631763
+      ],
+      "hours": {
+        "0": "10:00-19:00",
+        "3": "11:00-19:00"
+      },
+      "note": "流動診所只於星期三及星期日駐診，出發前請致電確認停泊位置及預約。"
+    },
+    {
+      "id": "hk-clinic-the-pet-vet",
+      "change": {
+        "name": "The Pet Vet",
+        "district": "灣仔區",
+        "address": "香港灣仔盧押道5號1樓（入口在譚臣道）",
+        "phone": "2111 1319"
+      },
+      "sources": [
+        "https://thepetvet.com.hk/contact-us/",
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "盧押道5號",
+        22.2769,
+        114.17142
+      ],
+      "hours": {
+        "12345": "09:00-21:00",
+        "06": "10:00-19:00"
+      }
+    },
+    {
+      "id": "hk-clinic-clear-island",
+      "change": {
+        "name": "澄嶼珍禽異獸專科醫院",
+        "district": "油尖旺區",
+        "address": "香港九龍油麻地彌敦道241至243號香港體檢中心15樓1501至1503室",
+        "phone": "2196 5000"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf",
+        "https://www.dr-stephenchan.com/"
+      ],
+      "geo": [
+        "ALS",
+        "彌敦道241-243號 香港體檢中心",
+        22.30508,
+        114.17136
+      ]
+    },
+    {
+      "id": "hk-clinic-otto",
+      "change": {
+        "name": "俊康動物醫療中心",
+        "district": "沙田區",
+        "address": "香港新界沙田大圍積存街54號葵偉樓地下B舖",
+        "phone": "2687 0226"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "ALS",
+        "積存街54號",
+        22.3767,
+        114.17812
+      ]
+    },
+    {
+      "id": "hk-clinic-sunshine-city",
+      "change": {
+        "name": "新港城獸醫診所",
+        "district": "沙田區",
+        "address": "香港新界馬鞍山新港城1期新港城商場地下16及17號舖",
+        "phone": "2677 7008"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "GeoInfo",
+        "新港城第一期 841986 831487",
+        22.422726974,
+        114.23241409
+      ]
+    },
+    {
+      "id": "hk-clinic-southern-aberdeen",
+      "change": {
+        "name": "南區動物診所",
+        "district": "南區",
+        "address": "香港香港仔大道223至227號利群商場地下4號舖",
+        "phone": "2889 5238"
+      },
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf"
+      ],
+      "geo": [
+        "GeoInfo",
+        "香港仔利群商場 833774 812185",
+        22.248426553,
+        114.152679866
+      ]
+    },
+    {
+      "id": "hk-clinic-pet-space-tko",
+      "change": {
+        "name": "Pet Space 將軍澳動物診所",
+        "district": "西貢區",
+        "address": "香港新界將軍澳新都城中心三期商場地下G6號舖",
+        "phone": "3194 6001"
+      },
+      "sources": [
+        "https://petspace.group/zh_hk/our-clinics/",
+        "https://petspace.group/en_hk/clinic-locations/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "新都城中心三期 844509 820380",
+        22.322414623,
+        114.256862952
+      ],
+      "hours": "09:00-19:00"
+    },
+    {
+      "id": "hk-clinic-npv-np",
+      "suspension": {
+        "source": "https://www.npv.org.hk/%E9%9D%9E%E7%89%9F%E5%88%A9%E7%8D%B8%E9%86%AB%E6%9C%8D%E5%8B%99%E5%8D%94%E6%9C%83%E5%9A%B4%E6%AD%A3%E8%81%B2%E6%98%8E%EF%BC%9A%E5%B0%B1%E5%80%8B%E5%88%A5%E8%A8%BA%E6%89%80%E4%BA%8B%E5%AE%9C%E6%BE%84/",
+        "reason": "NPV 聲明北角分店自2024年2月1日起暫停服務，並澄清沒有重開。",
+        "updatedAt": "2026-12-13T08:03:46.986Z"
+      },
+      "change": {
+        "name": "非牟利獸醫診所 NPV（北角）",
+        "district": "東區",
+        "address": "香港北角和富道116號康華大廈地下C2號舖",
+        "phone": "2393 2070"
+      },
+      "sources": [
+        "https://www.npv.org.hk/vet-service/clinic-info/clinic/"
+      ],
+      "geo": [
+        "ALS",
+        "北角和富道116號",
+        22.29227,
+        114.1979
+      ]
+    },
+    {
+      "id": "hk-clinic-spca-cc",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 長洲中心",
+        "district": "離島區",
+        "address": "香港長洲東灣",
+        "phone": "2981 4176"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/cheung-chau-clinic/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "長洲愛護動物協會 821236 807764",
+        22.208438408,
+        114.03108929
+      ],
+      "hours": {
+        "24": "09:30-13:00,14:00-16:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-fairview",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 元朗錦綉動物福利中心",
+        "district": "元朗區",
+        "address": "香港新界元朗錦綉花園大道與錦壆路交界",
+        "phone": "2482 2770"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/fairview-animal-welfare-centre/"
+      ],
+      "geo": [
+        "Clinic",
+        "中心官網地圖 SPCA Fairview Park Centre",
+        22.4723948,
+        114.0514896
+      ],
+      "hours": {
+        "123456": "08:50-13:00,14:00-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-hang-hau",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 坑口中心",
+        "district": "西貢區",
+        "address": "香港新界將軍澳坑口村5座2樓B室",
+        "phone": "2243 0080"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/hang-hau-clinic/"
+      ],
+      "geo": [
+        "Clinic",
+        "中心官網地圖 SPCA Hang Hau Clinic",
+        22.3205021,
+        114.2666189
+      ],
+      "hours": {
+        "123456": "08:50-13:00,14:00-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-kowloon",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 九龍中心",
+        "district": "九龍城區",
+        "address": "香港九龍何文田公主道105號",
+        "phone": "2713 9104"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/kowloon-centre/"
+      ],
+      "geo": [
+        "ALS",
+        "九龍公主道105號",
+        22.31133,
+        114.17762
+      ],
+      "hours": {
+        "123456": "08:50-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-mui-wo",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 梅窩中心",
+        "district": "離島區",
+        "address": "香港大嶼山梅窩銀運路3號梅窩中心14號舖",
+        "phone": "2984 0060"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/mui-wo-clinic/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "銀運路3號 818207 813947",
+        22.264245926,
+        114.001643814
+      ],
+      "hours": {
+        "1356": "09:30-13:00,14:00-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-sk",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 西貢中心",
+        "district": "西貢區",
+        "address": "香港新界西貢沙嘴街7號",
+        "phone": "2792 1535"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/sai-kung-centre/"
+      ],
+      "geo": [
+        "ALS",
+        "西貢沙咀街7號",
+        22.38109,
+        114.27224
+      ],
+      "hours": {
+        "123456": "08:50-13:00,14:00-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    },
+    {
+      "id": "hk-clinic-spca-ty",
+      "change": {
+        "name": "香港愛護動物協會 SPCA 賽馬會百周年中心（青衣中心）",
+        "district": "葵青區",
+        "address": "香港新界青衣長輝路38號",
+        "phone": "2232 5555"
+      },
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/the-spca-jockey-club-centennial-centre/"
+      ],
+      "geo": [
+        "GeoInfo",
+        "青衣長輝路38號 829543 823092",
+        22.346912164,
+        114.111588935
+      ],
+      "hours": {
+        "123456": "08:50-17:30"
+      },
+      "note": "此為預約診症時段，不是零售或領養中心時間。公眾假期及特別安排請先致電確認。"
+    }
+  ]
+}

@@ -979,6 +979,218 @@ service cloud.firestore {
       allow write: if admin();
     }
 
+    // Next-release private care records. Deployment/acceptance is a separate gate.
+    function petMember(data) {
+      return signedIn() && request.auth.uid in data.memberIds;
+    }
+
+    function petEditor(data) {
+      return petMember(data) && request.auth.uid in data.editorIds
+        && !('deletionRequestedAt' in data);
+    }
+
+    function petData(petId) {
+      return get(/databases/$(database)/documents/petProfiles/$(petId)).data;
+    }
+
+    function canReadPetRecords(petId) {
+      let pet = petData(petId);
+      return petMember(pet) && !('deletionRequestedAt' in pet);
+    }
+
+    function careText(value, maximum) {
+      return value is string && value.size() <= maximum;
+    }
+
+    function careTitle(value, maximum) {
+      return careText(value, maximum) && value.size() > 0;
+    }
+
+    function validPetProfile(data, petId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'memberIds', 'editorIds', 'name', 'species',
+          'birthDateIsEstimated', 'allergies', 'medications', 'usualClinic',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'memberIds', 'editorIds', 'name', 'species',
+          'birthDate', 'birthDateIsEstimated', 'weightKilograms',
+          'allergies', 'medications', 'usualClinic', 'createdAt', 'updatedAt'
+        ])
+        && data.id == petId && validDocumentID(petId)
+        && validChatUserID(data.ownerId)
+        && data.memberIds is list && data.editorIds is list
+        && data.memberIds.size() <= 10
+        && data.memberIds.hasAll(data.editorIds)
+        && data.ownerId in data.memberIds && data.ownerId in data.editorIds
+        && careTitle(data.name, 80)
+        && data.species in ['dog', 'cat', 'rabbit', 'bird', 'reptile', 'other']
+        && data.birthDateIsEstimated is bool
+        && (!('birthDate' in data) || notFutureTimestamp(data.birthDate))
+        && (!('weightKilograms' in data)
+          || (data.weightKilograms is number && data.weightKilograms > 0 && data.weightKilograms <= 1000))
+        && careText(data.allergies, 2000) && careText(data.medications, 2000)
+        && careText(data.usualClinic, 200)
+        && notFutureTimestamp(data.createdAt) && recentClientTimestamp(data.updatedAt);
+    }
+
+    function careRecordFields(data, id) {
+      return data.keys().hasAll(['id', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt'])
+        && data.id == id && validDocumentID(id)
+        && careTitle(data.createdBy, 128)
+        && data.updatedBy == request.auth.uid
+        && notFutureTimestamp(data.createdAt)
+        && recentClientTimestamp(data.updatedAt);
+    }
+
+    function careCreate(data) {
+      return data.createdBy == request.auth.uid && recentClientTimestamp(data.createdAt);
+    }
+
+    function careUpdate(data) {
+      return data.createdBy == resource.data.createdBy && data.createdAt == resource.data.createdAt;
+    }
+
+    function validPetVisit(data, id) {
+      return careRecordFields(data, id)
+        && data.keys().hasOnly([
+          'id', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt',
+          'date', 'clinicName', 'reason', 'questions', 'notes', 'status'
+        ])
+        && data.date is timestamp && careText(data.clinicName, 200)
+        && careTitle(data.reason, 200) && careText(data.questions, 4000)
+        && careText(data.notes, 4000) && data.status in ['planned', 'completed'];
+    }
+
+    function validPetExpense(data, id) {
+      return careRecordFields(data, id)
+        && data.keys().hasOnly([
+          'id', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt',
+          'date', 'title', 'category', 'estimatedCents', 'actualCents', 'currency', 'notes'
+        ])
+        && data.date is timestamp && careTitle(data.title, 200)
+        && data.category in ['consultation', 'medicine', 'food', 'care', 'insurance', 'other']
+        && data.currency == 'HKD'
+        && data.estimatedCents is int && data.estimatedCents >= 0 && data.estimatedCents <= 1000000000
+        && (!('actualCents' in data)
+          || (data.actualCents is int && data.actualCents >= 0 && data.actualCents <= 1000000000))
+        && careText(data.notes, 4000);
+    }
+
+    function validPetReminder(data, id) {
+      return careRecordFields(data, id)
+        && data.keys().hasOnly([
+          'id', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt',
+          'title', 'notes', 'dueAt', 'repeatRule', 'status', 'completedAt', 'completedBy'
+        ])
+        && careTitle(data.title, 200) && careText(data.notes, 4000)
+        && data.dueAt is timestamp
+        && data.repeatRule in ['none', 'daily', 'weekly', 'monthly']
+        && data.status in ['active', 'completed', 'cancelled']
+        && ((data.status == 'completed' && notFutureTimestamp(data.completedAt)
+            && careTitle(data.completedBy, 128))
+          || (data.status != 'completed' && !('completedAt' in data) && !('completedBy' in data)));
+    }
+
+    match /petProfiles/{petId} {
+      // Queryable by memberIds. Deleting profiles remain identifiable to members
+      // while records/files are inaccessible and the server recursively purges.
+      allow read: if petMember(resource.data);
+      allow create: if signedIn() && validPetProfile(request.resource.data, petId)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.editorIds == [request.auth.uid]
+        && recentClientTimestamp(request.resource.data.createdAt);
+      allow update: if petEditor(resource.data) && validPetProfile(request.resource.data, petId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'species', 'birthDate', 'birthDateIsEstimated', 'weightKilograms',
+          'allergies', 'medications', 'usualClinic', 'updatedAt'
+        ]);
+      allow delete: if false; // Callable deletes the entire private tree and files.
+
+      match /visits/{id} {
+        allow read: if canReadPetRecords(petId);
+        allow create: if petEditor(petData(petId)) && validPetVisit(request.resource.data, id)
+          && careCreate(request.resource.data);
+        allow update: if petEditor(petData(petId)) && validPetVisit(request.resource.data, id)
+          && careUpdate(request.resource.data);
+        allow delete: if petEditor(petData(petId));
+      }
+      match /expenses/{id} {
+        allow read: if canReadPetRecords(petId);
+        allow create: if petEditor(petData(petId)) && validPetExpense(request.resource.data, id)
+          && careCreate(request.resource.data);
+        allow update: if petEditor(petData(petId)) && validPetExpense(request.resource.data, id)
+          && careUpdate(request.resource.data);
+        allow delete: if petEditor(petData(petId));
+      }
+      match /reminders/{id} {
+        allow read: if canReadPetRecords(petId);
+        allow create: if petEditor(petData(petId)) && validPetReminder(request.resource.data, id)
+          && careCreate(request.resource.data)
+          && (request.resource.data.status != 'completed' || request.resource.data.completedBy == request.auth.uid);
+        allow update: if petEditor(petData(petId)) && validPetReminder(request.resource.data, id)
+          && careUpdate(request.resource.data)
+          && (request.resource.data.status != 'completed'
+            || request.resource.data.completedBy == request.auth.uid
+            || (resource.data.status == 'completed'
+              && request.resource.data.completedBy == resource.data.completedBy
+              && request.resource.data.completedAt == resource.data.completedAt));
+        allow delete: if petEditor(petData(petId));
+      }
+      match /attachments/{id} {
+        allow read: if canReadPetRecords(petId);
+        allow create: if petEditor(petData(petId))
+          && request.resource.data.keys().hasAll([
+            'id', 'petID', 'fileName', 'contentType', 'byteCount', 'storagePath', 'createdBy', 'createdAt'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'id', 'petID', 'fileName', 'contentType', 'byteCount', 'storagePath', 'createdBy', 'createdAt'
+          ])
+          && request.resource.data.id == id && validDocumentID(id)
+          && request.resource.data.petID == petId
+          && careTitle(request.resource.data.fileName, 120)
+          && request.resource.data.fileName.matches('^[^/]+$')
+          && request.resource.data.fileName != '.' && request.resource.data.fileName != '..'
+          && request.resource.data.contentType in [
+            'application/pdf', 'image/jpeg', 'image/png', 'image/heic', 'image/heif', 'image/webp'
+          ]
+          && request.resource.data.byteCount is int
+          && request.resource.data.byteCount > 0 && request.resource.data.byteCount <= 10485760
+          && request.resource.data.storagePath
+            == 'petProfiles/' + petId + '/attachments/' + id + '/' + request.resource.data.fileName
+          && request.resource.data.createdBy == request.auth.uid
+          && recentClientTimestamp(request.resource.data.createdAt);
+        allow update: if false;
+        allow delete: if petEditor(petData(petId));
+      }
+    }
+
+    match /petShareInvites/{petId} {
+      allow read, write: if false; // Only hashed, expiring invitations via callables.
+    }
+
+    match /clinicAvailabilityDrafts/{draftId} {
+      allow read: if admin();
+      allow create: if admin()
+        && request.resource.data.keys().hasAll([
+          'id', 'clinicId', 'clinicName', 'availabilityJSON', 'reason', 'createdBy', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'id', 'clinicId', 'clinicName', 'availabilityJSON', 'reason', 'createdBy', 'createdAt', 'basedOnDraftID'
+        ])
+        && request.resource.data.id == draftId && validDocumentID(draftId)
+        && validDocumentID(request.resource.data.clinicId)
+        && exists(/databases/$(database)/documents/clinics/$(request.resource.data.clinicId))
+        && careTitle(request.resource.data.clinicName, 300)
+        && careTitle(request.resource.data.availabilityJSON, 40000)
+        && careTitle(request.resource.data.reason, 1000)
+        && request.resource.data.createdBy == request.auth.uid
+        && recentClientTimestamp(request.resource.data.createdAt)
+        && (!('basedOnDraftID' in request.resource.data) || validDocumentID(request.resource.data.basedOnDraftID));
+      allow update, delete: if false; // Append-only drafts, never live availability.
+    }
+
     // User records are private. Public UGC carries a display name, never a
     // readable user profile document.
     match /users/{userId} {

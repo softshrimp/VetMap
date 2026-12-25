@@ -2930,6 +2930,23 @@ final class VetMapModelTests: XCTestCase {
         XCTAssertFalse(cancelled.isPurchasing)
     }
 
+    @MainActor
+    func testSupportDeveloperViewModelDistinguishesLoadErrorFromEmptyCatalog() async {
+        let empty = SupportDeveloperViewModel(testingDisplayPrices: [:])
+        await empty.load()
+
+        let failed = SupportDeveloperViewModel(
+            testingDisplayPrices: [:],
+            testingLoadError: URLError(.notConnectedToInternet)
+        )
+        await failed.load()
+
+        XCTAssertTrue(failed.displayPrices.isEmpty)
+        XCTAssertFalse(failed.isLoading)
+        XCTAssertEqual(failed.errorMessage, "連線 App Store 失敗，請檢查網絡後重試。")
+        XCTAssertNotEqual(failed.errorMessage, empty.errorMessage)
+    }
+
     // MARK: - ReviewViewModel Additional Tests
 
     @MainActor

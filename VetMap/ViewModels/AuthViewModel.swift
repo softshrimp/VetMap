@@ -148,6 +148,7 @@ final class AuthViewModel: NSObject, ObservableObject {
                 guard let self else { return }
                 guard let firebaseUser else {
                     ChatStore.shared.resetSession()
+                    PetCareStore.shared.resetSession()
                     ClinicFavoritesStore.shared.clearLocalSession()
                     CatalogFavoritesStore.shared.clearLocalSession()
                     user = nil
@@ -409,7 +410,7 @@ final class AuthViewModel: NSObject, ObservableObject {
             _ = try await firebaseUser.getIDTokenResult(forcingRefresh: true)
             try await purgeUserData()
             try await firebaseUser.delete()
-            finishAccountDeletion()
+            finishAccountDeletion(userID: firebaseUser.uid)
             return true
         } catch {
             errorMessage = userFacingMessage(for: error)
@@ -493,7 +494,7 @@ final class AuthViewModel: NSObject, ObservableObject {
                     withAuthorizationCode: authorizationCodeString
                 )
                 try await firebaseUser.delete()
-                finishAccountDeletion()
+                finishAccountDeletion(userID: firebaseUser.uid)
             } catch {
                 errorMessage = userFacingMessage(for: error)
             }
@@ -682,17 +683,18 @@ final class AuthViewModel: NSObject, ObservableObject {
         #endif
     }
 
-    private func finishAccountDeletion() {
-        clearLocalAccountData()
+    private func finishAccountDeletion(userID: String) {
+        let cleanupWarning = clearLocalAccountData(userID: userID)
         user = nil
         authState = .signedOut
-        errorMessage = nil
+        errorMessage = cleanupWarning
         Haptics.success()
     }
 
     private func clearSessionState() {
         KeychainService.deleteAppleUserIdentifier()
         ChatStore.shared.resetSession()
+        PetCareStore.shared.resetSession()
         ClinicFavoritesStore.shared.clearLocalSession()
         CatalogFavoritesStore.shared.clearLocalSession()
         let defaults = UserDefaults.standard
@@ -709,18 +711,24 @@ final class AuthViewModel: NSObject, ObservableObject {
     /// Removes account-owned caches and drafts after both backend purge and
     /// Firebase Auth deletion have completed. Onboarding and display preferences
     /// intentionally remain device settings.
-    private func clearLocalAccountData() {
+    private func clearLocalAccountData(userID: String) -> String? {
+        var cleanupWarning: String?
+        do {
+            try ChatDevicePreferencesStore.shared.removeAccount(userID: userID)
+        } catch {
+            CrashReporting.recordError(error, domain: "AuthViewModel.removeChatDrafts")
+            cleanupWarning = String(localized: "帳戶已刪除，但本機草稿未能完全清理。請重新開啟 App，並聯絡支援。")
+        }
         KeychainService.deleteAppleUserIdentifier()
         ChatStore.shared.resetSession()
+        PetCareStore.shared.resetSession()
         ClinicFavoritesStore.shared.clearLocalSession()
         CatalogFavoritesStore.shared.clearLocalSession()
 
         let defaults = UserDefaults.standard
-        if let userID = user?.uid {
-            defaults.removeObject(
-                forKey: ClinicFavorites.cloudMigrationKey(for: userID)
-            )
-        }
+        defaults.removeObject(
+            forKey: ClinicFavorites.cloudMigrationKey(for: userID)
+        )
         defaults.removeObject(forKey: ClinicFavorites.storageKey)
         defaults.removeObject(forKey: ClinicFavorites.cacheOwnerKey)
         defaults.removeObject(forKey: SavedCatalogItems.storageKey)
@@ -732,9 +740,12 @@ final class AuthViewModel: NSObject, ObservableObject {
             for: .applicationSupportDirectory,
             in: .userDomainMask
         ).first {
-            try? fileManager.removeItem(
-                at: applicationSupport.appending(path: "VetMap", directoryHint: .isDirectory)
-            )
+            // Preserve other signed-out accounts' isolated drafts. The three
+            // legacy repositories predate account-specific persistence.
+            let legacyDirectory = applicationSupport.appending(path: "VetMap", directoryHint: .isDirectory)
+            for name in ["clinics.json", "reviews.json", "quotes.json"] {
+                try? fileManager.removeItem(at: legacyDirectory.appending(path: name))
+            }
         }
 
         if let caches = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first {
@@ -742,6 +753,7 @@ final class AuthViewModel: NSObject, ObservableObject {
                 at: caches.appending(path: "review-photos", directoryHint: .isDirectory)
             )
         }
+        return cleanupWarning
     }
 
     // MARK: - Error and crypto helpers

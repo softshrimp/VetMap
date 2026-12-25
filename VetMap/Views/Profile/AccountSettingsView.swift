@@ -16,6 +16,7 @@ struct AccountSettingsView: View {
                     LabeledContent("電子郵件") {
                         Text(email)
                             .multilineTextAlignment(.trailing)
+                            .textSelection(.enabled)
                     }
                 }
 
@@ -26,6 +27,7 @@ struct AccountSettingsView: View {
 
             Section {
                 Button(role: .destructive) {
+                    Haptics.warning()
                     authViewModel.clearError()
                     showDeleteAccount = true
                 } label: {
@@ -38,6 +40,8 @@ struct AccountSettingsView: View {
                 Text("你可以直接在 App 內提出刪除帳戶。完成安全驗證後，帳戶及相關投稿資料將會永久刪除。")
             }
         }
+        .scrollContentBackground(.hidden)
+        .organicBackground()
         .navigationTitle("帳號設定")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showDeleteAccount) {
@@ -55,6 +59,7 @@ struct AccountSettingsView: View {
 private struct DeleteAccountView: View {
     @ObservedObject var authViewModel: AuthViewModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appReduceMotion) private var reduceMotion
 
     @State private var confirmationText = ""
     @State private var password = ""
@@ -71,9 +76,14 @@ private struct DeleteAccountView: View {
                 authenticationSection
                 errorSection
             }
+            .scrollContentBackground(.hidden)
+            .organicBackground()
             .navigationTitle("永久刪除帳戶")
             .navigationBarTitleDisplayMode(.inline)
             .scrollDismissesKeyboard(.interactively)
+            .appSnappyMotion(value: hasConfirmedDeletion)
+            .appSnappyMotion(value: authViewModel.isDeletingAccount)
+            .appSnappyMotion(value: authViewModel.errorMessage)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") {
@@ -84,6 +94,12 @@ private struct DeleteAccountView: View {
             }
             .onAppear {
                 authViewModel.clearError()
+            }
+            .onChange(of: hasConfirmedDeletion) { _, confirmed in
+                if confirmed { Haptics.selection() }
+            }
+            .onChange(of: authViewModel.errorMessage) { _, error in
+                if error != nil { Haptics.warning() }
             }
             .onChange(of: authViewModel.authState) { _, state in
                 if state == .signedOut {
@@ -116,10 +132,27 @@ private struct DeleteAccountView: View {
 
     private var confirmationSection: some View {
         Section {
-            TextField("輸入「刪除」", text: $confirmationText)
-                .textInputAutocapitalization(.never)
-                .disableAutocorrection(true)
-                .accessibilityLabel("輸入刪除以確認")
+            HStack {
+                TextField("輸入「刪除」", text: $confirmationText)
+                    .textInputAutocapitalization(.never)
+                    .disableAutocorrection(true)
+                    .accessibilityLabel("輸入刪除以確認")
+
+                if hasConfirmedDeletion {
+                    if reduceMotion {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                            .appPop()
+                            .accessibilityLabel("已確認輸入")
+                    } else {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                            .symbolEffect(.bounce, value: hasConfirmedDeletion)
+                            .appPop()
+                            .accessibilityLabel("已確認輸入")
+                    }
+                }
+            }
         } header: {
             Text("確認")
         } footer: {
@@ -136,6 +169,7 @@ private struct DeleteAccountView: View {
                     .textContentType(.password)
 
                 Button(role: .destructive) {
+                    Haptics.warning()
                     Task {
                         let deleted = await authViewModel.deleteEmailAccount(password: password)
                         if deleted {

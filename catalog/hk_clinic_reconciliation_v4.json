@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "migrationId": "hk-clinic-hours-v4-2026-11-27",
+  "catalogRegion": "HK",
+  "timeZoneIdentifier": "Asia/Hong_Kong",
+  "verifiedAt": "2026-11-27T00:00:00+08:00",
+  "expiresAt": "2027-02-25T00:00:00+08:00",
+  "closures": [
+    {
+      "clinicID": "clinic-hk-vetmap-vet-019",
+      "expectedName": "星寵動物醫院",
+      "expectedStatus": "approved",
+      "newStatus": "closed",
+      "closedAt": "2026-10-23T19:00:00+08:00",
+      "closureSourceURL": "https://zodiacvet.com/zh/"
+    }
+  ],
+  "contactCorrections": [
+    {
+      "clinicID": "hk-69dceac485c5cd6a0637",
+      "expectedName": "萊奧動物醫療中心 LEAO Animal Medical Center",
+      "expectedPhone": "25925376",
+      "newPhone": "2393 3381",
+      "newAddress": "香港九龍油麻地上海街375號地下5-7號舖",
+      "newCoordinate": {
+        "latitude": 22.31351,
+        "longitude": 114.16911
+      },
+      "sourceURL": "https://lamcvet.com/contact"
+    },
+    {
+      "clinicID": "hk-69dcead9f1da3469d949",
+      "expectedName": "東區動物醫院",
+      "expectedAddress": "香港筲箕灣筲箕灣道256號地下",
+      "newAddress": "香港筲箕灣筲箕灣道260號地下",
+      "newCoordinate": {
+        "latitude": 22.28,
+        "longitude": 114.22523
+      },
+      "sourceURL": "https://www.creaturecomforts.com.hk/zh-tw"
+    }
+  ],
+  "availabilityRenewals": [
+    {
+      "clinicID": "clinic-hk-vetmap-vet-095",
+      "expectedName": "Harvest Veterinary Specialty & Emergency Hospital",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "急症室 24 小時開放，入口位於萬匯廣場2座地下2號舖，急症專線 3102 8528；專科位於9樓須預約（一般電話 3426 3500）。",
+      "weeklyHours": {},
+      "sourceName": "Harvest 官方網站",
+      "sourceURL": "https://hvoc.com.hk/en/contact-us/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-158",
+      "expectedName": "香港獸醫急症中心",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時",
+      "serviceNote": "星期一至日 24 小時服務，設 24 小時急症及重症服務；主電話 2334 2334，急症專線 6828 6620。",
+      "weeklyHours": {},
+      "sourceName": "香港獸醫急症中心官方網站",
+      "sourceURL": "https://www.vec.com.hk/zh-hant/about"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-060",
+      "expectedName": "九龍專科獸醫醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "VSH 九龍急症及重症服務全年 24 小時（2408 2588），急症毋須預約。",
+      "weeklyHours": {},
+      "sourceName": "VSH Hong Kong 官方網站",
+      "sourceURL": "https://www.vsh.com.hk/en-tw/emergency"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-166",
+      "expectedName": "動物醫療學會醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "一般門診每日 09:00–19:00；急症服務每週 7 天、每天 24 小時（3899 8999）。",
+      "weeklyHours": {},
+      "sourceName": "動物醫療學會醫院官方網站",
+      "sourceURL": "https://amahvet.com.hk/primary_care/24-hour-emergency-service/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-031",
+      "expectedName": "香港愛護動物協會",
+      "is24Hours": false,
+      "offersNightService": true,
+      "displayLabel": "",
+      "serviceNote": "普通門診星期一至六 08:50–17:30（須預約），星期日及公眾假期設急症。非辦公時間急症須先致電 24 小時熱線 2711 1000 分流及安排，勿直接步入；一般電話 2802 0501。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "tue": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "wed": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "thu": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "fri": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "sat": [{"opensAt": "08:50", "closesAt": "17:30"}],
+        "sun": []
+      },
+      "sourceName": "香港愛護動物協會官方網站",
+      "sourceURL": "https://www.spca.org.hk/zh-hant/contact/spca-centres/hong-kong-centre-hq/"
+    },
+    {
+      "clinicID": "hk-peace-avenue-veterinary-clinic---cityu-a",
+      "expectedName": "城大動物醫療中心",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "急症及重症服務每天 24 小時，全年 365 日有獸醫駐場（急症專線 3650 3200，醫局街 202 號入口）；一般門診 09:00–19:00（3650 3000）。",
+      "weeklyHours": {},
+      "sourceName": "城大動物醫療中心官方網站",
+      "sourceURL": "https://cityuvmc.com.hk/en/services/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-124",
+      "expectedName": "N24社區動物醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時",
+      "serviceNote": "官方網站列明提供 24 小時診症及住院服務；電話 2956 5999，WhatsApp 9141 7514，緊急情況宜先致電確認。",
+      "weeklyHours": {},
+      "sourceName": "N24 社區動物醫院官方網站",
+      "sourceURL": "https://n24.vet/"
+    },
+    {
+      "clinicID": "hk-animal-medical-centre",
+      "expectedName": "動物醫療中心24小時中心",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時",
+      "serviceNote": "何文田自由道 11 號 24 小時中心每日全日開放；24 小時熱線 2713 4155。",
+      "weeklyHours": {},
+      "sourceName": "Animal Medical Centre 官方網站",
+      "sourceURL": "https://amcvet.com.hk/contact-us/"
+    },
+    {
+      "clinicID": "hk-69dcead9f1da3469d949",
+      "expectedName": "東區動物醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時",
+      "serviceNote": "星期一至日及公眾假期均為 24 小時；急症熱線 2915 3999，深夜時段提供急症服務。",
+      "weeklyHours": {},
+      "sourceName": "Creature Comforts 官方網站",
+      "sourceURL": "https://www.creaturecomforts.com.hk/zh-tw"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-137",
+      "expectedName": "將軍澳獸醫中心",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "星期一至日及公眾假期均為 08:00–20:00（2915 7007）；此分院並非 24 小時服務。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "tue": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "wed": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "thu": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "fri": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "sat": [{"opensAt": "08:00", "closesAt": "20:00"}],
+        "sun": [{"opensAt": "08:00", "closesAt": "20:00"}]
+      },
+      "sourceName": "Creature Comforts 官方網站",
+      "sourceURL": "https://www.creaturecomforts.com.hk/zh-tw"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-seed-pets-central",
+      "expectedName": "Pets Central 旺角動物醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "官方網站列明提供 24 小時獸醫服務（2309 2139）；到診前請先致電確認。",
+      "weeklyHours": {},
+      "sourceName": "Pets Central 官方網站",
+      "sourceURL": "https://pets-central.com/en/AboutUs/Hospitals"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-159",
+      "expectedName": "Southside Vets",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "官方頁面未列出公眾假期例外；出發前請先致電確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "10:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "10:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "10:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "10:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "10:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "10:00", "closesAt": "18:00"}],
+        "sun": [{"opensAt": "10:00", "closesAt": "14:00"}]
+      },
+      "sourceName": "Southside Vets 官方網站",
+      "sourceURL": "https://www.southsidevets.hk/contactus"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-156",
+      "expectedName": "Trinity Vets",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "午休 13:00–14:00，不設 24 小時過夜住院；公眾假期及預約安排請先致電 2116 5061 確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "10:00", "closesAt": "13:00"}, {"opensAt": "14:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Trinity Vets 官方網站",
+      "sourceURL": "https://trinityvets.com.hk/contact/"
+    },
+    {
+      "clinicID": "hk-69dceac485c5cd6a0637",
+      "expectedName": "萊奧動物醫療中心 LEAO Animal Medical Center",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時",
+      "serviceNote": "官方聯絡頁列明提供 24 小時服務；電話 2393 3381，WhatsApp 查詢 2393 3371。出發前請先致電確認。",
+      "weeklyHours": {},
+      "sourceName": "萊奧動物醫療中心官方網站",
+      "sourceURL": "https://lamcvet.com/contact"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-038",
+      "expectedName": "康迪亞獸醫",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {},
+      "sourceName": "Concordia Pet Care 官方網站",
+      "sourceURL": "https://www.concordiapetcare.com/aboutus"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-027",
+      "expectedName": "長康動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "tue": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "wed": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "thu": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "fri": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "sat": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "sun": [{"opensAt": "10:00", "closesAt": "20:00"}]
+      },
+      "sourceName": "Cosmo Pet 官方網站",
+      "sourceURL": "https://www.cosmopethk.com/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-036",
+      "expectedName": "港島獸醫診所",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "港島獸醫診所官方網站",
+      "sourceURL": "https://www.hkivc.com.hk/home"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-033",
+      "expectedName": "灣仔動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "12:00"}, {"opensAt": "15:30", "closesAt": "19:00"}]
+      },
+      "sourceName": "灣仔動物醫院官方網站",
+      "sourceURL": "https://www.hongkongvet.com/zh-hant/contact/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-099",
+      "expectedName": "沙田動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "17:00"}]
+      },
+      "sourceName": "沙田動物醫院官方網站",
+      "sourceURL": "https://www.hongkongvet.com/zh-hant/contact/"
+    },
+    {
+      "clinicID": "hk-npv-non-profit-vet-services-npv29",
+      "expectedName": "非牟利獸醫診所",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "普通門診 09:00–19:00；另設 24 小時緊急醫療熱線 5931 9764，公眾假期及急症安排請先致電確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "非牟利獸醫服務協會官方網站",
+      "sourceURL": "https://www.npv.org.hk/vet-service/clinic-info/clinic/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-084",
+      "expectedName": "西九龍動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Peticare 官方網站",
+      "sourceURL": "https://www.peticare.com.hk/kwah"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-163",
+      "expectedName": "珍寵東九龍動物醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {},
+      "sourceName": "Peticare 官方網站",
+      "sourceURL": "https://www.peticare.com.hk/keah"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-055",
+      "expectedName": "港島西動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Peticare 官方網站",
+      "sourceURL": "https://www.peticare.com.hk/wlah"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-052",
+      "expectedName": "方舟動物醫院",
+      "is24Hours": true,
+      "offersNightService": true,
+      "displayLabel": "24 小時急症",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {},
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-040",
+      "expectedName": "銅鑼灣動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-026",
+      "expectedName": "西灣河獸醫診所",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "tue": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "wed": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "thu": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "fri": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "sat": [{"opensAt": "10:00", "closesAt": "20:00"}],
+        "sun": [{"opensAt": "10:00", "closesAt": "20:00"}]
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-017",
+      "expectedName": "黃大仙區動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-133",
+      "expectedName": "西貢獸醫醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-104",
+      "expectedName": "西沙路動物醫院",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "tue": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "wed": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "thu": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "fri": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sat": [{"opensAt": "09:00", "closesAt": "19:00"}],
+        "sun": [{"opensAt": "09:00", "closesAt": "19:00"}]
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-146",
+      "expectedName": "東涌動物診所",
+      "is24Hours": false,
+      "offersNightService": false,
+      "displayLabel": "",
+      "serviceNote": "公眾假期、預約及急症安排可能有變，出發前請先致電診所確認。",
+      "weeklyHours": {
+        "mon": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "tue": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "wed": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "thu": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "fri": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "sat": [{"opensAt": "09:30", "closesAt": "14:00"}, {"opensAt": "15:00", "closesAt": "18:30"}],
+        "sun": []
+      },
+      "sourceName": "Pet Space 官方網站",
+      "sourceURL": "https://petspace.group/zh_hk/our-clinics/"
+    }
+  ],
+  "holds": [
+    {
+      "clinicID": "clinic-hk-vetmap-vet-117",
+      "expectedName": "維多利24小時寵物醫院",
+      "reason": "H03 official 24h vs 07:00-21:00 conflict"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-141",
+      "expectedName": "將軍澳動物醫院",
+      "reason": "H02 official address conflict (Brim 28 Alto vs Tseung Kwan O Plaza)"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-067",
+      "expectedName": "九龍動物醫院",
+      "reason": "Official website returned HTTP 530 Cloudflare Tunnel error on 2026-11-27"
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-076",
+      "expectedName": "勝利動物醫院",
+      "reason": "Official website unreachable on 2026-11-27"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "家庭共享": {
+    "zh-Hant-HK": "家庭共享",
+    "zh-Hans": "家庭共享",
+    "en": "Family sharing"
+  },
+  "只會分享這隻毛孩的檔案、覆診、開支及提醒，不會分享聊天或其他毛孩。": {
+    "zh-Hant-HK": "只會分享這隻毛孩的檔案、覆診、開支及提醒，不會分享聊天或其他毛孩。",
+    "zh-Hans": "仅共享这只宠物的档案、复诊、开支及提醒，不会共享聊天或其他宠物。",
+    "en": "Only this pet’s profile, visits, expenses and reminders will be shared. Chats and other pets are not shared."
+  },
+  "取消權限後，對方不能再從雲端讀取；已匯出或截圖的副本無法收回。": {
+    "zh-Hant-HK": "取消權限後，對方不能再從雲端讀取；已匯出或截圖的副本無法收回。",
+    "zh-Hans": "取消权限后，对方将无法再从云端读取；已导出或截图的副本无法收回。",
+    "en": "Revoking access prevents further cloud access. Exported copies and screenshots cannot be recalled."
+  },
+  "更新家庭共享…": {
+    "zh-Hant-HK": "更新家庭共享…",
+    "zh-Hans": "正在更新家庭共享…",
+    "en": "Updating family sharing…"
+  },
+  "退出家庭共享？": {
+    "zh-Hant-HK": "退出家庭共享？",
+    "zh-Hans": "退出家庭共享？",
+    "en": "Leave family sharing?"
+  },
+  "移除這位成員的權限？": {
+    "zh-Hant-HK": "移除這位成員的權限？",
+    "zh-Hans": "移除此成员的权限？",
+    "en": "Remove this member’s access?"
+  },
+  "移除權限": {
+    "zh-Hant-HK": "移除權限",
+    "zh-Hans": "移除权限",
+    "en": "Remove access"
+  },
+  "取消": {
+    "zh-Hant-HK": "取消",
+    "zh-Hans": "取消",
+    "en": "Cancel"
+  },
+  "成員權限": {
+    "zh-Hant-HK": "成員權限",
+    "zh-Hans": "成员权限",
+    "en": "Member access"
+  },
+  "只可檢視": {
+    "zh-Hant-HK": "只可檢視",
+    "zh-Hans": "仅可查看",
+    "en": "View only"
+  },
+  "可以編輯": {
+    "zh-Hant-HK": "可以編輯",
+    "zh-Hans": "可以编辑",
+    "en": "Can edit"
+  },
+  "建立一次性邀請碼": {
+    "zh-Hant-HK": "建立一次性邀請碼",
+    "zh-Hans": "创建一次性邀请码",
+    "en": "Create single-use invitation code"
+  },
+  "撤銷尚未使用的邀請碼": {
+    "zh-Hant-HK": "撤銷尚未使用的邀請碼",
+    "zh-Hans": "撤销尚未使用的邀请码",
+    "en": "Revoke unused invitation code"
+  },
+  "邀請家人": {
+    "zh-Hant-HK": "邀請家人",
+    "zh-Hans": "邀请家人",
+    "en": "Invite family"
+  },
+  "邀請碼 24 小時內有效，只可使用一次。重新建立會取代舊碼；只傳給你信任的人。每隻毛孩最多 10 位成員。": {
+    "zh-Hant-HK": "邀請碼 24 小時內有效，只可使用一次。重新建立會取代舊碼；只傳給你信任的人。每隻毛孩最多 10 位成員。",
+    "zh-Hans": "邀请码在 24 小时内有效，仅可使用一次。重新创建会替换旧码；仅发送给你信任的人。每只宠物最多 10 位成员。",
+    "en": "Codes expire after 24 hours and can be used once. Creating a new code replaces the previous one. Share only with someone you trust. Each pet can have up to 10 members."
+  },
+  "邀請權限：可以編輯": {
+    "zh-Hant-HK": "邀請權限：可以編輯",
+    "zh-Hans": "邀请权限：可以编辑",
+    "en": "Invitation access: can edit"
+  },
+  "邀請權限：只可檢視": {
+    "zh-Hant-HK": "邀請權限：只可檢視",
+    "zh-Hans": "邀请权限：仅可查看",
+    "en": "Invitation access: view only"
+  },
+  "有效期至": {
+    "zh-Hant-HK": "有效期至",
+    "zh-Hans": "有效期至",
+    "en": "Expires"
+  },
+  "分享邀請碼": {
+    "zh-Hant-HK": "分享邀請碼",
+    "zh-Hans": "分享邀请码",
+    "en": "Share invitation code"
+  },
+  "家庭成員": {
+    "zh-Hant-HK": "家庭成員",
+    "zh-Hans": "家庭成员",
+    "en": "Family members"
+  },
+  "你是擁有人": {
+    "zh-Hant-HK": "你是擁有人",
+    "zh-Hans": "你是所有者",
+    "en": "You are the owner"
+  },
+  "成員 · %@": {
+    "zh-Hant-HK": "成員 · %@",
+    "zh-Hans": "成员 · %@",
+    "en": "Member · %@"
+  },
+  "管理權限": {
+    "zh-Hant-HK": "管理權限",
+    "zh-Hans": "管理权限",
+    "en": "Manage access"
+  },
+  "改為只可檢視": {
+    "zh-Hant-HK": "改為只可檢視",
+    "zh-Hans": "改为仅可查看",
+    "en": "Change to view only"
+  },
+  "改為可以編輯": {
+    "zh-Hant-HK": "改為可以編輯",
+    "zh-Hans": "改为可以编辑",
+    "en": "Change to can edit"
+  },
+  "你可以檢視及編輯這隻毛孩的紀錄。": {
+    "zh-Hant-HK": "你可以檢視及編輯這隻毛孩的紀錄。",
+    "zh-Hans": "你可以查看及编辑这只宠物的记录。",
+    "en": "You can view and edit this pet’s records."
+  },
+  "你可以檢視這隻毛孩的紀錄。": {
+    "zh-Hant-HK": "你可以檢視這隻毛孩的紀錄。",
+    "zh-Hans": "你可以查看这只宠物的记录。",
+    "en": "You can view this pet’s records."
+  },
+  "退出家庭共享": {
+    "zh-Hant-HK": "退出家庭共享",
+    "zh-Hans": "退出家庭共享",
+    "en": "Leave family sharing"
+  },
+  "加入家庭共享": {
+    "zh-Hant-HK": "加入家庭共享",
+    "zh-Hans": "加入家庭共享",
+    "en": "Join family sharing"
+  },
+  "貼上邀請碼": {
+    "zh-Hant-HK": "貼上邀請碼",
+    "zh-Hans": "粘贴邀请码",
+    "en": "Paste invitation code"
+  },
+  "查看邀請": {
+    "zh-Hant-HK": "查看邀請",
+    "zh-Hans": "查看邀请",
+    "en": "Preview invitation"
+  },
+  "接納前請確認邀請來自你認識的人。這不會分享你自己的毛孩或聊天。": {
+    "zh-Hant-HK": "接納前請確認邀請來自你認識的人。這不會分享你自己的毛孩或聊天。",
+    "zh-Hans": "接受前请确认邀请来自你认识的人。这不会共享你自己的宠物或聊天。",
+    "en": "Before accepting, confirm the invitation is from someone you know. Your own pets and chats will not be shared."
+  },
+  "確認加入": {
+    "zh-Hant-HK": "確認加入",
+    "zh-Hans": "确认加入",
+    "en": "Confirm joining"
+  },
+  "毛孩": {
+    "zh-Hant-HK": "毛孩",
+    "zh-Hans": "宠物",
+    "en": "Pet"
+  },
+  "你將可以查看此毛孩的檔案、覆診、開支及提醒。": {
+    "zh-Hant-HK": "你將可以查看此毛孩的檔案、覆診、開支及提醒。",
+    "zh-Hans": "你将可以查看这只宠物的档案、复诊、开支及提醒。",
+    "en": "You will be able to view this pet’s profile, visits, expenses and reminders."
+  },
+  "接納邀請": {
+    "zh-Hant-HK": "接納邀請",
+    "zh-Hans": "接受邀请",
+    "en": "Accept invitation"
+  },
+  "邀請碼已更改，請重新查看邀請後再接納。": {
+    "zh-Hant-HK": "邀請碼已更改，請重新查看邀請後再接納。",
+    "zh-Hans": "邀请码已更改，请重新查看邀请后再接受。",
+    "en": "The invitation code has changed. Preview the invitation again before accepting."
+  },
+  "未能確認家庭共享結果，請重新整理後再試。": {
+    "zh-Hant-HK": "未能確認家庭共享結果，請重新整理後再試。",
+    "zh-Hans": "无法确认家庭共享结果，请刷新后重试。",
+    "en": "The family sharing result could not be confirmed. Refresh and try again."
+  },
+  "家庭共享未能完成。請確認已登入、邀請碼仍然有效，或稍後再試。": {
+    "zh-Hant-HK": "家庭共享未能完成。請確認已登入、邀請碼仍然有效，或稍後再試。",
+    "zh-Hans": "家庭共享未能完成。请确认已登录、邀请码仍然有效，或稍后再试。",
+    "en": "Family sharing could not be completed. Check that you are signed in and the invitation is still valid, or try again later."
+  },
+  "此版本未能連接家庭共享服務。": {
+    "zh-Hant-HK": "此版本未能連接家庭共享服務。",
+    "zh-Hans": "此版本无法连接家庭共享服务。",
+    "en": "This version cannot connect to the family sharing service."
+  }
+}

@@ -6,6 +6,7 @@ struct ChatListView: View {
     @ObservedObject private var chat = ChatStore.shared
     @ObservedObject private var moderation = ModerationStore.shared
     @State private var showLogin = false
+    @State private var unreadOnly = false
     /// The only account whose conversation snapshots this view may render.
     /// Keeping this separate from `auth.user` prevents a stale shared store from
     /// briefly appearing while Firebase switches accounts or clears a session.
@@ -23,7 +24,11 @@ struct ChatListView: View {
         guard mayShowPrivateConversations, let currentUserID else { return [] }
         return chat.conversations.filter { conversation in
             guard let otherID = conversation.otherUserID(for: currentUserID) else { return false }
-            return !moderation.blockedUserIDs.contains(otherID)
+            guard !moderation.blockedUserIDs.contains(otherID) else { return false }
+            return !unreadOnly || (
+                chat.isUnread(conversation, userID: currentUserID)
+                    && !chat.deviceState(for: conversation.id).isMuted
+            )
         }
     }
 
@@ -60,7 +65,22 @@ struct ChatListView: View {
                 }
             }
             .navigationTitle("訊息")
-            .background(AppTheme.screenBackground)
+            .organicBackground()
+            .toolbar {
+                if mayShowPrivateConversations {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Toggle(isOn: $unreadOnly) {
+                            Label("只看未讀（不含靜音）", systemImage: unreadOnly ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
+                                .contentTransition(.symbolEffect(.replace))
+                        }
+                        .toggleStyle(.button)
+                        .appSnappyMotion(value: unreadOnly)
+                    }
+                }
+            }
+        }
+        .onChange(of: unreadOnly) { _, _ in
+            Haptics.selection()
         }
         .fullScreenCover(isPresented: $showLogin) {
             LoginView(authViewModel: auth)
@@ -86,6 +106,7 @@ struct ChatListView: View {
             Text("同社群評價作者私下交流；你可以隨時舉報訊息或封鎖對方。")
         } actions: {
             Button("登入 / 註冊") {
+                Haptics.light()
                 showLogin = true
             }
             .buttonStyle(.borderedProminent)
@@ -100,6 +121,17 @@ struct ChatListView: View {
         } else if chat.conversationsAreLoading && chat.conversations.isEmpty {
             ProgressView("載入對話…")
                 .appReveal()
+        } else if unreadOnly, let error = chat.deviceStateError {
+            ContentUnavailableView {
+                Label("未讀標記暫時不可用", systemImage: "exclamationmark.bubble")
+            } description: {
+                Text(error)
+            } actions: {
+                Button("查看全部對話") {
+                    Haptics.light()
+                    unreadOnly = false
+                }
+            }
         } else if let error = chat.conversationLoadError,
                   visibleConversations.isEmpty {
             ContentUnavailableView {
@@ -108,6 +140,7 @@ struct ChatListView: View {
                 Text(error)
             } actions: {
                 Button("重新載入") {
+                    Haptics.light()
                     chat.observeConversations()
                 }
                 .buttonStyle(.borderedProminent)
@@ -116,13 +149,26 @@ struct ChatListView: View {
             .appReveal()
         } else if visibleConversations.isEmpty {
             ContentUnavailableView {
-                Label("未有對話", systemImage: "bubble.left.and.bubble.right")
+                if unreadOnly {
+                    Label("沒有未讀對話", systemImage: "checkmark.bubble")
+                } else {
+                    Label("未有對話", systemImage: "bubble.left.and.bubble.right")
+                }
             } description: {
-                Text("你可在診所評價的操作選單選擇「傳送訊息」開始對話。")
+                if unreadOnly {
+                    Text("靜音對話不會顯示在此篩選中。")
+                } else {
+                    Text("你可在診所評價的操作選單選擇「傳送訊息」開始對話。")
+                }
             }
             .appReveal()
         } else {
             List {
+                if let error = chat.deviceStateError {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(AppTheme.warning)
+                }
                 if let error = chat.conversationLoadError {
                     Section {
                         Label(error, systemImage: "wifi.exclamationmark")
@@ -142,50 +188,35 @@ struct ChatListView: View {
                             NavigationLink {
                                 ChatThreadView(conversation: conversation, target: target)
                             } label: {
-                                conversationRow(conversation, target: target)
+                                ChatConversationRow(
+                                    name: target.displayName,
+                                    preview: conversation.lastMessage,
+                                    date: conversation.lastMessageAt,
+                                    isUnread: chat.isUnread(conversation, userID: currentUserID ?? ""),
+                                    isMuted: chat.deviceState(for: conversation.id).isMuted,
+                                    hasDraft: !chat.deviceState(for: conversation.id).draft.isEmpty
+                                )
                             }
                             .id("\(conversationOwnerUserID ?? "")-\(conversation.id)")
                             .transition(conversationRowTransition)
                         }
                     }
+                } footer: {
+                    Text("未讀標記、草稿及靜音只適用於此裝置。靜音會隱藏未讀提示，並非推送通知設定。")
                 }
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
             .transition(.identity)
             .animation(nil, value: moderation.blockedUserIDs)
             .appMotion(value: visibleConversations.map(\.id))
+            .appSnappyMotion(value: unreadOnly)
             .appMotion(value: chat.conversationLoadError)
             .refreshable {
                 chat.observeConversations()
                 await moderation.refreshPublicState()
             }
         }
-    }
-
-    private func conversationRow(_ conversation: ChatConversation, target: ChatTarget) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: "person.crop.circle.fill")
-                .font(.system(size: 38))
-                .foregroundStyle(AppTheme.primary)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(target.displayName)
-                    .font(.headline)
-                    .lineLimit(1)
-
-                Text(conversation.lastMessage)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-
-            Spacer()
-
-            Text(conversation.lastMessageAt, style: .relative)
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-        }
-        .padding(.vertical, 4)
     }
 
     private func target(for conversation: ChatConversation) -> ChatTarget? {
@@ -227,5 +258,64 @@ struct ChatListView: View {
             conversationOwnerUserID = nil
             chat.resetSession()
         }
+    }
+}
+
+private struct ChatConversationRow: View {
+    let name: String
+    let preview: String
+    let date: Date
+    let isUnread: Bool
+    let isMuted: Bool
+    let hasDraft: Bool
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ClinicAvatar(name: name, size: 46, font: .headline)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Text(name)
+                        .font(isUnread && !isMuted ? .headline.weight(.bold) : .headline)
+                        .lineLimit(1)
+
+                    if isMuted {
+                        Image(systemName: "bell.slash.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .contentTransition(.symbolEffect(.replace))
+                            .accessibilityLabel("此裝置已靜音")
+                    } else if isUnread {
+                        Circle()
+                            .fill(AppTheme.primary)
+                            .frame(width: 8, height: 8)
+                            .accessibilityLabel("未讀對話")
+                    }
+                }
+                if hasDraft {
+                    Label("有未傳送草稿", systemImage: "pencil")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(AppTheme.warning)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(AppTheme.warning.opacity(0.11), in: Capsule())
+                        .appPop()
+                }
+                Text(preview)
+                    .font(.subheadline)
+                    .foregroundStyle(isUnread && !isMuted ? .primary : .secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 6)
+            Text(date, style: .relative)
+                .font(.caption2)
+                .monospacedDigit()
+                .foregroundStyle(.tertiary)
+        }
+        .appSnappyMotion(value: isUnread)
+        .appSnappyMotion(value: isMuted)
+        .appSnappyMotion(value: hasDraft)
+        .padding(.vertical, 4)
     }
 }

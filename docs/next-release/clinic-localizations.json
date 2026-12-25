@@ -1,0 +1,276 @@
+{
+  "最多比較三間診所。營業時間不代表即時可接症，出發前請先致電。": {
+    "zh-Hant-HK": "最多比較三間診所。營業時間不代表即時可接症，出發前請先致電。",
+    "zh-Hans": "最多比较三间诊所。营业时间不代表即时可接诊，出发前请先致电。",
+    "en": "Compare up to three clinics. Opening hours do not guarantee immediate availability. Call before travelling."
+  },
+  "更新位置以比較直線距離": {
+    "zh-Hant-HK": "更新位置以比較直線距離",
+    "zh-Hans": "更新位置以比较直线距离",
+    "en": "Update location to compare straight-line distances"
+  },
+  "暫時無法取得位置，距離不會推算。": {
+    "zh-Hant-HK": "暫時無法取得位置，距離不會推算。",
+    "zh-Hans": "暂时无法获取位置，不会推算距离。",
+    "en": "Your location is unavailable. Distances will not be estimated."
+  },
+  "未選擇比較診所": {
+    "zh-Hant-HK": "未選擇比較診所",
+    "zh-Hans": "尚未选择比较诊所",
+    "en": "No clinics selected"
+  },
+  "在診所列表長按一間診所，或在診所詳情加入比較。": {
+    "zh-Hant-HK": "在診所列表長按一間診所，或在診所詳情加入比較。",
+    "zh-Hans": "在诊所列表长按一间诊所，或在诊所详情中加入比较。",
+    "en": "Long-press a clinic in the directory, or add it to comparison from its details."
+  },
+  "診所比較": {
+    "zh-Hant-HK": "診所比較",
+    "zh-Hans": "诊所比较",
+    "en": "Compare Clinics"
+  },
+  "目錄列出服務": {
+    "zh-Hant-HK": "目錄列出服務",
+    "zh-Hans": "目录所列服务",
+    "en": "Services listed in the directory"
+  },
+  "未提供服務資料": {
+    "zh-Hant-HK": "未提供服務資料",
+    "zh-Hans": "未提供服务资料",
+    "en": "Service information unavailable"
+  },
+  "服務項目及適用動物請向診所確認；目錄資料不等同逐項官方認證。": {
+    "zh-Hant-HK": "服務項目及適用動物請向診所確認；目錄資料不等同逐項官方認證。",
+    "zh-Hans": "服务项目及适用动物请向诊所确认；目录资料不等同逐项官方认证。",
+    "en": "Confirm services and accepted animal species with the clinic. Directory listings are not individual official certifications."
+  },
+  "收費比較": {
+    "zh-Hant-HK": "收費比較",
+    "zh-Hans": "费用比较",
+    "en": "Price comparison"
+  },
+  "未有可直接比較的已核實收費，請向診所索取報價。": {
+    "zh-Hant-HK": "未有可直接比較的已核實收費，請向診所索取報價。",
+    "zh-Hans": "暂无可直接比较的已核实收费，请向诊所索取报价。",
+    "en": "Verified, directly comparable prices are unavailable. Ask the clinic for a quote."
+  },
+  "直線距離": {
+    "zh-Hant-HK": "直線距離",
+    "zh-Hans": "直线距离",
+    "en": "Straight-line distance"
+  },
+  "並非行車時間或路程。": {
+    "zh-Hant-HK": "並非行車時間或路程。",
+    "zh-Hans": "并非驾车时间或路程。",
+    "en": "Not driving time or route distance."
+  },
+  "沒有可用位置，未能計算距離。": {
+    "zh-Hant-HK": "沒有可用位置，未能計算距離。",
+    "zh-Hans": "没有可用位置，无法计算距离。",
+    "en": "A location is missing, so distance cannot be calculated."
+  },
+  "營業資料": {
+    "zh-Hant-HK": "營業資料",
+    "zh-Hans": "营业资料",
+    "en": "Opening information"
+  },
+  "24 小時營業": {
+    "zh-Hant-HK": "24 小時營業",
+    "zh-Hans": "24 小时营业",
+    "en": "Open 24 hours"
+  },
+  "按已核實時間：營業中": {
+    "zh-Hant-HK": "按已核實時間：營業中",
+    "zh-Hans": "按已核实时间：营业中",
+    "en": "Open according to verified hours"
+  },
+  "本時段至 %@（香港時間）": {
+    "zh-Hant-HK": "本時段至 %@（香港時間）",
+    "zh-Hans": "本时段至 %@（香港时间）",
+    "en": "This session closes at %@ (Hong Kong time)"
+  },
+  "一小時內結束此營業時段，請先致電。": {
+    "zh-Hant-HK": "一小時內結束此營業時段，請先致電。",
+    "zh-Hans": "此营业时段将在一小时内结束，请先致电。",
+    "en": "This opening session ends within an hour. Please call first."
+  },
+  "按已核實時間：休息中": {
+    "zh-Hant-HK": "按已核實時間：休息中",
+    "zh-Hans": "按已核实时间：休息中",
+    "en": "Closed according to verified hours"
+  },
+  "下次預計：%@（香港時間）": {
+    "zh-Hant-HK": "下次預計：%@（香港時間）",
+    "zh-Hans": "下次预计：%@（香港时间）",
+    "en": "Next scheduled opening: %@ (Hong Kong time)"
+  },
+  "營業狀態未知：資料未提供或已過核實有效期。": {
+    "zh-Hant-HK": "營業狀態未知：資料未提供或已過核實有效期。",
+    "zh-Hans": "营业状态未知：资料未提供或已过核实有效期。",
+    "en": "Opening status unknown: information is missing or its verification has expired."
+  },
+  "設夜診；不等同全日急症服務。": {
+    "zh-Hant-HK": "設夜診；不等同全日急症服務。",
+    "zh-Hans": "设有夜诊；不等同全天急诊服务。",
+    "en": "Evening service is listed; this does not mean round-the-clock emergency care."
+  },
+  "資料核實：%@": {
+    "zh-Hant-HK": "資料核實：%@",
+    "zh-Hans": "资料核实：%@",
+    "en": "Information verified: %@"
+  },
+  "有效至：%@": {
+    "zh-Hant-HK": "有效至：%@",
+    "zh-Hans": "有效至：%@",
+    "en": "Valid until: %@"
+  },
+  "查看來源：%@": {
+    "zh-Hant-HK": "查看來源：%@",
+    "zh-Hans": "查看来源：%@",
+    "en": "View source: %@"
+  },
+  "公眾假期及臨時安排可能不同，請先致電確認。": {
+    "zh-Hant-HK": "公眾假期及臨時安排可能不同，請先致電確認。",
+    "zh-Hans": "公众假期及临时安排可能不同，请先致电确认。",
+    "en": "Public holiday hours and temporary arrangements may differ. Call to confirm."
+  },
+  "致電：%@": {
+    "zh-Hant-HK": "致電：%@",
+    "zh-Hans": "致电：%@",
+    "en": "Call: %@"
+  },
+  "未提供可用電話": {
+    "zh-Hant-HK": "未提供可用電話",
+    "zh-Hans": "未提供可用电话",
+    "en": "No phone number available"
+  },
+  "在 Apple 地圖規劃路線": {
+    "zh-Hant-HK": "在 Apple 地圖規劃路線",
+    "zh-Hans": "在 Apple 地图规划路线",
+    "en": "Get directions in Apple Maps"
+  },
+  "診所網站": {
+    "zh-Hant-HK": "診所網站",
+    "zh-Hans": "诊所网站",
+    "en": "Clinic website"
+  },
+  "只供離線聯絡，不代表現正營業。": {
+    "zh-Hant-HK": "只供離線聯絡，不代表現正營業。",
+    "zh-Hans": "仅供离线联系，不代表正在营业。",
+    "en": "Offline contact details only. This does not mean the clinic is open."
+  },
+  "聯絡卡只儲存在此裝置，不會上載到你的帳戶。電話需有通訊服務；網站及路線可能需要網絡。": {
+    "zh-Hant-HK": "聯絡卡只儲存在此裝置，不會上載到你的帳戶。電話需有通訊服務；網站及路線可能需要網絡。",
+    "zh-Hans": "联系卡仅保存在此设备，不会上传至你的账户。电话需要通信服务；网站和路线可能需要网络。",
+    "en": "Contact cards stay on this device and are not uploaded to your account. Calls require phone service; websites and directions may require internet access."
+  },
+  "重試讀取": {
+    "zh-Hant-HK": "重試讀取",
+    "zh-Hans": "重试读取",
+    "en": "Try loading again"
+  },
+  "未儲存離線聯絡卡": {
+    "zh-Hant-HK": "未儲存離線聯絡卡",
+    "zh-Hans": "尚未保存离线联系卡",
+    "en": "No offline contact cards"
+  },
+  "在診所詳情按「儲存離線聯絡卡」，預先留低常用診所電話及地址。": {
+    "zh-Hant-HK": "在診所詳情按「儲存離線聯絡卡」，預先留低常用診所電話及地址。",
+    "zh-Hans": "在诊所详情点击“保存离线联系卡”，预先保存常用诊所的电话和地址。",
+    "en": "Use Save Offline Contact on a clinic's details to keep its phone number and address ready."
+  },
+  "移除聯絡卡": {
+    "zh-Hant-HK": "移除聯絡卡",
+    "zh-Hans": "移除联系卡",
+    "en": "Remove contact card"
+  },
+  "離線聯絡卡": {
+    "zh-Hant-HK": "離線聯絡卡",
+    "zh-Hans": "离线联系卡",
+    "en": "Offline Contacts"
+  },
+  "移除此裝置上的聯絡卡？": {
+    "zh-Hant-HK": "移除此裝置上的聯絡卡？",
+    "zh-Hans": "移除此设备上的联系卡？",
+    "en": "Remove this device's contact card?"
+  },
+  "儲存於：%@": {
+    "zh-Hant-HK": "儲存於：%@",
+    "zh-Hans": "保存于：%@",
+    "en": "Saved: %@"
+  },
+  "營業狀態未核實，出發前請先致電；可在診所詳情重新儲存以更新聯絡資料。": {
+    "zh-Hant-HK": "營業狀態未核實，出發前請先致電；可在診所詳情重新儲存以更新聯絡資料。",
+    "zh-Hans": "营业状态未核实，出发前请先致电；可在诊所详情重新保存以更新联系资料。",
+    "en": "Opening status is not verified. Call before travelling. Save again from the clinic's details to update contact information."
+  },
+  "比較（%lld/3）": {
+    "zh-Hant-HK": "比較（%lld/3）",
+    "zh-Hans": "比较（%lld/3）",
+    "en": "Compare (%lld/3)"
+  },
+  "儲存離線聯絡卡": {
+    "zh-Hant-HK": "儲存離線聯絡卡",
+    "zh-Hans": "保存离线联系卡",
+    "en": "Save Offline Contact"
+  },
+  "已儲存此裝置；不包含即時營業狀態。": {
+    "zh-Hant-HK": "已儲存此裝置；不包含即時營業狀態。",
+    "zh-Hans": "已保存在此设备；不包含实时营业状态。",
+    "en": "Saved on this device, without live opening status."
+  },
+  "移除比較": {
+    "zh-Hant-HK": "移除比較",
+    "zh-Hans": "移除比较",
+    "en": "Remove from comparison"
+  },
+  "加入比較": {
+    "zh-Hant-HK": "加入比較",
+    "zh-Hans": "加入比较",
+    "en": "Add to comparison"
+  },
+  "已選三間診所，請先移除一間。": {
+    "zh-Hant-HK": "已選三間診所，請先移除一間。",
+    "zh-Hans": "已选择三间诊所，请先移除一间。",
+    "en": "Three clinics are selected. Remove one before adding another."
+  },
+  "只按有效官方營業時間篩選；不代表即時可接症。": {
+    "zh-Hant-HK": "只按有效官方營業時間篩選；不代表即時可接症。",
+    "zh-Hans": "仅按有效官方营业时间筛选；不代表即时可接诊。",
+    "en": "Filtered by current official opening hours, not real-time appointment availability."
+  },
+  "核實資料：%@": {
+    "zh-Hant-HK": "核實資料：%@",
+    "zh-Hans": "核实资料：%@",
+    "en": "Verified information: %@"
+  },
+  "未能讀取離線聯絡卡，原有檔案未有更改。請重試。": {
+    "zh-Hant-HK": "未能讀取離線聯絡卡，原有檔案未有更改。請重試。",
+    "zh-Hans": "无法读取离线联系卡，原有文件未更改。请重试。",
+    "en": "Offline contacts could not be loaded. The original file has not been changed. Please try again."
+  },
+  "未能儲存離線聯絡卡，請檢查裝置儲存空間後重試。": {
+    "zh-Hant-HK": "未能儲存離線聯絡卡，請檢查裝置儲存空間後重試。",
+    "zh-Hans": "无法保存离线联系卡，请检查设备存储空间后重试。",
+    "en": "Offline contacts could not be saved. Check your device storage and try again."
+  },
+  "未能更新比較資料，現時顯示上次讀取的目錄資料。請重試或先致電確認。": {
+    "zh-Hant-HK": "未能更新比較資料，現時顯示上次讀取的目錄資料。請重試或先致電確認。",
+    "zh-Hans": "无法更新比较资料，当前显示上次读取的目录资料。请重试或先致电确认。",
+    "en": "Comparison could not be refreshed. Previously loaded directory information is shown. Retry or call the clinic to confirm."
+  },
+  "每週營業時間": { "zh-Hant-HK": "每週營業時間", "zh-Hans": "每周营业时间", "en": "Weekly opening hours" },
+  "%@–%@（翌日）": { "zh-Hant-HK": "%@–%@（翌日）", "zh-Hans": "%@–%@（次日）", "en": "%@–%@ (next day)" },
+  "全部時間均為香港時間。": { "zh-Hant-HK": "全部時間均為香港時間。", "zh-Hans": "全部时间均为香港时间。", "en": "All times are Hong Kong time." },
+  "休息": { "zh-Hant-HK": "休息", "zh-Hans": "休息", "en": "Closed" },
+  "星期一": { "zh-Hant-HK": "星期一", "zh-Hans": "星期一", "en": "Monday" },
+  "星期二": { "zh-Hant-HK": "星期二", "zh-Hans": "星期二", "en": "Tuesday" },
+  "星期三": { "zh-Hant-HK": "星期三", "zh-Hans": "星期三", "en": "Wednesday" },
+  "星期四": { "zh-Hant-HK": "星期四", "zh-Hans": "星期四", "en": "Thursday" },
+  "星期五": { "zh-Hant-HK": "星期五", "zh-Hans": "星期五", "en": "Friday" },
+  "星期六": { "zh-Hant-HK": "星期六", "zh-Hans": "星期六", "en": "Saturday" },
+  "星期日": { "zh-Hant-HK": "星期日", "zh-Hans": "星期日", "en": "Sunday" },
+  "完成": { "zh-Hant-HK": "完成", "zh-Hans": "完成", "en": "Done" },
+  "移除": { "zh-Hant-HK": "移除", "zh-Hans": "移除", "en": "Remove" },
+  "取消": { "zh-Hant-HK": "取消", "zh-Hans": "取消", "en": "Cancel" }
+}

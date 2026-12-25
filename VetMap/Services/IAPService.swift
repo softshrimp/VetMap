@@ -58,7 +58,7 @@ final class IAPService {
 
     /// Loads only the optional, one-time support products. StoreKit display
     /// prices are the sole prices shown to guardians.
-    func loadSupportProducts() async -> [Product] {
+    func loadSupportProducts() async throws -> [Product] {
         do {
             let fetched = try await Product.products(for: Self.supportProductIDs)
             let order = Dictionary(
@@ -69,7 +69,7 @@ final class IAPService {
             }
         } catch {
             print("載入支持產品失敗：\(error.localizedDescription)")
-            return []
+            throw error
         }
     }
 

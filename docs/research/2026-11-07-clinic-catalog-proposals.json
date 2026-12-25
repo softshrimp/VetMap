@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "documentType": "clinic_reconciliation_research",
+  "status": "research_proposals_not_applied",
+  "directlyExecutableMigration": false,
+  "checkedDate": "2026-11-07",
+  "timeZone": "Asia/Hong_Kong",
+  "scope": "Priority review of closures, emergency availability, contact/address discrepancies and missing candidates; not an exhaustive re-verification of every Hong Kong clinic.",
+  "report": "2026-11-07-clinic-catalog-reconciliation.md",
+  "productionAudit": {
+    "project": "vetmap-app",
+    "completedAt": "2026-11-06T17:17:09.278Z",
+    "access": "read_only_public_approved_clinics",
+    "approvedDocuments": 180,
+    "realHongKongRecords": 179,
+    "demoDocuments": 1,
+    "baseFieldsMatchLocalCatalog": true,
+    "localCatalog": "catalog/hk_clinics_v1.json",
+    "withCoordinates": 161,
+    "withoutCoordinates": 18,
+    "withStoredAvailability": 33,
+    "withoutStoredAvailability": 146,
+    "freshAvailability": 18,
+    "expiredAvailability": 15,
+    "stored24HourFlags": 14,
+    "fresh24HourFlags": 3,
+    "privateOrPendingRecordsAudited": false,
+    "productionWrites": 0
+  },
+  "sourcePolicy": {
+    "socialAndDirectories": "Discovery leads only; historical reports are not automatically current facts.",
+    "factualSources": "Clinic-operated or official partner websites, except explicitly marked unresolved leads.",
+    "sourceCheckedDateIsPublicationDate": false,
+    "unknownHours": "Leave unknown; do not infer from staff working hours, inpatient care, hotline availability or broad marketing text.",
+    "coordinates": "No new or moved coordinates proposed until independently verified.",
+    "websiteDatasetReuse": "No competitor bulk dataset, coordinates or descriptive copy imported."
+  },
+  "discoverySources": [
+    {
+      "type": "threads_post",
+      "url": "https://www.threads.com/@bryanlllau/post/De3Hu5OknaA",
+      "date": "2026-10-24"
+    },
+    {
+      "type": "website",
+      "url": "https://vetmap-hk.lovable.app/",
+      "observedDisplayedClinicCount": 201,
+      "countIndependentlyValidated": false
+    },
+    {
+      "type": "closure_report",
+      "url": "https://www.threads.com/@bbbao148/post/De3MwiTGo9-"
+    },
+    {
+      "type": "southern_cross_report",
+      "url": "https://www.threads.com/@sweetboopbetty/post/De3ewOzIyZ5"
+    },
+    {
+      "type": "historical_emergency_discussion",
+      "url": "https://www.threads.com/@hk24vet/post/DXBHsIVEkAA",
+      "date": "2026-04-12"
+    },
+    {
+      "type": "directory_methodology",
+      "url": "https://www.vetnearby.com.hk/zh/about",
+      "displayedClinicCount": 194,
+      "countIndependentlyValidated": false
+    }
+  ],
+  "priorityCorrections": [
+    {
+      "id": "R01",
+      "clinicID": "clinic-hk-vetmap-vet-019",
+      "name": "星寵 Zodiac",
+      "priority": "P0",
+      "finding": "Still publicly approved although official notice announces closure.",
+      "verifiedFacts": {
+        "operationalStatus": "closed",
+        "closedAt": "2026-10-23T19:00:00+08:00"
+      },
+      "proposedAction": "Represent closure explicitly; exclude from active/emergency destinations while preserving historical content. Do not delete.",
+      "sources": [
+        "https://zodiacvet.com/zh/"
+      ],
+      "evidenceMode": "Official notice read live in native browser"
+    },
+    {
+      "id": "R02",
+      "clinicID": "hk-69dceac485c5cd6a0637",
+      "name": "LEAO 萊奧",
+      "priority": "P0",
+      "finding": "Current catalog phone 25925376 and incomplete address disagree with official contact page.",
+      "verifiedFacts": {
+        "phone": "23933381",
+        "address": "香港九龍油麻地上海街375號地下5–7號舖",
+        "serviceHours": "每日24小時"
+      },
+      "proposedAction": "Correct contact details; verify coordinate before changing location-related fields.",
+      "sources": [
+        "https://lamcvet.com/contact"
+      ]
+    },
+    {
+      "id": "R03",
+      "clinicID": "hk-69dcead9f1da3469d949",
+      "name": "東區動物醫院 East Island",
+      "priority": "P0",
+      "finding": "Catalog street number 256 differs from current official number 260; availability expired.",
+      "verifiedFacts": {
+        "address": "香港筲箕灣道260號",
+        "phone": "29153999",
+        "serviceHours": "全年24小時"
+      },
+      "proposedAction": "Correct address and reverify coordinate; recertify availability with current evidence.",
+      "sources": [
+        "https://www.creaturecomforts.com.hk/en-tw"
+      ]
+    },
+    {
+      "id": "R04",
+      "clinicID": "clinic-hk-vetmap-vet-095",
+      "name": "Harvest HVSEH",
+      "priority": "P1",
+      "finding": "General phone is correct but emergency phone/entrance should be explicit.",
+      "verifiedFacts": {
+        "generalPhone": "34263500",
+        "emergencyPhone": "31028528",
+        "emergencyEntrance": "葵涌葵豐街38–42號Magnet Place Tower 2地下2號舖",
+        "specialtyLocation": "同幢9樓",
+        "emergencyHours": "24小時"
+      },
+      "proposedAction": "Add distinct emergency phone/entrance; do not merge into HVOC Shop 1 oncology record.",
+      "sources": [
+        "https://hvoc.com.hk/en/contact-us/"
+      ]
+    }
+  ],
+  "additionCandidates": [
+    {
+      "id": "A01",
+      "name": "新界（北）動物醫療中心 NTN",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港新界上水新豐路50–52號地下",
+        "phone": "25077411",
+        "regularHours": "星期一至日09:00–翌日00:00",
+        "holidayNote": "大部分公眾假期；不能推定全部假期"
+      },
+      "unknownFields": [
+        "coordinate",
+        "individual_public_holiday_hours"
+      ],
+      "sources": [
+        "https://www.ntnamc.vet/"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "護寵獸醫醫療中心 PVH",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港將軍澳唐賢街33號Capri Place B1 B03",
+        "phone": "29888621",
+        "regularHours": "星期一至日10:00–20:00"
+      },
+      "caveat": "FAQ says 24-hour service is planned, not currently available.",
+      "unknownFields": [
+        "coordinate"
+      ],
+      "sources": [
+        "https://pvh-group.vet/"
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "可愛動物醫院 Lovely",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港九龍旺角塘尾道198號",
+        "phone": "34820313",
+        "emergencyHours": "全年24小時"
+      },
+      "unknownFields": [
+        "coordinate",
+        "ordinary_consultation_hours"
+      ],
+      "sources": [
+        "https://www.1314pets.com/"
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "新界動物急症醫院及影像診斷中心 PEC",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港新界元朗水車館街28號萬金中心地下33–40號舖",
+        "phones": [
+          "21267440",
+          "21267441"
+        ],
+        "emergencyHours": "24小時"
+      },
+      "caveat": "No matching Wellness/address/phone in current catalog; check any external predecessor relationship before assigning identity.",
+      "unknownFields": [
+        "coordinate",
+        "predecessor_relationship"
+      ],
+      "sources": [
+        "https://pecvet.com/"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "長沙灣動物醫療中心 PetsRUs",
+      "clinicID": null,
+      "status": "basic_details_verified_hours_unknown",
+      "verifiedFacts": {
+        "address": "香港九龍長沙灣青山道124–126號Spark City1樓",
+        "phone": "23383483",
+        "operatingDays": "星期一至日"
+      },
+      "unknownFields": [
+        "coordinate",
+        "opening_time",
+        "closing_time"
+      ],
+      "sources": [
+        "https://petsrushk.com/"
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "藍澳動物醫院 Nam Ao",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港九龍大角咀大全街50號地下",
+        "phone": "28667083",
+        "regularHours": "星期一至日10:00–19:00"
+      },
+      "caveat": "Do not confuse with overseas Blue Oasis or a Macau namesake.",
+      "unknownFields": [
+        "coordinate"
+      ],
+      "sources": [
+        "https://namaoanimalhospital.com/"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "皇家寵物醫院 Royal Pet Hospital",
+      "clinicID": null,
+      "status": "basic_details_verified_hours_conflict",
+      "verifiedFacts": {
+        "address": "香港天后歌頓道9–11號",
+        "phone": "21111891"
+      },
+      "conflicts": [
+        "Official material includes 09:00–22:00, 00:00–23:59 and 24-hour wording."
+      ],
+      "unknownFields": [
+        "coordinate",
+        "confirmed_hours",
+        "confirmed_emergency_availability"
+      ],
+      "sources": [
+        "https://royalpethospital.com/zh/"
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "VetiVa",
+      "clinicID": null,
+      "status": "official_facts_found_identity_and_coordinate_review_required",
+      "verifiedFacts": {
+        "address": "香港九龍尖沙咀梳士巴利道18號K11 Atelier Victoria Dockside 1906–1907及2005–2006室",
+        "generalPhone": "25921000",
+        "emergencyGuidancePhone": "64990999",
+        "emergencyHours": "全年24小時"
+      },
+      "unknownFields": [
+        "coordinate",
+        "ordinary_consultation_hours"
+      ],
+      "sources": [
+        "https://www.vetiva.org/location",
+        "https://www.vetiva.org/emergency-medicine-and-urgent-care"
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "Pets Central 西貢",
+      "clinicID": null,
+      "status": "official_facts_found_unit_level_identity_review_required",
+      "verifiedFacts": {
+        "address": "香港新界西貢宜春街66號地下8號舖及7號舖1樓",
+        "phone": "27920833",
+        "veterinaryServiceHours": "24小時"
+      },
+      "relatedCatalogRecord": {
+        "clinicID": "clinic-hk-vetmap-vet-134",
+        "name": "西貢仁愛獸醫診所",
+        "unit": "2號舖",
+        "phone": "23944228"
+      },
+      "caveat": "Same street number but different unit and phone; do not merge by address number alone.",
+      "unknownFields": [
+        "coordinate"
+      ],
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://pets-central.com/en/ContactHeadquarter"
+      ]
+    }
+  ],
+  "identityAndConflictHolds": [
+    {
+      "id": "H01",
+      "clinicID": "clinic-hk-vetmap-vet-005",
+      "catalogName": "九龍貓醫院",
+      "candidateCurrentName": "南十字獸醫醫療中心 Southern Cross",
+      "status": "identity_relationship_unconfirmed",
+      "facts": {
+        "address": "香港九龍深水埗鴨寮街22號地下",
+        "phone": "23092011"
+      },
+      "issue": "Exact address/phone match with official partner listing; confirm rename/succession before update or new ID.",
+      "rejectedInference": "Staff working hours 09:30–19:30 and 24-hour hospitalization do not establish public consultation hours.",
+      "sources": [
+        "https://www.hkvetspecialist.com/zh-hk",
+        "https://www.hkva.org/classads-info.asp?id=5504"
+      ]
+    },
+    {
+      "id": "H02",
+      "clinicID": "clinic-hk-vetmap-vet-141",
+      "name": "Pets Central 將軍澳",
+      "status": "official_address_conflict",
+      "officialBranchPageAddress": "唐賢街29號Brim 28 Alto地下3A",
+      "catalogAndOfficialFooterAddress": "唐德街9號將軍澳中心B01A",
+      "facts": {
+        "phone": "22446684",
+        "branchPageHours": "每日08:30–20:30"
+      },
+      "requiredEvidence": "Dated official relocation notice or direct confirmation before address/coordinate replacement.",
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://pets-central.com/"
+      ]
+    },
+    {
+      "id": "H03",
+      "clinicID": "clinic-hk-vetmap-vet-117",
+      "name": "維多利",
+      "status": "official_hours_conflict",
+      "facts": {
+        "phone": "24778929"
+      },
+      "conflicts": [
+        "Homepage hero says 24 hours.",
+        "Same-page footer says daily 07:00–21:00.",
+        "Older location page says appointment only."
+      ],
+      "proposedAction": "Do not renew unconditional 24-hour flag until clarified.",
+      "sources": [
+        "https://victoriavetshk.com/chi-home",
+        "https://victoriavetshk.com/chi-location"
+      ]
+    },
+    {
+      "id": "H04",
+      "clinicID": "clinic-hk-vetmap-vet-097",
+      "catalogName": "仁心",
+      "candidateName": "希望",
+      "status": "rename_and_hours_unconfirmed",
+      "facts": {
+        "address": "大圍城河道5–7號",
+        "phone": "26880840"
+      },
+      "issue": "Third-party page conflicts between 24h heading and Hope clinic 10–21 description; no current clinic-operated confirmation found.",
+      "sources": [
+        "https://www.pets.gov.hk/tc_chi/animal_health_and_welfare/files/Vet_Clinics_List_20260408.pdf",
+        "https://petahood.com/zh-HK/shop/S0267/caring-animal-clinic"
+      ]
+    },
+    {
+      "id": "H05",
+      "clinicID": "clinic-hk-vetmap-vet-172",
+      "name": "新墟",
+      "status": "unverified_social_mirror_lead",
+      "candidateAddress": "屯門鄉事會路18–20號明偉大樓地下4–5號舖",
+      "issue": "A mirror alleges relocation on 2025-11-12; original official post not retrieved. Not a verified replacement.",
+      "sources": [],
+      "requiredEvidence": "Original clinic-operated relocation notice or direct confirmation"
+    }
+  ],
+  "expiredHoursReview": [
+    {
+      "clinicID": "clinic-hk-vetmap-vet-095",
+      "name": "Harvest HVSEH",
+      "outcome": "official_24h_emergency_reconfirmed",
+      "note": "Shop 2 emergency entrance; 31028528 emergency / 34263500 general.",
+      "sources": [
+        "https://hvoc.com.hk/en/contact-us/"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-158",
+      "name": "VEC",
+      "outcome": "official_24h_service_reconfirmed",
+      "note": "23342334 main; 68286620 emergency.",
+      "sources": [
+        "https://www.vec.com.hk/zh-hant/about"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-060",
+      "name": "VSH 九龍",
+      "outcome": "official_24h_emergency_reconfirmed",
+      "note": "All medical services consolidated at Kowloon since 2025-07-01; 24082588.",
+      "sources": [
+        "https://www.vsh.com.hk/en-tw",
+        "https://www.vsh.com.hk/en-tw/emergency"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-166",
+      "name": "AMAH",
+      "outcome": "official_24h_emergency_reconfirmed",
+      "note": "Routine consultation 09–19; emergency 24h; 38998999.",
+      "sources": [
+        "https://amahvet.com.hk/primary_care/24-hour-emergency-service/"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-031",
+      "name": "SPCA 灣仔",
+      "outcome": "conditional_after_hours_care_not_unconditional_walk_in",
+      "note": "24h hotline 27111000 triages and arranges after-hours care; call before travel. Routine consultation Mon–Sat 08:50–17:30 by appointment; Sunday/public holiday emergency service. General phone 28020501.",
+      "sources": [
+        "https://www.spca.org.hk/zh-hant/contact/spca-centres/hong-kong-centre-hq/",
+        "https://www.spca.org.hk/zh-hant/contact/animal-welfare-emergencies/"
+      ]
+    },
+    {
+      "clinicID": "hk-peace-avenue-veterinary-clinic---cityu-a",
+      "name": "城大",
+      "outcome": "official_24h_emergency_reconfirmed",
+      "note": "ER36503200 / 202 Yee Kuk Street entrance. General36503000 (09–19); main339LaiChiKokRoad.",
+      "sources": [
+        "https://cityuvmc.com.hk/en/services/"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-124",
+      "name": "N24",
+      "outcome": "official_24h_consultation_reconfirmed",
+      "note": "29565999 telephone; 91417514 WhatsApp.",
+      "sources": [
+        "https://n24.vet/"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-117",
+      "name": "維多利",
+      "outcome": "hold_official_conflict",
+      "holdReference": "H03",
+      "sources": [
+        "https://victoriavetshk.com/chi-home",
+        "https://victoriavetshk.com/chi-location"
+      ]
+    },
+    {
+      "clinicID": "hk-animal-medical-centre",
+      "name": "AMC",
+      "outcome": "official_24h_service_reconfirmed",
+      "note": "Current catalog VAU Residence11LibertyAvenueShop1 / 27134155 is correct.",
+      "sources": [
+        "https://amcvet.com.hk/contact-us/"
+      ]
+    },
+    {
+      "clinicID": "hk-69dcead9f1da3469d949",
+      "name": "東區",
+      "outcome": "official_24h_service_reconfirmed_address_correction_needed",
+      "correctionReference": "R03",
+      "sources": [
+        "https://www.creaturecomforts.com.hk/en-tw"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-137",
+      "name": "Creature Comforts 將軍澳",
+      "outcome": "official_scheduled_hours_reconfirmed",
+      "hours": "Daily and public holidays08:00–20:00",
+      "note": "21TongChunStreetPapillonsSquareG18; 29157007. Not a 24h branch.",
+      "sources": [
+        "https://www.creaturecomforts.com.hk/zh-tw"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-seed-pets-central",
+      "name": "Pets Central 旺角",
+      "outcome": "official_24h_service_reconfirmed",
+      "note": "484–488ShanghaiStreet1–2/F;23092139 matches catalog.",
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals",
+        "https://pets-central.com/en/ContactHeadquarter"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-141",
+      "name": "Pets Central 將軍澳",
+      "outcome": "branch_hours_found_address_conflict_hold",
+      "holdReference": "H02",
+      "sources": [
+        "https://pets-central.com/en/AboutUs/Hospitals"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-159",
+      "name": "Southside",
+      "outcome": "official_scheduled_hours_reconfirmed",
+      "hours": "Mon–Fri10:00–19:00;Sat10:00–18:00;Sun10:00–14:00",
+      "note": "ThePulse2/F206–207;25153711.",
+      "sources": [
+        "https://www.southsidevets.hk/contactus"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-156",
+      "name": "Trinity",
+      "outcome": "official_split_hours_reconfirmed",
+      "hours": "Mon–Sat09:00–13:00,14:00–19:00;Sun10:00–13:00,14:00–19:00",
+      "note": "23TsingFungStreet;21165061. No overnight/24h inpatient care.",
+      "sources": [
+        "https://trinityvets.com.hk/contact/"
+      ]
+    }
+  ],
+  "otherFindings": [
+    {
+      "clinicID": "clinic-hk-vetmap-seed",
+      "name": "Harvest HVOC",
+      "note": "Separate Shop1 oncology service09–19; shared phone/building is not proof of duplication with HVSEH.",
+      "sources": [
+        "https://hvoc.com.hk/en/contact-us/"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-163",
+      "name": "珍寵東九龍",
+      "note": "Already present and has v3 24h availability; do not add duplicate. Exact branch source improves provenance.",
+      "sources": [
+        "https://www.peticare.com.hk/keah"
+      ]
+    },
+    {
+      "clinicID": "clinic-hk-vetmap-vet-106",
+      "name": "SAA",
+      "note": "Current catalog21WangYipStreetWest4–5 matches AFCD; do not overwrite from stale donation page. Coordinate/hours still absent.",
+      "sources": [
+        "https://www.pets.gov.hk/english/animal_health_and_welfare/vet_clinics_list.html"
+      ]
+    }
+  ],
+  "requiredBeforeProduction": [
+    "Resolve identity and conflicting official sources; leave unverified fields unknown.",
+    "Verify coordinates for added or moved clinics; never use district-centroid coordinates as precise entrances.",
+    "Use explicit clinic IDs, old-value/update-time preconditions, field allowlists and restorable backup.",
+    "Preserve historical reviews, clinic identity, community features and unrelated records.",
+    "Treat emergency, inpatient, hotline and routine-consultation hours separately.",
+    "Re-read production independently after any separately authorized narrow migration."
+  ]
+}

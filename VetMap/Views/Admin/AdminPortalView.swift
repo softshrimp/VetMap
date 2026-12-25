@@ -3,19 +3,44 @@ import SwiftUI
 // MARK: - 管理後台入口
 
 struct AdminPortalView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var store = ModerationStore.shared
+    @ObservedObject private var admin = AdminViewModel.shared
 
     var body: some View {
         List {
+            if admin.isDebugOverrideOnly {
+                Section {
+                    Label(
+                        "目前僅開啟本機 Debug 模擬開關，此帳戶尚未具備 Firestore 後端 admin 角色，讀取或批核審核隊列會被安全規則拒絕。",
+                        systemImage: "exclamationmark.triangle.fill"
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.warning)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
             if let error = store.errorMessage {
                 Section {
                     Label(error, systemImage: "icloud.slash")
                         .font(.footnote)
-                        .foregroundStyle(AppTheme.warning)
+                        .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.warning)
                 }
             }
 
             Section {
+                NavigationLink {
+                    ClinicMaintenanceView()
+                } label: {
+                    AdminRow(
+                        title: "診所資料維護",
+                        subtitle: "檢視缺漏、過期資料及核實草稿",
+                        systemImage: "checklist",
+                        tint: AppTheme.primary
+                    )
+                }
+
                 NavigationLink {
                     AdminClinicManageView()
                 } label: {
@@ -78,6 +103,8 @@ struct AdminPortalView: View {
                 Text("管理員身分由 Firestore 角色決定，所有操作會即時生效。")
             }
         }
+        .scrollContentBackground(.hidden)
+        .organicBackground()
         .navigationTitle("管理後台")
         .navigationBarTitleDisplayMode(.large)
         .task {
@@ -123,20 +150,35 @@ private struct AdminRow: View {
                     .background(AppTheme.warning, in: Capsule())
                     .monospacedDigit()
                     .contentTransition(.numericText())
-                    .appReveal()
+                    .appPop()
             }
         }
         .padding(.vertical, 4)
-        .appMotion(value: badge)
+        .appSnappyMotion(value: badge)
+    }
+}
+
+@ViewBuilder
+private func moderationErrorSection(_ message: String?) -> some View {
+    if let message {
+        Section {
+            Label("操作未完成：\(message)", systemImage: "icloud.slash")
+                .font(.footnote)
+                .foregroundStyle(AppTheme.warning)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .appBanner()
     }
 }
 
 // MARK: - 置頂與診所管理
 
 struct AdminClinicManageView: View {
+    @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var store = ModerationStore.shared
     @State private var clinicViewModel = ClinicsViewModel()
     @State private var query = ""
+    @State private var clinicPendingRemoval: VetClinic?
 
     private var clinics: [VetClinic] {
         let all = clinicViewModel.clinics
@@ -147,74 +189,142 @@ struct AdminClinicManageView: View {
         }
     }
 
+    private var clinicStatesSignature: [String] {
+        clinics.map { "\($0.id)-\(store.isPinned($0.id))-\(store.isRemoved(clinicID: $0.id))" }
+    }
+
     var body: some View {
         List {
-            ForEach(clinics) { clinic in
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 8) {
-                        if store.isPinned(clinic.id) {
-                            Image(systemName: "pin.fill")
-                                .font(.caption)
-                                .foregroundStyle(AppTheme.primary)
+            moderationErrorSection(store.errorMessage)
+
+            if clinicViewModel.isLoading && clinicViewModel.clinics.isEmpty {
+                Section {
+                    VStack(spacing: 10) {
+                        ForEach(0..<3, id: \.self) { _ in
+                            ShimmerRow()
                         }
-                        if store.isRemoved(clinicID: clinic.id) {
-                            Text("已下架")
-                                .appChip(tint: AppTheme.warning, isFilled: true)
-                        }
-                        Text(clinic.name)
-                            .font(.subheadline.weight(.semibold))
-                            .strikethrough(store.isRemoved(clinicID: clinic.id))
                     }
-
-                    Text(clinic.address)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-
-                    HStack(spacing: 10) {
-                        Button {
-                            Task {
-                                await store.togglePin(clinic.id)
-                                if store.errorMessage == nil { Haptics.medium() }
-                            }
-                        } label: {
-                            Label(
-                                store.isPinned(clinic.id) ? "取消置頂" : "置頂",
-                                systemImage: store.isPinned(clinic.id) ? "pin.slash" : "pin"
-                            )
-                            .font(.caption.weight(.medium))
-                        }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .controlSize(.small)
-                        .tint(AppTheme.primary)
-
-                        Button(role: store.isRemoved(clinicID: clinic.id) ? nil : .destructive) {
-                            Task {
-                                await store.setClinicRemoved(
-                                    clinic.id,
-                                    !store.isRemoved(clinicID: clinic.id)
-                                )
-                                if store.errorMessage == nil { Haptics.medium() }
-                            }
-                        } label: {
-                            Label(
-                                store.isRemoved(clinicID: clinic.id) ? "還原" : "下架",
-                                systemImage: store.isRemoved(clinicID: clinic.id) ? "arrow.uturn.backward" : "eye.slash"
-                            )
-                            .font(.caption.weight(.medium))
-                        }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .controlSize(.small)
-                    }
+                    .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
+                    .listRowBackground(Color.clear)
                 }
-                .padding(.vertical, 4)
+            } else if clinics.isEmpty {
+                Section {
+                    EmptyStateView.noResults
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            } else {
+                ForEach(clinics) { clinic in
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 8) {
+                            if store.isPinned(clinic.id) {
+                                Image(systemName: "pin.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+                            }
+                            if store.isRemoved(clinicID: clinic.id) {
+                                Text("已下架")
+                                    .appChip(tint: AppTheme.warning, isFilled: true)
+                            }
+                            Text(clinic.name)
+                                .font(.subheadline.weight(.semibold))
+                                .strikethrough(store.isRemoved(clinicID: clinic.id))
+                        }
+
+                        Text(clinic.address)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+
+                        HStack(spacing: 10) {
+                            Button {
+                                Task {
+                                    await store.togglePin(clinic.id)
+                                    if store.errorMessage == nil {
+                                        Haptics.medium()
+                                    } else {
+                                        Haptics.warning()
+                                    }
+                                }
+                            } label: {
+                                Label(
+                                    store.isPinned(clinic.id) ? "取消置頂" : "置頂",
+                                    systemImage: store.isPinned(clinic.id) ? "pin.slash" : "pin"
+                                )
+                                .font(.caption.weight(.medium))
+                            }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .controlSize(.small)
+                            .tint(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+
+                            Button(role: store.isRemoved(clinicID: clinic.id) ? nil : .destructive) {
+                                if store.isRemoved(clinicID: clinic.id) {
+                                    Task {
+                                        await store.setClinicRemoved(clinic.id, false)
+                                        if store.errorMessage == nil {
+                                            Haptics.medium()
+                                        } else {
+                                            Haptics.warning()
+                                        }
+                                    }
+                                } else {
+                                    Haptics.warning()
+                                    clinicPendingRemoval = clinic
+                                }
+                            } label: {
+                                Label(
+                                    store.isRemoved(clinicID: clinic.id) ? "還原" : "下架",
+                                    systemImage: store.isRemoved(clinicID: clinic.id) ? "arrow.uturn.backward" : "eye.slash"
+                                )
+                                .font(.caption.weight(.medium))
+                            }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .controlSize(.small)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                    .appListRow()
+                }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
+        .scrollContentBackground(.hidden)
+        .organicBackground()
+        .appSnappyMotion(value: clinicStatesSignature)
         .searchable(text: $query, prompt: "搜尋診所")
         .navigationTitle("診所管理")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "確定要下架「\(clinicPendingRemoval?.name ?? "")」嗎？",
+            isPresented: Binding(
+                get: { clinicPendingRemoval != nil },
+                set: { if !$0 { clinicPendingRemoval = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: clinicPendingRemoval
+        ) { clinic in
+            Button("下架診所", role: .destructive) {
+                clinicPendingRemoval = nil
+                Task {
+                    await store.setClinicRemoved(clinic.id, true)
+                    if store.errorMessage == nil {
+                        Haptics.medium()
+                    } else {
+                        Haptics.warning()
+                    }
+                }
+            }
+            Button("取消", role: .cancel) {
+                clinicPendingRemoval = nil
+            }
+        } message: { _ in
+            Text("下架後診所會從公開目錄隱藏，你可隨時在此還原。")
+        }
+        .refreshable {
+            await clinicViewModel.loadClinics()
+        }
         .task {
             await clinicViewModel.loadClinics()
         }
@@ -304,7 +414,7 @@ struct AdminPendingClinicsView: View {
                                 .lineLimit(2)
                         }
                         Label(
-                            "批准只會公開診所身份、聯絡資料及可靠香港座標；營業時間、服務、評分、價錢、圖片及標籤等投稿聲稱不會直接公開。",
+                            "批准後只公開基本資料與座標",
                             systemImage: "shield.lefthalf.filled"
                         )
                         .font(.caption2)
@@ -312,6 +422,7 @@ struct AdminPendingClinicsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         Text("提交於 \(pending.submittedAt.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption2)
+                            .monospacedDigit()
                             .foregroundStyle(.tertiary)
 
                         let approvalInFlight = store.isClinicApprovalInFlight(pending.id)
@@ -337,15 +448,21 @@ struct AdminPendingClinicsView: View {
                             onReject: {
                                 Task {
                                     await store.rejectSubmission(id: pending.id)
-                                    if store.errorMessage == nil { Haptics.medium() }
+                                    if store.errorMessage == nil {
+                                        Haptics.medium()
+                                    } else {
+                                        Haptics.warning()
+                                    }
                                 }
                             }
                         )
                     }
                     .padding(.vertical, 4)
+                    .appListRow()
                 }
             }
         }
+        .appSnappyMotion(value: store.pendingClinics.map(\.id))
         .confirmationDialog(
             "可能已收錄",
             isPresented: Binding(
@@ -488,6 +605,8 @@ struct AdminPendingReviewsView: View {
 
     var body: some View {
         List {
+            moderationErrorSection(store.errorMessage)
+
             if store.pendingReviews.isEmpty {
                 emptyRow("目前沒有待審核的留言")
             } else {
@@ -499,6 +618,7 @@ struct AdminPendingReviewsView: View {
                             Spacer()
                             Label("\(pending.review.rating)", systemImage: "star.fill")
                                 .font(.caption.weight(.semibold))
+                                .monospacedDigit()
                                 .foregroundStyle(AppTheme.warning)
                         }
                         Text(pending.clinicName)
@@ -510,26 +630,40 @@ struct AdminPendingReviewsView: View {
                             .fixedSize(horizontal: false, vertical: true)
                         Text("由 \(pending.review.userName) · \(pending.submittedAt.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption2)
+                            .monospacedDigit()
                             .foregroundStyle(.tertiary)
 
                         decisionButtons(
                             onApprove: {
                                 Task {
                                     await store.approveSubmission(id: pending.id)
-                                    if store.errorMessage == nil { Haptics.success() }
+                                    if store.errorMessage == nil {
+                                        Haptics.success()
+                                    } else {
+                                        Haptics.warning()
+                                    }
                                 }
                             },
                             onReject: {
                                 Task {
                                     await store.rejectSubmission(id: pending.id)
-                                    if store.errorMessage == nil { Haptics.medium() }
+                                    if store.errorMessage == nil {
+                                        Haptics.medium()
+                                    } else {
+                                        Haptics.warning()
+                                    }
                                 }
                             }
                         )
                     }
                     .padding(.vertical, 4)
+                    .appListRow()
                 }
             }
+        }
+        .appSnappyMotion(value: store.pendingReviews.map(\.id))
+        .refreshable {
+            await store.refreshAdminQueue()
         }
         .navigationTitle("待審核留言")
         .navigationBarTitleDisplayMode(.inline)
@@ -543,6 +677,8 @@ struct AdminPendingQuotesView: View {
 
     var body: some View {
         List {
+            moderationErrorSection(store.errorMessage)
+
             if store.pendingQuotes.isEmpty {
                 emptyRow("目前沒有待審核的報價")
             } else {
@@ -554,6 +690,7 @@ struct AdminPendingQuotesView: View {
                             Spacer()
                             Text("\(pending.quote.currency) \(pending.quote.estimatedCost)")
                                 .font(.caption.weight(.semibold))
+                                .monospacedDigit()
                                 .foregroundStyle(AppTheme.primary)
                         }
                         Text(pending.clinicName)
@@ -566,26 +703,40 @@ struct AdminPendingQuotesView: View {
                         }
                         Text("提交於 \(pending.submittedAt.formatted(date: .abbreviated, time: .shortened))")
                             .font(.caption2)
+                            .monospacedDigit()
                             .foregroundStyle(.tertiary)
 
                         decisionButtons(
                             onApprove: {
                                 Task {
                                     await store.approveSubmission(id: pending.id)
-                                    if store.errorMessage == nil { Haptics.success() }
+                                    if store.errorMessage == nil {
+                                        Haptics.success()
+                                    } else {
+                                        Haptics.warning()
+                                    }
                                 }
                             },
                             onReject: {
                                 Task {
                                     await store.rejectSubmission(id: pending.id)
-                                    if store.errorMessage == nil { Haptics.medium() }
+                                    if store.errorMessage == nil {
+                                        Haptics.medium()
+                                    } else {
+                                        Haptics.warning()
+                                    }
                                 }
                             }
                         )
                     }
                     .padding(.vertical, 4)
+                    .appListRow()
                 }
             }
+        }
+        .appSnappyMotion(value: store.pendingQuotes.map(\.id))
+        .refreshable {
+            await store.refreshAdminQueue()
         }
         .navigationTitle("待審核報價")
         .navigationBarTitleDisplayMode(.inline)
@@ -608,6 +759,8 @@ struct AdminReportsView: View {
 
     var body: some View {
         List {
+            moderationErrorSection(store.errorMessage)
+
             if store.reports.isEmpty {
                 emptyRow("目前沒有舉報")
             } else {
@@ -673,6 +826,7 @@ struct AdminReportsView: View {
                         }
                         Text(report.createdAt.formatted(date: .abbreviated, time: .shortened))
                             .font(.caption2)
+                            .monospacedDigit()
                             .foregroundStyle(.tertiary)
 
                         if report.status == .pending {
@@ -686,13 +840,21 @@ struct AdminReportsView: View {
                                     onApprove: {
                                         Task {
                                             await store.resolveReport(id: report.id, takeDown: true)
-                                            if store.errorMessage == nil { Haptics.success() }
+                                            if store.errorMessage == nil {
+                                                Haptics.success()
+                                            } else {
+                                                Haptics.warning()
+                                            }
                                         }
                                     },
                                     onReject: {
                                         Task {
                                             await store.resolveReport(id: report.id, takeDown: false)
-                                            if store.errorMessage == nil { Haptics.medium() }
+                                            if store.errorMessage == nil {
+                                                Haptics.medium()
+                                            } else {
+                                                Haptics.warning()
+                                            }
                                         }
                                     }
                                 )
@@ -700,7 +862,11 @@ struct AdminReportsView: View {
                                 Button {
                                     Task {
                                         await store.resolveReport(id: report.id, takeDown: false)
-                                        if store.errorMessage == nil { Haptics.medium() }
+                                        if store.errorMessage == nil {
+                                            Haptics.medium()
+                                        } else {
+                                            Haptics.warning()
+                                        }
                                     }
                                 } label: {
                                     Label("關閉個案", systemImage: "checkmark.circle")
@@ -715,8 +881,13 @@ struct AdminReportsView: View {
                         }
                     }
                     .padding(.vertical, 4)
+                    .appListRow()
                 }
             }
+        }
+        .appSnappyMotion(value: sortedReports.map { "\($0.id)-\($0.status.rawValue)" })
+        .refreshable {
+            await store.refreshAdminQueue()
         }
         .navigationTitle("舉報處理")
         .navigationBarTitleDisplayMode(.inline)
@@ -751,7 +922,7 @@ struct AdminReportsView: View {
         }
         .font(.caption)
         .foregroundStyle(.secondary)
-        Text("必須重新向官方來源核實；不可直接套用用戶回報內容。")
+        Text("請先向官方來源核實再更新資料。")
             .font(.caption.weight(.semibold))
             .foregroundStyle(AppTheme.warning)
     }

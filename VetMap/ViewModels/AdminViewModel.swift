@@ -10,7 +10,16 @@ final class AdminViewModel: ObservableObject {
     static let shared = AdminViewModel()
 
     @Published private(set) var isAdmin = false
+    @Published private(set) var hasBackendAdminRole = false
     @Published private(set) var isChecking = false
+
+    var isDebugOverrideOnly: Bool {
+        #if DEBUG
+        return debugAdminOverride && !hasBackendAdminRole
+        #else
+        return false
+        #endif
+    }
 
     #if DEBUG
     @Published var debugAdminOverride: Bool = UserDefaults.standard.bool(forKey: "debugAdminOverride") {
@@ -33,6 +42,7 @@ final class AdminViewModel: ObservableObject {
         guard let uid, !uid.isEmpty else {
             requestedRoleUID = nil
             firestoreRoleIsAdmin = false
+            hasBackendAdminRole = false
             isChecking = false
             recompute()
             return
@@ -43,6 +53,7 @@ final class AdminViewModel: ObservableObject {
             let role = await Self.fetchRole(uid: uid)
             guard requestedRoleUID == uid else { return }
             firestoreRoleIsAdmin = (role?.lowercased() == "admin")
+            hasBackendAdminRole = firestoreRoleIsAdmin
             isChecking = false
             recompute()
         }

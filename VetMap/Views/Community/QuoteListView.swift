@@ -42,24 +42,36 @@ struct QuoteListView: View {
                         .padding(12)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .appCard(fill: AppTheme.warning.opacity(0.12), stroke: AppTheme.warning.opacity(0.22))
-                        .appReveal()
+                        .appBanner()
                 }
 
                 if viewModel.visibleQuotes.isEmpty {
                     emptyState
                         .appReveal()
                 } else {
-                    ForEach(viewModel.visibleQuotes) { quote in
-                        quoteCard(quote)
-                            .transition(publicRowTransition)
+                    Label("共 \(viewModel.visibleQuotes.count) 筆報價", systemImage: "dollarsign.circle.fill")
+                        .font(.caption.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                        .padding(.horizontal, 2)
+                        .appSnappyMotion(value: viewModel.visibleQuotes.count)
+
+                    LazyVStack(spacing: 12) {
+                        ForEach(Array(viewModel.visibleQuotes.enumerated()), id: \.element.id) { index, quote in
+                            quoteCard(quote)
+                                .appStaggeredEntrance(index: index)
+                                .transition(publicRowTransition)
+                        }
                     }
+                    .transition(.identity)
                 }
             }
             .padding(16)
             .appMotion(value: viewModel.visibleQuotes.map(\.id))
             .appMotion(value: viewModel.storageError)
         }
-        .background(AppTheme.screenBackground)
+        .organicBackground()
         .refreshable {
             await viewModel.loadQuotes()
         }
@@ -68,6 +80,7 @@ struct QuoteListView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    Haptics.light()
                     requestAuthenticatedAction(.addQuote)
                 } label: {
                     Image(systemName: "plus")
@@ -108,19 +121,13 @@ struct QuoteListView: View {
     }
 
     private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "dollarsign.circle")
-                .font(.largeTitle)
-                .foregroundStyle(AppTheme.primary)
-                .accessibilityHidden(true)
-
-            Text("尚無報價記錄，成為第一個分享的吧！")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .padding(40)
-        .frame(maxWidth: .infinity)
-        .appCard()
+        EmptyStateView(
+            icon: "dollarsign.circle",
+            title: "尚無報價記錄",
+            subtitle: "分享實際收費，幫其他主人更有預算",
+            actionIcon: "plus",
+            action: ("分享第一筆報價", { requestAuthenticatedAction(.addQuote) })
+        )
     }
 
     private var publicRowTransition: AnyTransition {
@@ -135,8 +142,14 @@ struct QuoteListView: View {
     private func quoteCard(_ quote: Quote) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 10) {
-                Text("💉")
-                    .font(.title3)
+                Image(systemName: "cross.vial.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(AppTheme.primary)
+                    .frame(width: 36, height: 36)
+                    .background(
+                        AppTheme.primary.opacity(0.10),
+                        in: RoundedRectangle(cornerRadius: AppTheme.compactRadius, style: .continuous)
+                    )
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -144,6 +157,7 @@ struct QuoteListView: View {
                         .font(.subheadline.weight(.semibold))
 
                     costSummary(quote)
+                        .monospacedDigit()
                 }
 
                 Spacer()
@@ -197,17 +211,34 @@ struct QuoteListView: View {
     @ViewBuilder
     private func costSummary(_ quote: Quote) -> some View {
         if let actualCost = quote.actualCost, actualCost != quote.estimatedCost {
-            Text("預估 \(costText(quote.estimatedCost, currency: quote.currency)) → 實際 \(costText(actualCost, currency: quote.currency))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Text("預估 \(costText(quote.estimatedCost, currency: quote.currency))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Image(systemName: "arrow.right")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+                Text("實際 \(costText(actualCost, currency: quote.currency))")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(AppTheme.primary)
+            }
         } else if let actualCost = quote.actualCost {
             Text(costText(actualCost, currency: quote.currency))
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(AppTheme.primary)
         } else {
-            Text("預估 \(costText(quote.estimatedCost, currency: quote.currency))（尚未治療）")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Text("預估 \(costText(quote.estimatedCost, currency: quote.currency))")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(AppTheme.primary)
+                Text("尚未治療")
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Color(.secondarySystemFill), in: Capsule())
+            }
         }
     }
 

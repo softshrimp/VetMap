@@ -6,6 +6,7 @@ struct AddReviewView: View {
 
     @ObservedObject private var auth = AuthViewModel.shared
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appReduceMotion) private var reduceMotion
     @FocusState private var focusedField: Field?
     @State private var rating = 5
     @State private var title = ""
@@ -14,12 +15,17 @@ struct AddReviewView: View {
     @State private var cost = ""
     @State private var validationMessage: String?
     @State private var isSubmitting = false
+    @State private var showDiscardConfirmation = false
     @State private var showLogin = false
     @State private var didAuthenticateDuringLogin = false
     @State private var submissionContinuation =
         AuthenticatedActionContinuation<ReviewDraft>()
 
     @State private var showConfetti = false
+
+    private var hasUnsavedChanges: Bool {
+        !trimmed(title).isEmpty || !trimmed(content).isEmpty || !trimmed(cost).isEmpty
+    }
 
     private let treatmentTypes = [
         "疫苗接種", "一般診療", "外科手術", "牙科",
@@ -41,18 +47,28 @@ struct AddReviewView: View {
                 validationSection
             }
             .scrollContentBackground(.hidden)
-            .background(AppTheme.screenBackground)
+            .organicBackground()
+            .scrollDismissesKeyboard(.immediately)
+            .interactiveDismissDisabled(hasUnsavedChanges || isSubmitting)
             .navigationTitle("新增評價")
             .navigationBarTitleDisplayMode(.inline)
         .confetti(isShowing: $showConfetti)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }
-                        .disabled(isSubmitting)
+                    Button("取消") {
+                        if hasUnsavedChanges {
+                            Haptics.warning()
+                            showDiscardConfirmation = true
+                        } else {
+                            dismiss()
+                        }
+                    }
+                    .disabled(isSubmitting)
                 }
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
+                        Haptics.light()
                         Task { await submit() }
                     } label: {
                         if isSubmitting {
@@ -74,6 +90,16 @@ struct AddReviewView: View {
                 }
             }
         }
+        .confirmationDialog(
+            "放棄尚未提交的評價草稿？",
+            isPresented: $showDiscardConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("放棄草稿", role: .destructive) {
+                dismiss()
+            }
+            Button("繼續填寫", role: .cancel) {}
+        }
         .fullScreenCover(isPresented: $showLogin, onDismiss: loginDidDismiss) {
             LoginView(authViewModel: auth)
         }
@@ -90,28 +116,46 @@ struct AddReviewView: View {
     private var ratingSection: some View {
         Section {
             VStack(alignment: .center, spacing: 10) {
-                HStack(spacing: 12) {
+                HStack(spacing: 4) {
                     ForEach(1...5, id: \.self) { value in
+                        let isActive = value <= rating
                         Button {
+                            Haptics.selection()
                             rating = value
                         } label: {
-                            Image(systemName: value <= rating ? "star.fill" : "star")
+                            Image(systemName: isActive ? "star.fill" : "star")
                                 .font(.title2)
-                                .foregroundStyle(value <= rating ? AppTheme.warning : .gray.opacity(0.35))
+                                .foregroundStyle(isActive ? AppTheme.warning : .gray.opacity(0.35))
+                                .contentTransition(.symbolEffect(.replace))
+                                .scaleEffect(isActive || reduceMotion ? 1.0 : 0.88)
+                                .frame(width: 44, height: 44)
+                                .background(
+                                    isActive ? AppTheme.warning.opacity(0.10) : .clear,
+                                    in: Circle()
+                                )
+                                .contentShape(Circle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(value) 星")
                     }
                 }
+                .appSnappyMotion(value: rating)
 
                 Text(ratingDescription)
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(AppTheme.warning)
+                    .contentTransition(.interpolate)
+                    .appSnappyMotion(value: ratingDescription)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
         } header: {
-            Label("整體評分", systemImage: "star.fill")
+            Label {
+                Text("整體評分")
+            } icon: {
+                Image(systemName: "star.fill")
+                    .foregroundStyle(AppTheme.primary)
+            }
         }
     }
 
@@ -124,7 +168,12 @@ struct AddReviewView: View {
                 .lineLimit(4...8)
                 .focused($focusedField, equals: .content)
         } header: {
-            Label("評價內容", systemImage: "text.bubble.fill")
+            Label {
+                Text("評價內容")
+            } icon: {
+                Image(systemName: "text.bubble.fill")
+                    .foregroundStyle(AppTheme.primary)
+            }
         } footer: {
             Text("標題和內容均為必填項目")
         }
@@ -152,14 +201,19 @@ struct AddReviewView: View {
                 Label("請輸入有效金額，或留空。", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(AppTheme.warning)
-                    .appReveal()
+                    .appBanner()
             }
         } header: {
-            Label("治療與費用", systemImage: "dollarsign.circle.fill")
+            Label {
+                Text("治療與費用")
+            } icon: {
+                Image(systemName: "dollarsign.circle.fill")
+                    .foregroundStyle(AppTheme.primary)
+            }
         } footer: {
             Text(clinicName)
         }
-        .appMotion(value: hasInvalidCost)
+        .appSnappyMotion(value: hasInvalidCost)
     }
 
     @ViewBuilder
@@ -170,10 +224,10 @@ struct AddReviewView: View {
                     Label(validationMessage, systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                 }
-                .appReveal()
+                .appBanner()
             }
         }
-        .appMotion(value: validationMessage != nil)
+        .appSnappyMotion(value: validationMessage != nil)
     }
 
     // MARK: - Computed properties
@@ -260,6 +314,7 @@ struct AddReviewView: View {
         switch result {
         case .submitted:
             submissionContinuation.cancel()
+            Haptics.success()
             dismiss()
         case .authenticationRequired:
             submissionContinuation.deferUntilAuthenticated(draft)
@@ -269,6 +324,7 @@ struct AddReviewView: View {
             presentLogin()
         case .failed(let message):
             submissionContinuation.cancel()
+            Haptics.warning()
             validationMessage = message
         }
     }

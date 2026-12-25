@@ -3,6 +3,7 @@ import AuthenticationServices
 
 struct LoginView: View {
     @ObservedObject var authViewModel: AuthViewModel
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
 
     @State private var email = ""
@@ -35,7 +36,8 @@ struct LoginView: View {
                 }
                 .padding(.vertical, 32)
             }
-            .background(AppTheme.screenBackground)
+            .scrollDismissesKeyboard(.interactively)
+            .organicBackground()
             .onAppear {
                 authViewModel.clearError()
             }
@@ -64,10 +66,27 @@ struct LoginView: View {
     // MARK: - Branding
 
     private var brandingHeader: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "pawprint.fill")
-                .font(.system(size: 48))
-                .foregroundStyle(AppTheme.primary)
+        VStack(spacing: 10) {
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [AppTheme.primary.opacity(0.18), AppTheme.primary.opacity(0.06)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 78, height: 78)
+
+                Circle()
+                    .stroke(AppTheme.primary.opacity(0.26), lineWidth: 1.25)
+                    .frame(width: 78, height: 78)
+
+                Image(systemName: "pawprint.fill")
+                    .font(.system(size: 34, weight: .semibold))
+                    .foregroundStyle(AppTheme.primary)
+            }
+            .accessibilityHidden(true)
 
             Text("VetMap")
                 .font(.largeTitle.weight(.bold))
@@ -77,7 +96,7 @@ struct LoginView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-        .padding(.bottom, 16)
+        .padding(.bottom, 12)
     }
 
     // MARK: - Fields
@@ -85,7 +104,7 @@ struct LoginView: View {
     private var emailField: some View {
         HStack(spacing: 10) {
             Image(systemName: "envelope.fill")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.primary.opacity(0.8))
                 .frame(width: 20)
             TextField("電子郵件", text: $email)
                 .textContentType(.emailAddress)
@@ -95,28 +114,20 @@ struct LoginView: View {
                 .accessibilityLabel("電子郵件")
         }
         .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appCard()
     }
 
     private var passwordField: some View {
         HStack(spacing: 10) {
             Image(systemName: "lock.fill")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.primary.opacity(0.8))
                 .frame(width: 20)
             SecureField("密碼", text: $password)
                 .textContentType(.password)
                 .accessibilityLabel("密碼")
         }
         .padding(14)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(AppTheme.hairline, lineWidth: 1)
-        )
+        .appCard()
     }
 
     private var forgotPasswordButton: some View {
@@ -147,18 +158,19 @@ struct LoginView: View {
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(Color.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
                 .padding(.horizontal, 16)
-                .appReveal()
+                .appBanner()
             }
         }
-        .appMotion(value: authViewModel.errorMessage != nil)
+        .appSnappyMotion(value: authViewModel.errorMessage != nil)
     }
 
     // MARK: - Buttons
 
     private var signInButton: some View {
         Button {
+            Haptics.light()
             Task {
                 isLoading = true
                 await authViewModel.signIn(email: email, password: password)
@@ -169,17 +181,18 @@ struct LoginView: View {
                 if isLoading {
                     ProgressView()
                         .tint(.white)
-                        .appReveal()
+                        .appPop()
                 }
                 Text("登入")
                     .fontWeight(.semibold)
             }
+            .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
-            .appMotion(value: isLoading)
+            .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
+            .appSnappyMotion(value: isLoading)
         }
-        .foregroundStyle(.white)
-        .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .buttonStyle(.appCard)
         .disabled(
             isLoading
                 || authViewModel.isAuthenticating
@@ -200,7 +213,7 @@ struct LoginView: View {
         .signInWithAppleButtonStyle(.black)
         .frame(maxWidth: .infinity)
         .frame(height: 48)
-        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         .padding(.horizontal, 16)
         .disabled(isLoading || authViewModel.isAuthenticating)
         .accessibilityLabel("使用 Apple 登入")
@@ -233,6 +246,7 @@ private struct PasswordResetView: View {
     }
 
     @ObservedObject var authViewModel: AuthViewModel
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     @AccessibilityFocusState private var accessibilityFocus: AccessibilityTarget?
 
@@ -270,7 +284,7 @@ private struct PasswordResetView: View {
                 }
                 .padding(20)
             }
-            .background(AppTheme.screenBackground)
+            .organicBackground()
             .navigationTitle("重設密碼")
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled(isSending)
@@ -295,7 +309,7 @@ private struct PasswordResetView: View {
                 .autocorrectionDisabled()
                 .padding(14)
                 .background(
-                    Color(.systemBackground),
+                    AppTheme.cardFill(for: colorScheme),
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous)
                 )
                 .overlay {

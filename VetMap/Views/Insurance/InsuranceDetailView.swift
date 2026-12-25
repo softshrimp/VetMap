@@ -3,16 +3,20 @@ import SwiftUI
 struct InsuranceDetailView: View {
     let plan: Insurance
     let viewModel: InsuranceViewModel
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 headerSection
+                    .appStaggeredEntrance(index: 0)
 
                 premiumSection
+                    .appStaggeredEntrance(index: 1)
 
                 if !plan.coverage.isEmpty {
                     coverageSection
+                        .appStaggeredEntrance(index: 2)
                 }
 
                 if !plan.exclusions.isEmpty {
@@ -32,7 +36,7 @@ struct InsuranceDetailView: View {
             }
             .padding(.bottom, 24)
         }
-        .background(AppTheme.screenBackground)
+        .organicBackground()
         .navigationTitle("方案詳情")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -43,13 +47,21 @@ struct InsuranceDetailView: View {
     }
 
     private var headerSection: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(plan.providerName)
-                .font(.caption.weight(.medium))
-                .foregroundStyle(AppTheme.accent)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                ClinicAvatar(name: plan.providerName, size: 48, font: .title3)
+                    .accessibilityHidden(true)
 
-            Text(plan.planName)
-                .font(.title2.weight(.bold))
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(plan.providerName)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(AppTheme.accent)
+
+                    Text(plan.planName)
+                        .font(.title2.weight(.bold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
 
             if !plan.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 Text(plan.description)
@@ -57,18 +69,28 @@ struct InsuranceDetailView: View {
                     .foregroundStyle(.secondary)
                     .lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
             }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .appCard(fill: Color(.systemBackground))
+        .background(
+            LinearGradient(
+                colors: [ClinicAvatar.tintColor(for: plan.providerName).opacity(0.09), .clear],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous)
+        )
+        .appCard()
         .padding(.horizontal, 16)
         .padding(.top, 12)
     }
 
     private var premiumSection: some View {
-        HStack(spacing: 16) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: 10))
+            : AnyLayout(HStackLayout(spacing: 16))
+        return layout {
             premiumBox(title: "月繳保費", amount: plan.monthlyPremium)
             premiumBox(title: "年繳保費", amount: plan.annualPremium)
         }
@@ -82,6 +104,7 @@ struct InsuranceDetailView: View {
                 .foregroundStyle(.secondary)
             Text(viewModel.formattedPremium(amount))
                 .font(.title3.weight(.heavy))
+                .monospacedDigit()
                 .foregroundStyle(AppTheme.warning)
         }
         .frame(maxWidth: .infinity)
@@ -139,7 +162,30 @@ struct InsuranceDetailView: View {
         .padding(.horizontal, 16)
     }
 
+    private var sanitizedPhoneDigits: String {
+        plan.contactPhone.filter { $0.isNumber || $0 == "+" }
+    }
+
     private var contactSection: some View {
+        Group {
+            if let telURL = URL(string: "tel://\(sanitizedPhoneDigits)"),
+               !sanitizedPhoneDigits.isEmpty {
+                Button {
+                    Haptics.light()
+                    UIApplication.shared.open(telURL)
+                } label: {
+                    contactRow(showCallAction: true)
+                }
+                .buttonStyle(.appCard)
+                .accessibilityHint("撥打保險公司聯絡電話")
+            } else {
+                contactRow(showCallAction: false)
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private func contactRow(showCallAction: Bool) -> some View {
         HStack(spacing: 10) {
             Image(systemName: "phone.fill")
                 .foregroundStyle(AppTheme.primary)
@@ -147,20 +193,30 @@ struct InsuranceDetailView: View {
                 .font(.subheadline.weight(.medium))
             Text(plan.contactPhone)
                 .font(.subheadline)
+                .monospacedDigit()
                 .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+            Spacer()
+            if showCallAction {
+                Label("致電", systemImage: "phone.arrow.up.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(AppTheme.primary)
+            }
         }
         .padding(14)
         .appCard()
-        .padding(.horizontal, 16)
     }
 
     private var websiteButton: some View {
         Button {
+            Haptics.light()
             UIApplication.shared.open(plan.website)
         } label: {
-            HStack {
+            HStack(spacing: 8) {
                 Image(systemName: "globe")
                 Text("前往官網")
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
             }
             .font(.headline)
             .foregroundStyle(.white)
@@ -168,7 +224,7 @@ struct InsuranceDetailView: View {
             .padding(.vertical, 14)
             .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.appCard)
         .padding(.horizontal, 16)
     }
 
@@ -189,11 +245,11 @@ struct InsuranceDetailView: View {
                         } label: {
                             similarPlanRow(other)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.appCard)
                         .appReveal()
                     }
                 }
-                .appMotion(value: similar.map(\.id))
+                .appSnappyMotion(value: similar.map(\.id))
                 .padding(.horizontal, 16)
             }
         }
@@ -213,6 +269,7 @@ struct InsuranceDetailView: View {
 
             Text(viewModel.formattedPremium(plan.monthlyPremium))
                 .font(.subheadline.weight(.bold))
+                .monospacedDigit()
                 .foregroundStyle(AppTheme.warning)
         }
         .padding(12)

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ProductDetailView: View {
     let product: PetProduct
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         ScrollView {
@@ -11,6 +12,20 @@ struct ProductDetailView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(product.name)
                         .font(.title3.weight(.bold))
+                        .textSelection(.enabled)
+
+                    if let formattedPrice = productFormattedPrice(product) {
+                        Text(formattedPrice)
+                            .font(.subheadline.weight(.bold))
+                            .monospacedDigit()
+                            .foregroundStyle(colorScheme == .dark ? AppTheme.primaryDarkText : AppTheme.primary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(
+                                AppTheme.primary.opacity(colorScheme == .dark ? 0.24 : 0.11),
+                                in: Capsule()
+                            )
+                    }
 
                     if !product.description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         Text(product.description)
@@ -18,6 +33,7 @@ struct ProductDetailView: View {
                             .foregroundStyle(.secondary)
                             .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
+                            .textSelection(.enabled)
                     }
 
                     tagsSection
@@ -29,17 +45,26 @@ struct ProductDetailView: View {
                         .padding(.horizontal, 16)
                 }
 
-                Text("服務資料及外部連結只供目錄與參考，最新內容以服務供應商官方資料為準。")
+                Text("最新詳情以服務供應商官方資料為準。")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 16)
-                    .padding(.bottom, 24)
+                    .padding(.bottom, 36)
             }
         }
-        .background(AppTheme.screenBackground)
+        .safeAreaPadding(.bottom, 8)
+        .organicBackground()
         .navigationTitle("服務詳情")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if let officialURL = product.affiliateURL {
+                ToolbarItem(placement: .topBarTrailing) {
+                    ShareLink(item: officialURL, message: Text("VetMap - \(product.name)")) {
+                        Image(systemName: "square.and.arrow.up")
+                    }
+                    .accessibilityLabel("分享服務連結")
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 CatalogFavoriteButton(itemID: product.id, kind: .service)
             }
@@ -47,20 +72,19 @@ struct ProductDetailView: View {
     }
 
     private var imagePlaceholder: some View {
-        KingfisherImage(
+        ProductVisualMedia(
             url: product.imageURL,
-            placeholder: .pawprint,
-            contentMode: .fill,
-            cornerRadius: AppTheme.cardRadius,
-            showsCardBorder: false
+            category: product.category,
+            cornerRadius: AppTheme.cardRadius
         )
-        .frame(height: 240)
+        .frame(height: 220)
+        .appCard()
         .padding(.horizontal, 16)
         .padding(.top, 8)
     }
 
     private var tagsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 Text(product.category)
                     .appChip(tint: categoryColor, isFilled: true)
@@ -75,9 +99,11 @@ struct ProductDetailView: View {
 
     private func officialLinkButton(_ url: URL) -> some View {
         Link(destination: url) {
-            HStack {
+            HStack(spacing: 8) {
                 Image(systemName: "globe")
                 Text("查看官方資料")
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.semibold))
             }
             .font(.headline)
             .foregroundStyle(.white)
@@ -85,17 +111,16 @@ struct ProductDetailView: View {
             .padding(.vertical, 14)
             .background(AppTheme.primary, in: RoundedRectangle(cornerRadius: AppTheme.cardRadius, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.appCard)
+        .simultaneousGesture(
+            TapGesture().onEnded {
+                Haptics.light()
+            }
+        )
     }
 
     private var categoryColor: Color {
-        switch product.category {
-        case "食品": return .green
-        case "玩具": return .orange
-        case "保健": return .purple
-        case "藥品": return .red
-        default: return AppTheme.accent
-        }
+        serviceCategoryColor(for: product.category)
     }
 }
 
